@@ -62,7 +62,7 @@ class Mapster_Wordpress_Maps_Admin {
 	public function enqueue_styles($hook_suffix) {
 
     if( in_array($hook_suffix, array('toplevel_page_mapster-wordpress-maps') ) ) {
-				$filename_css = "main.0a0244e8.css";
+				$filename_css = "main.a85d45ee.css";
 				$react_css_to_load = plugin_dir_url( __FILE__ ) . 'mapster-mapmaker/' . $filename_css;
 				wp_enqueue_style( 'mapster-wordpress-maps-react', $react_css_to_load, array(), $this->version, 'all' );
 		}
@@ -80,7 +80,7 @@ class Mapster_Wordpress_Maps_Admin {
 
     if( in_array($hook_suffix, array('toplevel_page_mapster-wordpress-maps') ) ) {
 
-				$filename_js = "main.7665d6f0.js";
+				$filename_js = "main.676c645d.js";
 				$react_js_to_load = plugin_dir_url( __FILE__ ) . 'mapster-mapmaker/' . $filename_js;
 				wp_register_script('mapster-wordpress-maps-react', $react_js_to_load, '', $this->version, true);
 				wp_localize_script('mapster-wordpress-maps-react', 'params', array(

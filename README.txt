@@ -4,7 +4,7 @@ Donate link: https://mapster.me/wordpress-maps
 Tags:  mapbox gl js, leaflet, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,5 +65,11 @@ Email us at https://mapster.me, write a feature request at _____, or leave a com
 
 == Changelog ==
 
+= 0.3 =
+* Adding delete functionality
+* Improving geocoding
+* Improving view control
+= 0.2 =
+* Adding location geocoding
 = 0.1 =
 * Push to do beta testing.
