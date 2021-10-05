@@ -12,7 +12,7 @@
 		const map_id = $(this).attr('id').split('mapster-wordpress-maps-')[1];
 		const map_type = $(this).attr('data-type');
 
-		if(map_type.indexOf('mapbox') > -1) {
+		if(map_type === 'mapbox') {
 
 			fetch(rest_api + 'mapster-wp-maps/map?map_id=' + map_id).then(resp => resp.json()).then(response => {
 
@@ -264,7 +264,7 @@
 	          paint : {
 	            'line-color' : ['case', ['has', 'line_color'], ['get', 'line_color'], '#000'],
 	            'line-width' : ['case', ['has', 'line_width'], ["to-number", ['get', 'line_width']], 2],
-	            'line-dasharray' : map_type === 'mapbox2' ? ['case', ['has', 'line_dash_array'], ["get", "line_dash_array"], ["literal", [1, 0]]] : [1, 0],
+	            'line-dasharray' : ['case', ['has', 'line_dash_array'], ["get", "line_dash_array"], ["literal", [1, 0]]],
 	            'line-opacity' : ['case', ['has', 'line_opacity'],  ["to-number", ['get', 'line_opacity']], 1]
 	          }
 	        })
@@ -383,6 +383,7 @@
 		var html = '';
 		points
 			.filter(point => point.properties.point_is_store)
+			.filter(point => !point.properties.point_store_radius || (point.properties.point_store_radius === '0' || turf.distance(point, center) <= parseFloat(point.properties.point_store_radius)))
 			.sort((a, b) => turf.distance(a, center) > turf.distance(b, center) ? 1 : -1)
 			.forEach(store => {
 				html += `

@@ -1,10 +1,10 @@
 === Plugin Name ===
 Contributors: tempranova, mapster
-Donate link: https://mapster.me/wordpress-maps
+Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, leaflet, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Mapster's on a mission! With Wordpress Maps, we're trying to make the best map e
 
 With Wordpress Maps, we currently integrate Mapbox 1.13 (the open source Mapbox), Mapbox 2.0+, and Leaflet. We'll be adding Google Maps and Open Layers soon -- and more.
 
-Learn more about the plugin, get started, and check out the documentation at [https://mapster.me/wordpress-maps](https://mapster.me/wordpress-maps).
+Learn more about the plugin, get started, and check out the documentation at [https://wpmaps.mapster.me/](https://wpmaps.mapster.me/).
 
 You can use this plugin with or without access tokens and API keys, however you need.
 
@@ -34,7 +34,7 @@ We have a [feature request forum open](https://mapster.frill.co/b/kvj7njve/featu
 
 This plugin effectively replaces our previous WP Mapbox GL JS plugin, which was a bit old and difficult to develop. This new plugin is much simpler to use and allows much more efficient development and bug fixing.
 
-We have some FAQs and instructions up at [https://mapster.me/wordpress-maps](https://mapster.me/wordpress-maps), with more coming in the coming months! Please hit us up with any feature requests or bugs that you run into.
+We have some FAQs and instructions up at [https://wpmaps.mapster.me/](https://wpmaps.mapster.me/), with more coming in the coming months! Please hit us up with any feature requests or bugs that you run into.
 
 Love,
 
@@ -52,19 +52,21 @@ Your Friends at [Mapster](https://mapster.me)
 
 = I'm not sure which type of map I should make! =
 
-No worries, we have posts to help you understand at https://mapster.me/wordpress-maps.
+No worries, we have posts to help you understand at https://wpmaps.mapster.me/.
 
 = Do you have X feature? =
 
-Email us at https://mapster.me, write a feature request at _____, or leave a comment in the Wordpress Support Forum.
+Email us at https://mapster.me, write a [feature request](https://mapster.frill.co/b/kvj7njve/feature-ideas), or leave a comment in the Wordpress Support Forum.
 
 == Screenshots ==
 
-1. Choosing a map (version 1.0).
+1. Choosing a map (version 0.1.0).
 2. Map editing interface.
 
 == Changelog ==
 
+= 0.4 =
+* Switching Mapbox 1.13 to MapLibre
 = 0.3 =
 * Adding delete functionality
 * Improving geocoding
