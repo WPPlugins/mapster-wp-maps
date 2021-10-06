@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, leaflet, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.4.0
+Stable tag: 0.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Your Friends at [Mapster](https://mapster.me)
 
 == Installation ==
 
-1. Upload `mapster-wordpress-maps.php` to the `/wp-content/plugins/` directory
+1. Upload `mapster-wp-maps.php` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Add an Access Token if you would like to use custom Mapbox styles or geocoders
 4. Click on "WP Maps" to start building your maps.
@@ -65,6 +65,11 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 0.4.3 =
+* Adding Mapbox Terrain
+* Adding custom tilesets
+* Set view with a button
+* Tutorial links
 = 0.4 =
 * Switching Mapbox 1.13 to MapLibre
 = 0.3 =
