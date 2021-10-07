@@ -80,7 +80,7 @@ class Mapster_Wordpress_Maps_Admin {
 
     if( in_array($hook_suffix, array('toplevel_page_mapster-wordpress-maps') ) ) {
 
-				$filename_js = "main.270c4d98.js";
+				$filename_js = "main.230c96d9.js";
 				$react_js_to_load = plugin_dir_url( __FILE__ ) . 'mapster-mapmaker/' . $filename_js;
 				wp_register_script('mapster-wordpress-maps-react', $react_js_to_load, '', $this->version, true);
 				wp_localize_script('mapster-wordpress-maps-react', 'params', array(

@@ -16,13 +16,13 @@
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Wordpress Maps is the smoothest, easiest way to make maps for your site using Mapbox GL JS or Leaflet.
- * Version:           0.4.3
+ * Version:           0.4.4
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       mapster-wordpress-maps
- * Domain Path:       /languages
+ * Text Domain:       mapster-wp-maps
+ * Domain Path:       /mapster-wp-maps
  */
 
 // If this file is called directly, abort.
@@ -35,7 +35,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.4.3' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.4.4' );
 
 /**
  * The code that runs during plugin activation.

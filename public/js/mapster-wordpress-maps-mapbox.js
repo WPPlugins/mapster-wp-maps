@@ -226,7 +226,7 @@
 		      })
 
 		      // Text
-		      if(settings.style.indexOf('mapbox://') > -1) {
+					if(typeof JSON.parse(decodeURIComponent(settings.style)) === 'string' && JSON.parse(decodeURIComponent(settings.style)).indexOf('mapbox://') > -1) {
 		        var textGeoJSON = { type : "FeatureCollection", features : points.filter(feature => feature.properties.point_type === 'text') }
 	          map.addSource('mapster-points-text', {
 	            type : 'geojson',

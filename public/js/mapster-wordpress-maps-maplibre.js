@@ -157,6 +157,7 @@
 					if(settings.start_method === 'bounds') {
 						if(allFeatures.length > 0) {
 							var allFeaturesGeoJSON = { type : "FeatureCollection", features : allFeatures }
+							console.log('bounds', allFeaturesGeoJSON)
 							var bbox = turf.bbox(allFeaturesGeoJSON);
 							map.fitBounds(bbox, { duration : 0, padding : 20 });
 						}
@@ -226,7 +227,7 @@
 		      })
 
 		      // Text
-		      if(settings.style.indexOf('mapbox://') > -1) {
+					if(typeof JSON.parse(decodeURIComponent(settings.style)) === 'string' && JSON.parse(decodeURIComponent(settings.style)).indexOf('mapbox://') > -1) {
 		        var textGeoJSON = { type : "FeatureCollection", features : points.filter(feature => feature.properties.point_type === 'text') }
 	          map.addSource('mapster-points-text', {
 	            type : 'geojson',

@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, leaflet, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.4.3
+Stable tag: 0.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 0.4.4 =
+* Bug fixes for Text and Popups
+* Bug fix in MapLibre references
+* Allowing deletion of popups
 = 0.4.3 =
 * Adding Mapbox Terrain
 * Adding custom tilesets

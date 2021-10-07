@@ -62,6 +62,7 @@ class Mapster_Wordpress_Maps_Public {
 	public function enqueue_styles() {
 
 		wp_register_style( "mapster_wordpress_maps", plugin_dir_url( __FILE__ ) . 'css/mapster-wordpress-maps-public.css', array(), $this->version, 'all' );
+		wp_register_style( "mapster_wordpress_maps_maplibre", plugin_dir_url( __FILE__ ) . 'css/maplibre-1.15.2.css', array(), $this->version, 'all' );
 		wp_register_style( "mapster_wordpress_maps_mapbox", plugin_dir_url( __FILE__ ) . 'css/mapbox-gl-2.4.1.css', array(), $this->version, 'all' );
 		wp_register_style( "mapster_wordpress_maps_mapbox_geocoder", plugin_dir_url( __FILE__ ) . 'css/mapbox-gl-geocoder-4.7.2.css', array(), $this->version, 'all' );
 		wp_register_style( "mapster_wordpress_maps_leaflet_geosearch", plugin_dir_url( __FILE__ ) . 'css/leaflet-geosearch-3.0.5.css', array(), $this->version, 'all' );
@@ -82,7 +83,7 @@ class Mapster_Wordpress_Maps_Public {
 		wp_register_script( "mapster_wordpress_maps_maplibre_geocoder", plugin_dir_url( __FILE__ ) . 'js/mapbox-gl-geocoder-4.7.2.js', array( 'mapster_wordpress_maps_maplibre' ), $this->version, false );
 		wp_register_script( "mapster_wordpress_maps_maplibre_directions", plugin_dir_url( __FILE__ ) . 'js/mapbox-gl-directions-4.1.0.js', array( 'mapster_wordpress_maps_maplibre_geocoder' ), $this->version, false );
 		wp_register_script( "mapster_wordpress_maps_maplibre_turf", plugin_dir_url( __FILE__ ) . 'js/turf-6.5.0.js', array( 'mapster_wordpress_maps_maplibre_directions' ), $this->version, false );
-		wp_register_script( "mapster_wordpress_maps_maplibre_geosearch", plugin_dir_url( __FILE__ ) . 'js/leaflet-geosearch-3.0.0.js', array( 'mapster_wordpress_maps_maplibre_turf' ), $this->version, false );
+		wp_register_script( "mapster_wordpress_maps_maplibre_geosearch", plugin_dir_url( __FILE__ ) . 'js/leaflet-geosearch-3.0.5.js', array( 'mapster_wordpress_maps_maplibre_turf' ), $this->version, false );
 		wp_register_script( "mapster_wordpress_maps_maplibre_js", plugin_dir_url( __FILE__ ) . 'js/mapster-wordpress-maps-maplibre.js', array( 'mapster_wordpress_maps_maplibre_geosearch' ), $this->version, false );
 		wp_localize_script( "mapster_wordpress_maps_maplibre_js", 'params', array(
 				'rest_url' => get_rest_url(),
