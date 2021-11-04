@@ -15,8 +15,8 @@
  * @wordpress-plugin
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
- * Description:       Wordpress Maps is the smoothest, easiest way to make maps for your site using Mapbox GL JS or Leaflet.
- * Version:           0.4.4
+ * Description:       Wordpress Maps is the smoothest, easiest way to make maps for your site. No API keys required.
+ * Version:           0.5.0
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
@@ -30,12 +30,32 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
+/*
+JS BUILD COMMANDS
+terser .\admin\js\mapster-wordpress-maps-constants.js .\admin\js\mapster-wordpress-maps-custom-controls.js .\admin\js\mapster-wordpress-maps-pointers.js .\admin\js\mapster-wordpress-maps-utils.js .\admin\js\mapster-wordpress-maps.js --compress --mangle --output admin\js\dist\mwp.js
+terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .\admin\js\dist\mwp-popup.js
+*/
+
 /**
  * Currently plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.4.4' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.5.0' );
+
+if ( ! class_exists( 'ACF' ) ) {
+	include_once( plugin_dir_path( __FILE__ ) . 'includes/acf/acf.php' );
+	add_filter('acf/settings/url', 'my_acf_settings_url');
+	function my_acf_settings_url( $url ) {
+	    return plugin_dir_url( __FILE__ ) . 'includes/acf/';
+	}
+	add_filter('acf/settings/show_admin', 'my_acf_settings_show_admin');
+	function my_acf_settings_show_admin( $show_admin ) {
+	    return false;
+	}
+}
+include_once( plugin_dir_path( __FILE__ ) . 'includes/acf-mapster-map/acf-mapster-map.php' );
+include_once( plugin_dir_path( __FILE__ ) . 'admin/includes/acf-map-fields.php' );
 
 /**
  * The code that runs during plugin activation.

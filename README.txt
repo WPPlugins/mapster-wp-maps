@@ -1,14 +1,14 @@
 === Plugin Name ===
 Contributors: tempranova, mapster
 Donate link: https://wpmaps.mapster.me/
-Tags:  mapbox gl js, leaflet, mapbox, maps, interactive map, real estate, map shortcode, gl js
+Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.4.4
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Wordpress Maps is the smoothest, easiest way to make maps for your site using Mapbox GL JS or Leaflet.
+Wordpress Maps is the smoothest, easiest way to make maps for your site. No API keys required.
 
 == Description ==
 
@@ -16,7 +16,7 @@ PLEASE NOTE: This is still an early version of this plugin. Consider this a beta
 
 Mapster's on a mission! With Wordpress Maps, we're trying to make the best map editor and creator available for Wordpress. So many of the existing plugins out there are outdated, difficult to use, and, worst of all, hide most features behind a paywall.
 
-With Wordpress Maps, we currently integrate Mapbox 1.13 (the open source Mapbox), Mapbox 2.0+, and Leaflet. We'll be adding Google Maps and Open Layers soon -- and more.
+With Wordpress Maps, we currently integrate MapLibre (the open source Mapbox) and Mapbox.
 
 Learn more about the plugin, get started, and check out the documentation at [https://wpmaps.mapster.me/](https://wpmaps.mapster.me/).
 
@@ -45,7 +45,7 @@ Your Friends at [Mapster](https://mapster.me)
 1. Upload `mapster-wp-maps.php` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Add an Access Token if you would like to use custom Mapbox styles or geocoders
-4. Click on "WP Maps" to start building your maps.
+4. Click on "Maps" to start building your maps.
 5. Use the provided shortcodes to output these maps in your posts or widgets.
 
 == Frequently Asked Questions ==
@@ -60,15 +60,14 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Screenshots ==
 
-1. Choosing a map (version 0.1.0).
-2. Map editing interface.
+1. Map editing interface.
+2. Filter by distance with geocoding.
+3. More editing.
 
 == Changelog ==
 
-= 0.4.4 =
-* Bug fixes for Text and Popups
-* Bug fix in MapLibre references
-* Allowing deletion of popups
+= 0.5.0 =
+* Complete rewrite with ACF and jQuery
 = 0.4.3 =
 * Adding Mapbox Terrain
 * Adding custom tilesets
