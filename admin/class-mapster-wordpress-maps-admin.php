@@ -117,6 +117,15 @@ class Mapster_Wordpress_Maps_Admin {
 			wp_enqueue_script( $this->plugin_name );
 		}
 
+  	if( $current_screen->id === "mapster-wp-map_page_wordpress-maps-settings" ) {
+			wp_register_script('mapster_map_settings_js', plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-settings.js', array('jquery'), $this->version, true );
+			wp_localize_script('mapster_map_settings_js', 'params', array(
+					'rest_url' => get_rest_url(),
+					'nonce' => wp_create_nonce( 'wp_rest' )
+			));
+			wp_enqueue_script('mapster_map_settings_js');
+		}
+
   	if( $current_screen->id === "mapster-wp-popup" ) {
 			wp_enqueue_script('mapster_map_map_library', plugin_dir_url( __FILE__ ) . "js/vendor/maplibre-1.15.2.js", array('acf-input'), $this->version);
 			wp_enqueue_script($this->plugin_name . '-popup', plugin_dir_url( __FILE__ ) . '/js/dist/mwp-popup.js', array('mapster_map_map_library'), $this->version);
@@ -320,6 +329,12 @@ class Mapster_Wordpress_Maps_Admin {
 					)
 			);
 
+			$set = get_option( 'post_type_rules_flushed_mapster_wp_maps' );
+			if ( $set !== true ){
+		    flush_rewrite_rules( false );
+		    update_option( 'post_type_rules_flushed_mapster_wp_maps', true );
+			}
+
 	}
 
 	/**
@@ -392,6 +407,12 @@ class Mapster_Wordpress_Maps_Admin {
 				$settings_page_id = wp_insert_post(array(
 					'post_type' => "mapster-wp-settings"
 				));
+				update_field('public_pages', array(
+					'maps' => true,
+					'locations' => true,
+					'lines' => true,
+					'polygons' => true
+				), $settings_page_id);
 				update_option( 'mapster_settings_page', $settings_page_id );
 			}
 	}
@@ -409,6 +430,8 @@ class Mapster_Wordpress_Maps_Admin {
 				'post_type' => "mapster-wp-popup",
 				'post_status' => "publish"
 			));
+			mapster_setDefaults(acf_get_fields('group_6169ff23a6e6d'), $simple_mapbox);
+
 			update_field('enable_header', false, $simple_mapbox);
 			update_field('enable_image', false, $simple_mapbox);
 			update_field('enable_footer', false, $simple_mapbox);
@@ -423,6 +446,8 @@ class Mapster_Wordpress_Maps_Admin {
 				'post_type' => "mapster-wp-popup",
 				'post_status' => "publish"
 			));
+			mapster_setDefaults(acf_get_fields('group_6169ff23a6e6d'), $default_image_post);
+
 			update_field('enable_header', false, $default_image_post);
 			update_field('image_height', 100, $default_image_post);
 			update_field('max_width', 150, $default_image_post);
@@ -437,6 +462,8 @@ class Mapster_Wordpress_Maps_Admin {
 				'post_type' => "mapster-wp-popup",
 				'post_status' => "publish"
 			));
+			mapster_setDefaults(acf_get_fields('group_6169ff23a6e6d'), $default_header_post);
+
 			update_field('enable_image', false, $default_header_post);
 			update_field('enable_body', false, $default_header_post);
 			update_field('enable_footer', false, $default_header_post);
@@ -469,6 +496,25 @@ class Mapster_Wordpress_Maps_Admin {
 			if(isset($current_get_vars['post_type']) && isset($current_get_vars['page']) && $current_get_vars['post_type'] == 'mapster-wp-map' && $current_get_vars['page'] == 'wordpress-maps-settings') {
 				acf_form_head();
 			}
+	}
+
+	/**
+	 * Welcome message
+	 *
+	 * @since    1.0.0
+	 */
+	function mapster_wp_maps_admin_notice() {
+			if(!get_option( 'mapster_welcome_message' )) {
+				update_option( 'mapster_welcome_message', true );
+				?>
+		    <div class="notice notice-success is-dismissible">
+		      <img style="width: 50px;margin-top:10px;float:left;margin-right: 10px;" src="<?php echo plugin_dir_url( __FILE__ ); ?>/images/logo-Mapster.png" />
+					<h2>Thanks for installing Mapster Wordpress Maps!</h2>
+					<p>You don't need to use a Mapbox Access Token to use the plugin, but more features are enabled when you do. It's up to you! If you want to, go to <a href="<?php echo get_admin_url(); ?>/edit.php?post_type=mapster-wp-map&page=wordpress-maps-settings">the settings page</a> to enter yours.</p>
+					<p>If you're not sure what an Access Token is, we have lots of help available.</p>
+					<p><a href="https://wpmaps.mapster.me/documentation" target="_blank">Plugin Documentation</a> | <a href="https://www.mapbox.com/account/access-tokens" target="_blank">Your Mapbox Account</a></p>
+		    </div>
+	    <?php }
 	}
 
 }
