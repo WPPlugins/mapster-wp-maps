@@ -13,12 +13,7 @@
     if(!file) {
       window.alert("Please upload a file.");
     } else {
-      const errors = geojsonhint.hint(file)
-      if(errors.length === 0) {
-        documentToImport = file;
-      } else {
-        window.alert('GeoJSON error: ' + JSON.stringify(errors));
-      }
+      documentToImport = file;
     }
   }
 
