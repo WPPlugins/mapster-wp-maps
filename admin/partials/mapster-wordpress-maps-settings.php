@@ -11,6 +11,7 @@
 	<div class="wrap">
 
 		<h1>Mapster Maps Settings</h1>
+		<p>See <a href="https://wpmaps.mapster.me/documentation" target="_blank">our website</a> for documentation and tutorials, and get in touch with us anytime.</p>
 		<div style="display: flex;">
 			<div style="width: 50%;">
 				<?php
@@ -31,7 +32,7 @@
 					</div>
 					<div>
 						<p>You can assign these features to a specific category (this makes it faster to import them to a map later). If you need to add a category, click Categories on the left menu.</p>
-						<select id="import-category">
+						<select id="gl-js-import-category">
 							<option value="">(none)</option>
 							<?php
 							 	$terms = get_terms(array( 'taxonomy' => 'wp-map-category', 'hide_empty' => false ));
@@ -43,16 +44,33 @@
 					</div>
 				</div>
 				<button id="gl-js-import-button" class="button button-primary button-large">Import</button>
-				<div id="import-result" style="display: none; margin-top: 10px;">
+				<div id="gl-js-import-result" style="display: none; margin-top: 10px;">
 					<span></span> features imported!
 				</div>
-				<!-- <hr style="margin-top: 20px;" />
+				<hr style="margin-top: 20px;" />
 				<h3>Import GeoJSON</h3>
 				<p>You can import a large, multi-featured geoJSON here if you want to get everything into the plugin at once. You will have to go through and style your features individually, though.</p>
 				<div style="margin-bottom: 10px;">
-					<input type="file" />
+					<div>
+						<input id="geojson-import-file" type="file" />
+					</div>
+					<div>
+						<p>You can assign these features to a specific category (this makes it faster to import them to a map later). If you need to add a category, click Categories on the left menu.</p>
+						<select id="geojson-import-category">
+							<option value="">(none)</option>
+							<?php
+							 	$terms = get_terms(array( 'taxonomy' => 'wp-map-category', 'hide_empty' => false ));
+								foreach($terms as $term) { ?>
+									<option value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+								<?php }
+							?>
+						</select>
+					</div>
 				</div>
-				<button id="import-gl-js-maps" class="button button-primary button-large">Import</button> -->
+				<button id="geojson-import-button" class="button button-primary button-large">Import</button>
+				<div id="geojson-import-result" style="display: none; margin-top: 10px;">
+					<span></span> features imported!
+				</div>
 			</div>
 		</div>
 

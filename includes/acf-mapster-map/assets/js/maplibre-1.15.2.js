@@ -39,4 +39,3 @@ define(["./shared"],(function(t){"use strict";var e=t.createCommonjsModule((func
 return maplibregl;
 
 })));
-//# sourceMappingURL=maplibre-gl.js.map

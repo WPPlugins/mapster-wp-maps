@@ -2,15 +2,97 @@
   class Mapster_Wordpress_Maps_Admin_API {
 
     public function mapster_wp_maps_import_features() {
-        register_rest_route('mapster-wp-maps', 'import', array(
+        register_rest_route('mapster-wp-maps', 'import-geojson', array(
             'methods'   => 'POST',
-            'callback'  => 'mapster_wp_maps_import',
+            'callback'  => 'mapster_wp_maps_import_geojson',
             'permission_callback' => function(){
                 return current_user_can( 'edit_posts' );
             },
         ));
 
-        function mapster_wp_maps_import($request) {
+        function mapster_wp_maps_import_geojson($request) {
+
+            $body = $request->get_body();
+            $decoded_body = json_decode($body);
+
+            $geojson = $decoded_body->file;
+            $category_id = $decoded_body->category;
+
+            $marker_count = 0;
+            $poly_count = 0;
+            $line_count = 0;
+
+            foreach($geojson->features as $feature) {
+              $feature_copy = clone $feature;
+              $feature_geojson = array(
+                "type" => "FeatureCollection",
+                "features" => array($feature_copy)
+              );
+
+              if($feature->geometry->type == 'Point') {
+                $marker_count = $marker_count + 1;
+                $new_shape = wp_insert_post(array(
+                  'post_type' => 'mapster-wp-location',
+                  'post_status' => 'publish',
+                  'post_title' => $feature->properties->name ? $feature->properties->name : $feature->geometry->type . ' ' . $marker_count
+                ));
+                if($category_id !== "") {
+                  wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+                }
+                mapster_setDefaults(acf_get_fields('group_6163732e0426e'), $new_shape);
+                mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+                update_field('location', json_encode($feature_geojson), $new_shape);
+              }
+              if($feature->geometry->type == 'Polygon' || $feature->geometry->type == 'MultiPolygon' ) {
+                $poly_count = $poly_count + 1;
+                $new_shape = wp_insert_post(array(
+                  'post_type' => 'mapster-wp-polygon',
+                  'post_status' => 'publish',
+                  'post_title' => $feature->properties->name ? $feature->properties->name : $feature->geometry->type . ' ' . $poly_count
+                ));
+                if($category_id !== "") {
+                  wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+                }
+                mapster_setDefaults(acf_get_fields('group_616379566202f'), $new_shape);
+                mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+                update_field('polygon', json_encode($feature_geojson), $new_shape);
+              }
+              if($feature->geometry->type == 'LineString' || $feature->geometry->type == 'MultiLineString' ) {
+                $line_count = $line_count + 1;
+                $new_shape = wp_insert_post(array(
+                  'post_type' => 'mapster-wp-line',
+                  'post_status' => 'publish',
+                  'post_title' => $feature->properties->name ? $feature->properties->name : $feature->geometry->type . ' ' . $line_count
+                ));
+                if($category_id !== "") {
+                  wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+                }
+                mapster_setDefaults(acf_get_fields('group_616377d62836b'), $new_shape);
+                mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+                update_field('line', json_encode($feature_geojson), $new_shape);
+              }
+
+            }
+
+            ob_get_clean();
+
+            return array(
+              "count" => $new_shape
+            );
+        }
+
+        register_rest_route('mapster-wp-maps', 'import-gl-js', array(
+            'methods'   => 'POST',
+            'callback'  => 'mapster_wp_maps_import_gl_js',
+            'permission_callback' => function(){
+                return current_user_can( 'edit_posts' );
+            },
+        ));
+
+        function mapster_wp_maps_import_gl_js($request) {
 
             $body = $request->get_body();
             $decoded_body = json_decode($body);
@@ -139,7 +221,8 @@
                   "terms" => $id,
                   "include_children" => false
                 )
-              )
+              ),
+              'posts_per_page' => -1
             );
             $the_query = new WP_Query( $args );
             if ( $the_query->have_posts() ) :
@@ -183,7 +266,8 @@
                     "terms" => $catsArray,
                     "include_children" => false
                   )
-                )
+                ),
+                'posts_per_page' => -1
               );
               $the_query = new WP_Query( $args );
               if ( $the_query->have_posts() ) :
@@ -262,7 +346,8 @@
                     "terms" => $categories,
                     "include_children" => false
                   )
-                )
+                ),
+                'posts_per_page' => -1
               );
               $the_query = new WP_Query( $args );
               if ( $the_query->have_posts() ) :
@@ -352,6 +437,11 @@ function mapster_replaceValueOrNot($template, $data) {
       }
     }
   }
+  foreach($data as $key=>$dataPiece) {
+    if(!isset($toReturn[$key])) {
+      $toReturn['custom_fields'][$key] = $dataPiece;
+    }
+  }
   return $toReturn;
 }
 
@@ -402,7 +492,7 @@ function mapster_getOnlyValues($object_id) {
     "title" => get_the_title($object_id),
     "content" => get_the_content($object_id),
     "categories" => mapster_getTermList($object_id),
-    "data" => array()
+    "data" => $field_object_data
   );
 
   foreach($field_object_data as $key=>$data) {
