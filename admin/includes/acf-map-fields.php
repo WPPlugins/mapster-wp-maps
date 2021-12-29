@@ -4264,6 +4264,88 @@ array(
 	),
 ),
 ),
+array(
+'key' => 'field_61ca464a6f328',
+'label' => 'Open Link on Click',
+'name' => 'open_link_on_click',
+'type' => 'true_false',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
+'key' => 'field_61ca46666f32a',
+'label' => 'Click Link',
+'name' => 'click_link',
+'type' => 'group',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61ca464a6f328',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_61ca465c6f329',
+		'label' => 'URL',
+		'name' => 'url',
+		'type' => 'text',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
+	),
+	array(
+		'key' => 'field_61ca46866f32b',
+		'label' => 'Open Link in New Tab',
+		'name' => 'open_link_in_new_tab',
+		'type' => 'true_false',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 1,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+),
+),
 ),
 'location' => array(
 array(
@@ -4298,5 +4380,5 @@ array(
 'description' => '',
 ));
 
-endif;
+endif;		
 ?>

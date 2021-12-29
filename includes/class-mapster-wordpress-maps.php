@@ -167,6 +167,7 @@ class Mapster_Wordpress_Maps {
 		$this->loader->add_action( 'manage_mapster-wp-map_posts_custom_column', $plugin_admin, 'custom_mapster_map_shortcode_column', 10, 2 );
 
 		$this->loader->add_filter( 'use_block_editor_for_post_type', $plugin_admin, 'mapster_maps_disable_gutenberg', 10, 2 );
+		$this->loader->add_filter( 'post_row_actions', $plugin_admin, 'mapster_wp_maps_row_action_menu', 10, 2 );
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
@@ -180,6 +181,7 @@ class Mapster_Wordpress_Maps {
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_map');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_features');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_category_features');
+		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_duplicate_post');
 		// $this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_template_map');
 
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'mapster_wp_maps_admin_notice' );

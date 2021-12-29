@@ -1,6 +1,55 @@
 <?php
   class Mapster_Wordpress_Maps_Admin_API {
 
+    public function mapster_wp_maps_duplicate_post() {
+        register_rest_route('mapster-wp-maps', 'duplicate', array(
+            'methods'   => 'POST',
+            'callback'  => 'mapster_wp_maps_duplication',
+            'permission_callback' => function(){
+                return current_user_can( 'edit_posts' );
+            },
+        ));
+
+        function mapster_wp_maps_duplication($request) {
+          $body = $request->get_body();
+          $decoded_body = json_decode($body);
+
+          $post_id = $decoded_body->id;
+
+          $old_post = get_post($post_id);
+          $new_post = array(
+        		'post_author'           => $old_post->post_author,
+        		'post_content'          => $old_post->post_content,
+        		'post_title'            => $old_post->post_title,
+        		'post_excerpt'          => $old_post->post_excerpt,
+        		'post_status'           => $old_post->post_status,
+        		'comment_status'        => $old_post->comment_status,
+        		'ping_status'           => $old_post->ping_status,
+        		'post_password'         => $old_post->post_password,
+        		'to_ping'               => $old_post->to_ping,
+        		'pinged'                => $old_post->pinged,
+        		'post_content_filtered' => $old_post->post_content_filtered,
+        		'post_parent'           => $old_post->post_parent,
+        		'menu_order'            => $old_post->menu_order,
+        		'post_type'             => $old_post->post_type,
+        		'post_mime_type'        => $old_post->post_mime_type
+          );
+
+          $new_post_id = wp_insert_post($new_post);
+        	if ($new_post_id) {
+        		$meta_data = get_post_meta($post_id);
+        		foreach($meta_data as $meta_key => $meta_value) {
+        			update_post_meta($new_post_id, $meta_key, maybe_unserialize($meta_value[0]));
+        		}
+        		return $new_post_id;
+        	}
+
+          return array(
+            "new_post_id" => $new_post_id
+          );
+        }
+    }
+
     public function mapster_wp_maps_import_features() {
         register_rest_route('mapster-wp-maps', 'import-geojson', array(
             'methods'   => 'POST',

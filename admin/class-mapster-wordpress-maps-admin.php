@@ -131,6 +131,15 @@ class Mapster_Wordpress_Maps_Admin {
 			wp_enqueue_script($this->plugin_name . '-popup', plugin_dir_url( __FILE__ ) . '/js/dist/mwp-popup.js', array('mapster_map_map_library'), $this->version);
 		}
 
+		if( $current_screen->id == "edit-mapster-wp-popup" ||  $current_screen->id == "edit-mapster-wp-map" || $current_screen->id == "edit-mapster-wp-location" || $current_screen->id == "edit-mapster-wp-line" || $current_screen->id == "edit-mapster-wp-polygon") {
+			wp_register_script($this->plugin_name . '-general', plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-general.js', array('jquery'), $this->version, true );
+			wp_localize_script($this->plugin_name . '-general', 'params', array(
+					'rest_url' => get_rest_url(),
+					'nonce' => wp_create_nonce( 'wp_rest' )
+			));
+			wp_enqueue_script($this->plugin_name . '-general');
+		}
+
 	}
 
 	/**
@@ -470,6 +479,19 @@ class Mapster_Wordpress_Maps_Admin {
 
 			update_option( 'mapster_default_header', $default_header_post );
 		}
+	}
+
+	/**
+	 * Add row action link
+	 *
+	 * @since    1.0.0
+	 */
+	public function mapster_wp_maps_row_action_menu($actions, $post)
+	{
+			if($post->post_type == 'mapster-wp-popup' || $post->post_type == 'mapster-wp-polygon' || $post->post_type == 'mapster-wp-location' || $post->post_type == 'mapster-wp-line' || $post->post_type == 'mapster-wp-map') {
+				$actions['mapster-wp-maps-duplicate'] = '<a id="mapster-' . $post->ID . '" class="mapster-duplicate" href="#">Duplicate</a>';
+			}
+			return $actions;
 	}
 
 	/**
