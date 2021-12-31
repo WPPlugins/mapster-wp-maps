@@ -274,6 +274,7 @@
 		initializeDraw();
 		initializeGeoJSON();
 		setValueChangeListeners();
+		setGeocoder();
 
 		if(getPostType() === 'line' || getPostType() === 'polygon') {
 			setUploader();
@@ -281,7 +282,6 @@
 
 		if(getPostType() === 'location') {
 			setLocationTypeListener();
-			setGeocoder();
 		}
 
 	}

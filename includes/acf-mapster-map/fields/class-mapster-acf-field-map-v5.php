@@ -54,7 +54,7 @@ class mapster_acf_field_map extends acf_field {
 		// $this->default_value = 'default';
 
 		$this->defaults = array(
-			'default_value'	=> '{ type : "FeatureCollection", features : [] }',
+			'default_value'	=> '{ "type" : "FeatureCollection", "features" : [] }',
 		);
 
 
@@ -233,6 +233,17 @@ class mapster_acf_field_map extends acf_field {
 					<?php } ?>
 					<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1) { ?>
 						<div class="acf-label">
+							<label>Search for address</label>
+							<p class="description">Enter address to move the map closer to your desired area.</p>
+						</div>
+						<div>
+							<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+							<ul id="mapster-geocoder-results"></ul>
+						</div>
+						<div class="button-container">
+							<div id="mapster-get-results" class="button button-primary">Search</div>
+						</div>
+						<div class="acf-label">
 							<label>Draw a line manually</label>
 							<p class="description">Click below and then click multiple times on the map to create a line. Click twice on the last point to complete the line.</p>
 						</div>
@@ -254,6 +265,17 @@ class mapster_acf_field_map extends acf_field {
 						</div>
 					<?php } ?>
 					<?php if(esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
+						<div class="acf-label">
+							<label>Search for address</label>
+							<p class="description">Enter address to move the map closer to your desired area.</p>
+						</div>
+						<div>
+							<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+							<ul id="mapster-geocoder-results"></ul>
+						</div>
+						<div class="button-container">
+							<div id="mapster-get-results" class="button button-primary">Search</div>
+						</div>
 						<div class="acf-label">
 							<label>Draw a polygon manually</label>
 							<p class="description">Click below and then click multiple times on the map to create a polygon. Connect to the beginning of the polygon to complete the shape.</p>

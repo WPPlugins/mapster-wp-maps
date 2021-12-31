@@ -7,6 +7,11 @@
 body .mapster-wp-maps .mapboxgl-ctrl-group button:not(:hover):not(:active),
 body .mapster-wp-maps .maplibregl-ctrl-group button:not(:hover):not(:active) {
   background-color: transparent;
+  padding: 0;
+  border: 0;
+  line-height: 1;
+  min-height: unset;
+  display: block;
 }
 body .mapster-wp-maps button.maplibregl-ctrl-attrib-button:not(:hover):not(:active),
 body .mapster-wp-maps button.mapboxgl-ctrl-attrib-button:not(:hover):not(:active),
