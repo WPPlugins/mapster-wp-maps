@@ -1909,6 +1909,176 @@ array(
 ),
 ),
 array(
+'key' => 'field_61cf84dc5e145',
+'label' => 'Submissions',
+'name' => '',
+'type' => 'tab',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'placement' => 'top',
+'endpoint' => 0,
+),
+array(
+'key' => 'field_61cf85285e146',
+'label' => 'Allow User Submissions',
+'name' => 'allow_user_submissions',
+'type' => 'true_false',
+'instructions' => 'Turning this on will generate a shortcut you can use to create a form that allows users to submit features to this map.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
+'key' => 'field_61d1f7a9c3e28',
+'label' => 'Modal Header',
+'name' => 'modal_header',
+'type' => 'text',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61cf85285e146',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => 'Submit a Feature',
+'placeholder' => '',
+'prepend' => '',
+'append' => '',
+'maxlength' => '',
+),
+array(
+'key' => 'field_61d1f7e1c3e2a',
+'label' => 'Modal Text',
+'name' => 'modal_text',
+'type' => 'textarea',
+'instructions' => 'Any instructions you want to give to users.',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61cf85285e146',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => '',
+'placeholder' => '',
+'maxlength' => '',
+'rows' => '',
+'new_lines' => '',
+),
+array(
+'key' => 'field_61d1f808c3e2b',
+'label' => 'Allow Points',
+'name' => 'allow_points',
+'type' => 'true_false',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61cf85285e146',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 1,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
+'key' => 'field_61d1f81fc3e2c',
+'label' => 'Allow Lines',
+'name' => 'allow_lines',
+'type' => 'true_false',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61cf85285e146',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 1,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
+'key' => 'field_61d1f828c3e2d',
+'label' => 'Allow Polygons',
+'name' => 'allow_polygons',
+'type' => 'true_false',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61cf85285e146',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 1,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
 'key' => 'field_61ae3c8d5599d',
 'label' => 'Custom',
 'name' => '',
@@ -4075,6 +4245,33 @@ array(
 'placeholder' => '',
 ),
 array(
+'key' => 'field_61d61953367da',
+'label' => 'Click on mobile',
+'name' => 'click_on_mobile',
+'type' => 'true_false',
+'instructions' => 'Allow click on mobile (hover cannot work in mobile devices).',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_616a60fd2218f',
+			'operator' => '==',
+			'value' => 'hover',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 1,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
 'key' => 'field_6168d546268fb',
 'label' => 'Popup',
 'name' => 'popup',
@@ -4380,5 +4577,5 @@ array(
 'description' => '',
 ));
 
-endif;		
+endif;
 ?>
