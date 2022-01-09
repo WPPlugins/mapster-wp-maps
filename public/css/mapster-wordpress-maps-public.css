@@ -4,6 +4,8 @@
  */
 
  /* Increasing specificity of Mapbox classes */
+body .mapster-submission-map .mapboxgl-ctrl-group button:not(:hover):not(:active),
+body .mapster-submission-map .maplibregl-ctrl-group button:not(:hover):not(:active),
 body .mapster-wp-maps .mapboxgl-ctrl-group button:not(:hover):not(:active),
 body .mapster-wp-maps .maplibregl-ctrl-group button:not(:hover):not(:active) {
   background-color: transparent;
