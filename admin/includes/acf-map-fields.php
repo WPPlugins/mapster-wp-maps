@@ -693,6 +693,25 @@ array(
 'ui_off_text' => 'Disable',
 ),
 array(
+'key' => 'field_61dcb6807d0b8',
+'label' => 'Open Popups in Sidebar',
+'name' => 'open_popups_in_sidebar',
+'type' => 'true_false',
+'instructions' => 'Instead of opening popups on features, this causes featured images, content, etc to load in a scrollable sidebar on the map.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => 'Enable',
+'ui_off_text' => 'Disable',
+),
+array(
 'key' => 'field_61636fb2af179',
 'label' => 'Controls',
 'name' => '',
@@ -1929,7 +1948,9 @@ array(
 'label' => 'Allow User Submissions',
 'name' => 'allow_user_submissions',
 'type' => 'true_false',
-'instructions' => 'Turning this on will generate a shortcut you can use to create a form that allows users to submit features to this map.',
+'instructions' => 'NOTE: FEATURE STILL IN DEVELOPMENT.
+
+Turning this on will generate a shortcut you can use to create a form that allows users to submit features to this map.',
 'required' => 0,
 'conditional_logic' => 0,
 'wrapper' => array(
@@ -4314,13 +4335,46 @@ array(
 		'maxlength' => '',
 	),
 	array(
+		'key' => 'field_61db0c22f9454',
+		'label' => 'Image Type',
+		'name' => 'image_type',
+		'type' => 'select',
+		'instructions' => 'Select either a single featured image or a gallery of images that will show as a slideshow.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'feature-image' => 'Feature Image',
+			'gallery' => 'Gallery',
+		),
+		'default_value' => 'feature-image',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
+	),
+	array(
 		'key' => 'field_6169fcb16e64b',
 		'label' => 'Featured Image',
 		'name' => 'featured_image',
 		'type' => 'image',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61db0c22f9454',
+					'operator' => '==',
+					'value' => 'feature-image',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -4336,6 +4390,27 @@ array(
 		'max_height' => '',
 		'max_size' => '',
 		'mime_types' => '',
+	),
+	array(
+		'key' => 'field_61dcb4a861391',
+		'label' => 'Images',
+		'name' => 'images',
+		'type' => 'photo_gallery',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'fields[images' => array(
+			'edit_modal' => 'Default',
+			'images_limit' => '',
+			'remove_edit_button' => 'No',
+			'remove_delete_button' => 'No',
+		),
+		'edit_modal' => 'Default',
 	),
 	array(
 		'key' => 'field_6169fc9c6e64a',

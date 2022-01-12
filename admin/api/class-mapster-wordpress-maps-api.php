@@ -558,7 +558,7 @@ function mapster_getOnlyValues($object_id) {
       if($single_feature_data['data'][$key]['featured_image']) {
         $newImageData = array();
         $newImageData['id'] = $single_feature_data['data'][$key]['featured_image']['id'];
-        $newImageData['url'] = $single_feature_data['data'][$key]['featured_image']['url'];
+        $newImageData['url'] = $single_feature_data['data'][$key]['featured_image']['sizes']['medium'];
         $single_feature_data['data'][$key]['featured_image'] = $newImageData;
       }
     }
