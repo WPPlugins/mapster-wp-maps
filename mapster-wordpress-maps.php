@@ -16,7 +16,7 @@
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Wordpress Maps is the smoothest, easiest way to make maps for your site. No API keys required.
- * Version:           0.5.8
+ * Version:           0.5.9
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
@@ -41,7 +41,7 @@ terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.5.8' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '0.5.9' );
 
 if ( ! class_exists( 'ACF' ) ) {
 	include_once( plugin_dir_path( __FILE__ ) . 'includes/acf/acf.php' );
@@ -55,7 +55,7 @@ if ( ! class_exists( 'ACF' ) ) {
 	}
 }
 include_once( plugin_dir_path( __FILE__ ) . 'includes/acf-mapster-map/acf-mapster-map.php' );
-include_once( plugin_dir_path( __FILE__ ) . 'includes/acf-photo-gallery-field/navz-photo-gallery.php' );
+// include_once( plugin_dir_path( __FILE__ ) . 'includes/acf-photo-gallery-field/navz-photo-gallery.php' );
 include_once( plugin_dir_path( __FILE__ ) . 'admin/includes/acf-map-fields.php' );
 
 /**

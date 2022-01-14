@@ -372,17 +372,23 @@
             }
             // Normal feature additions
             $minimized_location_data = array();
-            foreach($minimized_data['locations'] as $location) {
-              array_push($minimized_location_data, mapster_getOnlyValues($location->ID));
+            if(is_array($minimized_data['locations'])) {
+              foreach($minimized_data['locations'] as $location) {
+                array_push($minimized_location_data, mapster_getOnlyValues($location->ID));
+              }
             }
             $minimized_line_data = array();
-            foreach($minimized_data['lines'] as $line) {
-              array_push($minimized_line_data, mapster_getOnlyValues($line->ID));
+            if(is_array($minimized_data['lines'])) {
+              foreach($minimized_data['lines'] as $line) {
+                array_push($minimized_line_data, mapster_getOnlyValues($line->ID));
+              }
             }
 
             $minimized_polygon_data = array();
-            foreach($minimized_data['polygons'] as $polygon) {
-              array_push($minimized_polygon_data, mapster_getOnlyValues($polygon->ID));
+            if(is_array($minimized_data['polygons'])) {
+              foreach($minimized_data['polygons'] as $polygon) {
+                array_push($minimized_polygon_data, mapster_getOnlyValues($polygon->ID));
+              }
             }
             // Check for category additions
             $categories = get_field('add_by_category', $post_id);

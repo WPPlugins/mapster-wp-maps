@@ -4395,22 +4395,28 @@ array(
 		'key' => 'field_61dcb4a861391',
 		'label' => 'Images',
 		'name' => 'images',
-		'type' => 'photo_gallery',
-		'instructions' => '',
+		'type' => 'text',
+		'instructions' => 'FEATURE UNDER CONSTRUCTION. Please use a single featured image for now.',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61db0c22f9454',
+					'operator' => '==',
+					'value' => 'gallery',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
 			'id' => '',
 		),
-		'fields[images' => array(
-			'edit_modal' => 'Default',
-			'images_limit' => '',
-			'remove_edit_button' => 'No',
-			'remove_delete_button' => 'No',
-		),
-		'edit_modal' => 'Default',
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
 	),
 	array(
 		'key' => 'field_6169fc9c6e64a',
