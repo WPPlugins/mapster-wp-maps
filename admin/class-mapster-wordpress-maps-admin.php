@@ -104,7 +104,7 @@ class Mapster_Wordpress_Maps_Admin {
 			} else {
 				wp_enqueue_script('mapster_map_map_library', plugin_dir_url( __FILE__ ) . "js/vendor/maplibre-1.15.2.js", array('jquery'), $this->version);
 			}
-			wp_enqueue_script('mapster_map_turf_js', plugin_dir_url( __FILE__ ) . "js/vendor/turf-6.5.0.js", array('mapster_map_map_library'), $this->version);
+			wp_enqueue_script('mapster_map_turf_js', plugin_dir_url( __FILE__ ) . "js/vendor/custom-turf.js", array('mapster_map_map_library'), $this->version);
 			wp_enqueue_script('mapster_map_directions_js', plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-directions-4.1.0.js", array('mapster_map_turf_js'), $this->version);
 			wp_enqueue_script('mapster_map_geocoder_js', plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-geocoder-4.7.2.js", array('mapster_map_directions_js'), $this->version);
 			wp_enqueue_script('mapster_map_geosearch_js', plugin_dir_url( __FILE__ ) . "js/vendor/leaflet-geosearch-3.0.5.js", array('mapster_map_geocoder_js'), $this->version);

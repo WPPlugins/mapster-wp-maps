@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 0.5.10
+Stable tag: 0.5.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,16 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 0.5.11 =
+* Conditional script loading
+* Editor improvements adding/deleting
+* Editor improvements clustering icons
+* Addition of gallery slideshow to popups
+* Ability to open popups in a sidebar instead
+* Ability to enter in location coordinates directly
 = 0.5.10 =
+* More API bug fixes
+= 0.5.9 =
 * Bug fixes editor
 * Bug fixes API
 * Marker fix for category filter
