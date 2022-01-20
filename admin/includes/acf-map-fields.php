@@ -494,6 +494,25 @@ array(
 		'ui_on_text' => '',
 		'ui_off_text' => '',
 	),
+	array(
+		'key' => 'field_61e82dfbea012',
+		'label' => 'Duplicate horizontally',
+		'name' => 'duplicate_horizontally',
+		'type' => 'true_false',
+		'instructions' => 'This makes copies of the world map horizontally.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 1,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
 ),
 ),
 array(
@@ -697,7 +716,7 @@ array(
 'label' => 'Open Popups in Sidebar',
 'name' => 'open_popups_in_sidebar',
 'type' => 'true_false',
-'instructions' => 'Instead of opening popups on features, this causes featured images, content, etc to load in a scrollable sidebar on the map.',
+'instructions' => 'Instead of opening popups on features, this causes featured images, content, etc to load in a scrollable sidebar on the map. Your popup custom styles will still be applied here.',
 'required' => 0,
 'conditional_logic' => 0,
 'wrapper' => array(
@@ -1537,6 +1556,33 @@ array(
 				'ui_off_text' => '',
 			),
 			array(
+				'key' => 'field_61e82f8a5a145',
+				'label' => 'Placeholder',
+				'name' => 'placeholder',
+				'type' => 'text',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_61676ba779239',
+							'operator' => '==',
+							'value' => '1',
+						),
+					),
+				),
+				'wrapper' => array(
+					'width' => '55',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => 'Click to select a place',
+				'placeholder' => '',
+				'prepend' => '',
+				'append' => '',
+				'maxlength' => '',
+			),
+			array(
 				'key' => 'field_61676bb57923a',
 				'label' => 'Position',
 				'name' => 'position',
@@ -1553,7 +1599,7 @@ array(
 					),
 				),
 				'wrapper' => array(
-					'width' => '30',
+					'width' => '55',
 					'class' => '',
 					'id' => '',
 				),
@@ -4395,8 +4441,8 @@ array(
 		'key' => 'field_61dcb4a861391',
 		'label' => 'Images',
 		'name' => 'images',
-		'type' => 'text',
-		'instructions' => 'FEATURE UNDER CONSTRUCTION. Please use a single featured image for now.',
+		'type' => 'photo_gallery',
+		'instructions' => '',
 		'required' => 0,
 		'conditional_logic' => array(
 			array(
@@ -4412,11 +4458,13 @@ array(
 			'class' => '',
 			'id' => '',
 		),
-		'default_value' => '',
-		'placeholder' => '',
-		'prepend' => '',
-		'append' => '',
-		'maxlength' => '',
+		'fields[images' => array(
+			'edit_modal' => 'Default',
+			'images_limit' => '',
+			'remove_edit_button' => 'No',
+			'remove_delete_button' => 'No',
+		),
+		'edit_modal' => 'Default',
 	),
 	array(
 		'key' => 'field_6169fc9c6e64a',

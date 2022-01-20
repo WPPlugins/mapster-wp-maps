@@ -129,6 +129,9 @@ class Mapster_Wordpress_Maps_Public {
 		if(get_field('filter', $atts['id'])['custom_search_filter']['include_geocoder'] == true) {
 			$geocoder_enabled = true;
 		};
+		if(get_field('filter', $atts['id'])['filter_dropdown']['enable'] == true) {
+			$geocoder_enabled = true;
+		};
 
 		$last_dependency = 'jquery';
 		if($map_provider === 'maplibre') {
