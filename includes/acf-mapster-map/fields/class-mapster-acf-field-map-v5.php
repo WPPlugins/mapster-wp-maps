@@ -230,6 +230,19 @@ class mapster_acf_field_map extends acf_field {
 						</div>
 						<div id="draw-point" class="button button-primary"><?php echo $field['value'] ? 'Replace' : 'Start'; ?> Drawing</div>
 						<div id="draw-delete" class="button button-secondary">Delete</div>
+						<div class="mapster-map-line">
+							<div>OR</div> <hr />
+						</div>
+						<div class="acf-label">
+							<label>Manual entry</label>
+						</div>
+						<div>
+							<div class="point-inputs">
+								<input id="mapster-map-point-longitude" type="text" placeholder="Longitude" />
+								<input id="mapster-map-point-latitude" type="text" placeholder="Latitude" />
+							</div>
+							<div id="set-manual-point" class="button button-primary">Set Point</div>
+						</div>
 					<?php } ?>
 					<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1) { ?>
 						<div class="acf-label">
@@ -295,14 +308,6 @@ class mapster_acf_field_map extends acf_field {
 						</div>
 						<div>
 							<input id="mapster-map-upload" data-type="Polygon" type="file" />'
-						</div>
-					<?php } ?>
-				</div>
-				<div class="mapster-map-input-container">
-					<?php if(esc_attr($field['mapster-draw-type-point']) == 1) { ?>
-						<div class="acf-label" style="margin-top: 50px;">
-							<label>Current Location Coordinates</label>
-							<p class="description"><span id="current-coordinates"></span></p>
 						</div>
 					<?php } ?>
 				</div>

@@ -598,6 +598,13 @@ function mapster_getOnlyValues($object_id) {
         }
       }
 
+      if($key == 'images') {
+        foreach($field_object_data[$key]['value'] as $image) {
+          $thisAttachment = wp_get_attachment_image_src($image['id'], 'medium');
+          array_push($single_feature_data['data']['popup']['images'], $thisAttachment[0]);
+        }
+      }
+
       if($key === 'icon') {
         $newImageData = array();
         $newImageData['id'] = $single_feature_data['data'][$key]['icon_properties']['icon-image']['id'];

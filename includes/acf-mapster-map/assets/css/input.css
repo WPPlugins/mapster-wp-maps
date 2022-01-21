@@ -12,14 +12,18 @@
   text-align: right;
   margin-top: 10px;
 }
+.mapster-map-container .mapster-map-input-container .point-inputs {
+  display: flex;
+  margin-bottom: 5px;
+}
 .mapster-map-container #finish-drawing div {
   margin-top: 10px;
   display: none;
 }
 .mapster-map-container .mapster-map-line {
   display: flex;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
   font-size: 15px;
   font-weight: bold;
 }

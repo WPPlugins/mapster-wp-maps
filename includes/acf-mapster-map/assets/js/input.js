@@ -136,6 +136,22 @@
 		}
 	}
 
+	function setManualEntryListener() {
+		$(document).on('click', '#set-manual-point', function() {
+			let longitude = $('#mapster-map-point-longitude').val();
+			let latitude = $('#mapster-map-point-latitude').val();
+			var newGeoJSON = { type : "FeatureCollection", features : [{
+				type : "Feature",
+				properties : {},
+				geometry : {
+					type : "Point",
+					coordinates : [ parseFloat(longitude), parseFloat(latitude) ]
+				}
+			}]}
+			setGeoJSON(newGeoJSON)
+		})
+	}
+
 	function setPaintAndLayoutProperties() {
 		var values = getACFValues()
 		if(getPostType() === 'location' && getLocationType() === 'marker') {
@@ -282,6 +298,7 @@
 
 		if(getPostType() === 'location') {
 			setLocationTypeListener();
+			setManualEntryListener();
 		}
 
 	}
@@ -516,9 +533,11 @@
 	function showCurrentCoordinates() {
 		if(getGeoJSON().features[0]) {
 			var coordinates = getGeoJSON().features[0].geometry.coordinates;
-			$('#current-coordinates').html(coordinates.join(', '));
+			$('#mapster-map-point-longitude').val(coordinates[0]);
+			$('#mapster-map-point-latitude').val(coordinates[1]);
 		} else {
-			$('#current-coordinates').html('');
+			$('#mapster-map-point-longitude').val('');
+			$('#mapster-map-point-latitude').val('');
 		}
 	}
 
