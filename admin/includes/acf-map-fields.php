@@ -1757,6 +1757,33 @@ array(
 				'ajax' => 0,
 				'placeholder' => '',
 			),
+			array(
+				'key' => 'field_61eca4017cd31',
+				'label' => 'Initial Visibility',
+				'name' => 'initial_visibility',
+				'type' => 'true_false',
+				'instructions' => 'Start with all categories enabled or disabled.',
+				'required' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_61676c53af8b4',
+							'operator' => '==',
+							'value' => '1',
+						),
+					),
+				),
+				'wrapper' => array(
+					'width' => '55',
+					'class' => '',
+					'id' => '',
+				),
+				'message' => '',
+				'default_value' => 1,
+				'ui' => 1,
+				'ui_on_text' => 'Enabled',
+				'ui_off_text' => 'Disabled',
+			),
 		),
 	),
 ),
