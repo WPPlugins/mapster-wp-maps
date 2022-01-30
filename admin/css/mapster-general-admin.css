@@ -1,4 +1,8 @@
 
+.wrap .add-new-h2.mapster-add-submission-shortcode-button {
+  border: none;
+}
+
 .menu-icon-mapster-wp-map ul li:nth-child(3) {
   display: none;
 }

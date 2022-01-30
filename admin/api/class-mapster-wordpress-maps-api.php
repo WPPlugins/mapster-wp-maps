@@ -1,5 +1,85 @@
 <?php
   class Mapster_Wordpress_Maps_Admin_API {
+    
+    public function mapster_wp_maps_frontend_submission() {
+        register_rest_route('mapster-wp-maps', 'add-feature', array(
+            'methods'   => 'POST',
+            'callback'  => 'mapster_wp_maps_add_feature',
+            'permission_callback' => function(){
+                return true; // open to public
+            },
+        ));
+
+        function mapster_wp_maps_add_feature($request) {
+
+          $body = $request->get_body();
+          $decoded_body = json_decode($body);
+
+          $feature = $decoded_body->feature;
+          $post_title = $decoded_body->post_title;
+          $post_description = $decoded_body->post_description;
+          $category_id = $decoded_body->category_id;
+          $publish = $decoded_body->publish;
+
+          $feature_copy = clone $feature;
+          $feature_geojson = array(
+            "type" => "FeatureCollection",
+            "features" => array($feature_copy)
+          );
+
+          if($feature->geometry->type == 'Point') {
+            $new_shape = wp_insert_post(array(
+              'post_type' => 'mapster-wp-location',
+              'post_status' => $publish == 'false' ? 'draft' : 'publish',
+              'post_title' => $post_title,
+              'post_content' => $post_description
+            ));
+            if($category_id !== "") {
+              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+            }
+            mapster_setDefaults(acf_get_fields('group_6163732e0426e'), $new_shape);
+            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+            update_field('location', json_encode($feature_geojson), $new_shape);
+          }
+          if($feature->geometry->type == 'Polygon' || $feature->geometry->type == 'MultiPolygon' ) {
+            $new_shape = wp_insert_post(array(
+              'post_type' => 'mapster-wp-polygon',
+              'post_status' => $publish == 'false' ? 'draft' : 'publish',
+              'post_title' => $post_title,
+              'post_content' => $post_description
+            ));
+            if($category_id !== "") {
+              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+            }
+            mapster_setDefaults(acf_get_fields('group_616379566202f'), $new_shape);
+            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+            update_field('polygon', json_encode($feature_geojson), $new_shape);
+          }
+          if($feature->geometry->type == 'LineString' || $feature->geometry->type == 'MultiLineString' ) {
+            $new_shape = wp_insert_post(array(
+              'post_type' => 'mapster-wp-line',
+              'post_status' => $publish == 'false' ? 'draft' : 'publish',
+              'post_title' => $post_title,
+              'post_content' => $post_description
+            ));
+            if($category_id !== "") {
+              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
+            }
+            mapster_setDefaults(acf_get_fields('group_616377d62836b'), $new_shape);
+            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
+
+            update_field('line', json_encode($feature_geojson), $new_shape);
+          }
+
+          ob_get_clean();
+
+          return array(
+            "new_feature" => $new_shape
+          );
+        }
+    }
 
     public function mapster_wp_maps_duplicate_post() {
         register_rest_route('mapster-wp-maps', 'duplicate', array(

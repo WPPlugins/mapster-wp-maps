@@ -16,4 +16,15 @@
     })
   })
 
+  $(document).on('change', '.mapster-submission-value', function() {
+    let thisVal = $(this).is(':checkbox') ? $(this).is(':checked') : $(this).val();
+    let thisID = $(this).attr('id');
+    $('#' + thisID + '-val').html(thisVal);
+  });
+  $(document).on('keyup', '.mapster-submission-value', function() {
+    let thisVal = $(this).is(':checkbox') ? $(this).is(':checked') : $(this).val();
+    let thisID = $(this).attr('id');
+    $('#' + thisID + '-val').html(thisVal);
+  });
+
 })(jQuery)
