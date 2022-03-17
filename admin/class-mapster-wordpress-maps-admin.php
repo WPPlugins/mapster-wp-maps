@@ -92,6 +92,14 @@ class Mapster_Wordpress_Maps_Admin {
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
 
+		$additional_plugins = array('Mwm_Store_Locator');
+		$loaded_plugins = array();
+		foreach($additional_plugins as $plugin_class) {
+			if(class_exists($plugin_class)) {
+				array_push($loaded_plugins, $plugin_class);
+			}
+		}
+
   	$current_screen = get_current_screen();
   	if( $current_screen->id === "mapster-wp-map" ) {
 			$settings_page_id = get_option('mapster_settings_page');
@@ -108,10 +116,12 @@ class Mapster_Wordpress_Maps_Admin {
 			wp_enqueue_script('mapster_map_directions_js', plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-directions-4.1.0.js", array('mapster_map_turf_js'), $this->version);
 			wp_enqueue_script('mapster_map_geocoder_js', plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-geocoder-4.7.2.js", array('mapster_map_directions_js'), $this->version);
 			wp_enqueue_script('mapster_map_geosearch_js', plugin_dir_url( __FILE__ ) . "js/vendor/leaflet-geosearch-3.0.5.js", array('mapster_map_geocoder_js'), $this->version);
-			wp_register_script($this->plugin_name, plugin_dir_url( __FILE__ ) . '/js/dist/mwp.js', array('mapster_map_geosearch_js'), $this->version, 'all' );
+			wp_register_script($this->plugin_name, plugin_dir_url( __FILE__ ) . '/js/dist/mwp.js', array('mapster_map_geosearch_js'), $this->version, true );
 			wp_localize_script($this->plugin_name, 'params', array(
 					'public' => false,
 					'rest_url' => get_rest_url(),
+					'loaded_plugins' => $loaded_plugins,
+					'directory' => plugin_dir_url( __FILE__ ),
 					'mapbox_access_token' => $access_token
 			));
 			wp_enqueue_script( $this->plugin_name );
@@ -475,14 +485,14 @@ class Mapster_Wordpress_Maps_Admin {
 	 * @since    1.0.0
 	 */
 	public function add_mapster_wp_map_metabox() {
-		add_meta_box( 'mapster-wp-map-preview', 'Map Preview', 'my_meta_box_callback',
+		add_meta_box( 'mapster-wp-maps-preview', 'Map Preview', 'my_meta_box_callback',
 				'mapster-wp-map', 'normal', 'core',
 				array(
 						'__block_editor_compatible_meta_box' => true,
 				)
 		);
 		function my_meta_box_callback() {
-			echo '<div id="map" style="width: 100%; height: 400px;"></div>';
+			echo '<div id="mapster-wp-maps-map" style="width: 100%; height: 400px;"></div>';
 		}
 	}
 
@@ -599,6 +609,30 @@ class Mapster_Wordpress_Maps_Admin {
 			if(isset($current_get_vars['post_type']) && isset($current_get_vars['page']) && $current_get_vars['post_type'] == 'mapster-wp-map' && $current_get_vars['page'] == 'wordpress-maps-settings') {
 				acf_form_head();
 			}
+	}
+
+	/**
+	 * If a plugin is enabled, then return certain fields
+	 *
+	 * @since    1.0.0
+	 */
+	function mapster_wp_maps_determine_field_visibility( $field ) {
+		$return_field = $field;
+
+		$mwm_mapbox_link_fields = array('secret_access_token');
+
+		$plugin_addons = array('mwm-mapbox-link/mwm-mapbox-link.php');
+		$plugin_fields = array($mwm_mapbox_link_fields);
+
+		foreach($plugin_addons as $key=>$plugin_name) {
+			if(in_array($field['_name'], $plugin_fields[$key])) {
+				if(!is_plugin_active($plugin_name)) {
+					$return_field = false;
+				}
+			}
+		}
+
+		return $return_field;
 	}
 
 	/**

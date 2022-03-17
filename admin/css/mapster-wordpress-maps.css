@@ -179,6 +179,103 @@
   background : #eee;
 }
 
+.mapster-list-control.mapster-store-locator.mapster-mobile {
+  width: 100%;
+  margin-left: 0px;
+}
+
+.mapster-list-control.mapster-store-locator .mapboxgl-ctrl-geocoder {
+  float: none;
+  margin-left: -5px;
+  margin-top: -5px;
+  margin-right: -5px;
+  width: 300px;
+  margin-bottom: 10px;
+}
+
+.mapster-list-control.mapster-store-locator .mapboxgl-ctrl-geocoder input[type=text] {
+  border: none;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-list-control-content, .mapster-list-control.mapster-store-locator .mapster-list-control-single-content {
+  overflow-y: auto;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-list-title {
+  font-size: 15px;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-list-address {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.mapster-list-control.mapster-store-locator a {
+  text-decoration: none;
+}
+.mapster-list-control.mapster-store-locator .mapster-select {
+  float: right;
+  margin-left: 10px;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-results {
+  padding: 5px;
+  border: thin solid #eee;
+  cursor: pointer;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-results:hover {
+  background: #eee;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item img {
+  width: 100%;
+  padding: 7px;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item h3 {
+  font-size : 25px;
+  padding-top: 10px;
+  font-weight: bold;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-phone-number {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-address {
+  font-size: 14px;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-directions {
+  width: 100%;
+  padding: 10px;
+  font-size: 12px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item h4 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-hoo > div {
+  display: flex;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-hoo > div > div {
+  width: 50%;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-hoo > div > div:nth-child(2) p {
+  text-align: right;
+}
+
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-social-media {
+  display: flex;
+  margin-top: 10px;
+}
+.mapster-list-control.mapster-store-locator .mapster-store-locator-item .mapster-store-locator-social-media > div {
+  flex: 1;
+}
+
 /* // From: Pitch toggle control for Mapbox GL JS — http://fuzzytolerance.info/blog/2017/01/30/Pitch-toggle-control-for-Mapbox-GL-JS/ */
 .mapboxgl-ctrl-pitchtoggle-3d {
     background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCI+ICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkeT0iLjM1ZW0iIHN0eWxlPSJmb250LXNpemU6IDE0cHg7IGZvbnQtZmFtaWx5OiAnSGVsdmV0aWNhIE5ldWUnLEFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmOyBmb250LXdlaWdodDogYm9sZDsgdGV4dC1hbmNob3I6IG1pZGRsZTsiPjNEPC90ZXh0Pjwvc3ZnPg==);
@@ -196,6 +293,11 @@
   background: white;
   padding: 10px;
   overflow: auto;
+  overflow-x: visible;
+}
+.mapster-sidebar-popup-exit {
+  text-align: right;
+  cursor: pointer;
 }
 
 /* Slider */

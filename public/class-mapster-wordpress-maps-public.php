@@ -60,6 +60,7 @@ class Mapster_Wordpress_Maps_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
+			wp_enqueue_style('dashicons');
 			wp_register_style('mapster_map_mapbox_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-2.4.1.css", array(), $this->version);
 			wp_register_style('mapster_map_maplibre_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/maplibre-1.15.2.css", array(), $this->version);
 			wp_register_style('mapster_map_directions_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/directions.css", array(), $this->version);
@@ -213,12 +214,22 @@ class Mapster_Wordpress_Maps_Public {
 	 */
 	public function mapster_wordpress_maps_shortcode_display( $atts ){
 
+		$additional_plugins = array('Mwm_Store_Locator');
+		$loaded_plugins = array();
+		foreach($additional_plugins as $plugin_class) {
+			if(class_exists($plugin_class)) {
+				array_push($loaded_plugins, $plugin_class);
+			}
+		}
+
 		// Handle script loading
 		$settings_page_id = get_option('mapster_settings_page');
 		$access_token = get_field('default_access_token', $settings_page_id);
 		$injectedParams = array(
 				'public' => true,
 				'rest_url' => get_rest_url(),
+				'loaded_plugins' => $loaded_plugins,
+				'directory' => plugin_dir_url( __FILE__ ),
 				'mapbox_access_token' => $access_token
 		);
 
@@ -246,22 +257,22 @@ class Mapster_Wordpress_Maps_Public {
 			wp_enqueue_script('mapster_map_'.$map_provider, plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.4.1.js", array($last_dependency), $this->version);
 			$last_dependency = 'mapster_map_'.$map_provider;
 		}
-		wp_enqueue_script('mapster_map_'.$map_provider.'_turf', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/custom-turf.js", array($last_dependency), $this->version);
-		$last_dependency = 'mapster_map_'.$map_provider.'_turf';
+		wp_enqueue_script('mapster_map_turf', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/custom-turf.js", array($last_dependency), $this->version);
+		$last_dependency = 'mapster_map_turf';
 
 		if($directions_enabled) {
 			wp_enqueue_style( "mapster_map_directions_css" );
-			wp_enqueue_script('mapster_map_'.$map_provider.'_directions_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-directions-4.1.0.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_'.$map_provider.'_directions_js';
+			wp_enqueue_script('mapster_map_directions_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-directions-4.1.0.js", array($last_dependency), $this->version);
+			$last_dependency = 'mapster_map_directions_js';
 		}
 		if($geocoder_enabled) {
 			wp_enqueue_style( "mapster_map_geocoder_css" );
-			wp_enqueue_script('mapster_map_'.$map_provider.'_geocoder_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-geocoder-4.7.2.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_'.$map_provider.'_geocoder_js';
+			wp_enqueue_script('mapster_map_geocoder_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-geocoder-4.7.2.js", array($last_dependency), $this->version);
+			$last_dependency = 'mapster_map_geocoder_js';
 		}
-		wp_register_script( $this->plugin_name . "_".$map_provider, plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp.js', array($last_dependency), mt_rand(10,1000), 'all' );
-		wp_localize_script( $this->plugin_name . "_".$map_provider, 'params', $injectedParams);
-		wp_enqueue_script( $this->plugin_name . "_".$map_provider);
+		wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp.js', array($last_dependency), $this->version, true );
+		wp_localize_script( $this->plugin_name, 'params', $injectedParams);
+		wp_enqueue_script( $this->plugin_name);
 
 		wp_enqueue_style( "mapster_map_".$map_provider."_css" );
 		wp_enqueue_style( $this->plugin_name );

@@ -274,7 +274,7 @@ class mapster_acf_field_map extends acf_field {
 							<p class="description">Upload a GeoJSON with a single LineString feature. See an example.</p>
 						</div>
 						<div>
-							<input id="mapster-map-upload" data-type="LineString" type="file" />'
+							<input id="mapster-map-upload" data-type="LineString,MultiLineString" type="file" />'
 						</div>
 					<?php } ?>
 					<?php if(esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
@@ -307,7 +307,7 @@ class mapster_acf_field_map extends acf_field {
 							<p class="description">Upload a GeoJSON with a single Polygon feature. See an example.</p>
 						</div>
 						<div>
-							<input id="mapster-map-upload" data-type="Polygon" type="file" />'
+							<input id="mapster-map-upload" data-type="Polygon,MultiPolygon" type="file" />'
 						</div>
 					<?php } ?>
 				</div>
@@ -338,23 +338,25 @@ class mapster_acf_field_map extends acf_field {
 		$url = $this->settings['url'];
 		$version = $this->settings['version'];
 
-  	$current_screen = get_current_screen();
-  	if( $current_screen->id !== "mapster-wp-map" ) {
+		if( function_exists('get_current_screen') ) {
+	  	$current_screen = get_current_screen();
+	  	if( $current_screen->id !== "mapster-wp-map" ) {
 
-			// register & include JS
-			wp_enqueue_script('mapster_map_field_turf_js', "{$url}assets/js/turf.js", array('acf-input'), $version);
-			wp_enqueue_script('mapster_map_field_maplibre_js', "{$url}assets/js/maplibre-1.15.2.js", array('mapster_map_field_turf_js'), $version);
-			wp_enqueue_script('mapster_map_field_mapbox_draw_js', "{$url}assets/js/mapbox-gl-draw.js", array('mapster_map_field_maplibre_js'), $version);
-			wp_enqueue_script('mapster_map_field_geosearch_js', "{$url}assets/js/leaflet-geosearch-3.0.5.js", array('mapster_map_field_mapbox_draw_js'), $version);
-			wp_enqueue_script('mapster_map_field_geojsonhint_js', "{$url}assets/js/geojsonhint.js", array('mapster_map_field_mapbox_draw_js'), $version);
-			wp_enqueue_script('mapster_mapbox_field_js', "{$url}assets/js/input.js", array('mapster_map_field_geojsonhint_js'), $version);
+				// register & include JS
+				wp_enqueue_script('mapster_map_field_turf_js', "{$url}assets/js/turf.js", array('acf-input'), $version);
+				wp_enqueue_script('mapster_map_field_maplibre_js', "{$url}assets/js/maplibre-1.15.2.js", array('mapster_map_field_turf_js'), $version);
+				wp_enqueue_script('mapster_map_field_mapbox_draw_js', "{$url}assets/js/mapbox-gl-draw.js", array('mapster_map_field_maplibre_js'), $version);
+				wp_enqueue_script('mapster_map_field_geosearch_js', "{$url}assets/js/leaflet-geosearch-3.0.5.js", array('mapster_map_field_mapbox_draw_js'), $version);
+				wp_enqueue_script('mapster_map_field_geojsonhint_js', "{$url}assets/js/geojsonhint.js", array('mapster_map_field_mapbox_draw_js'), $version);
+				wp_enqueue_script('mapster_mapbox_field_js', "{$url}assets/js/input.js", array('mapster_map_field_geojsonhint_js'), $version);
 
-			// register & include CSS
-			wp_enqueue_style('mapster_map_field_maplibre_css', "{$url}assets/css/maplibre-1.15.2.css", array('acf-input'), $version);
-			wp_enqueue_style('mapster_map_field_geosearch_css', "{$url}assets/css/leaflet-geosearch-3.0.5.css", array('mapster_map_field_maplibre_css'), $version);
-			wp_enqueue_style('mapster_map_field_maplibre_draw_css', "{$url}assets/css/mapbox-gl-draw.css", array('mapster_map_field_geosearch_css'), $version);
-			wp_enqueue_style('mapster_map_field_css', "{$url}assets/css/input.css", array('mapster_map_field_maplibre_draw_css'), $version);
+				// register & include CSS
+				wp_enqueue_style('mapster_map_field_maplibre_css', "{$url}assets/css/maplibre-1.15.2.css", array('acf-input'), $version);
+				wp_enqueue_style('mapster_map_field_geosearch_css', "{$url}assets/css/leaflet-geosearch-3.0.5.css", array('mapster_map_field_maplibre_css'), $version);
+				wp_enqueue_style('mapster_map_field_maplibre_draw_css', "{$url}assets/css/mapbox-gl-draw.css", array('mapster_map_field_geosearch_css'), $version);
+				wp_enqueue_style('mapster_map_field_css', "{$url}assets/css/input.css", array('mapster_map_field_maplibre_draw_css'), $version);
 
+			}
 		}
 
 	}

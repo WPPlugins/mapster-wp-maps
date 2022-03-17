@@ -556,7 +556,7 @@
 	    } else {
 	      const errors = geojsonhint.hint(file)
 	      if(errors.length === 0) {
-					var feature = file.features.find(feature => feature.geometry.type === $('#mapster-map-upload').data('type'));
+					var feature = file.features.find(feature => $('#mapster-map-upload').data('type').indexOf(feature.geometry.type) > -1);
 					if(feature) {
 	        	if(window.confirm("Are you sure you want to upload this geoJSON? It will overwrite all existing features.")) {
 							if(!feature.id) {
