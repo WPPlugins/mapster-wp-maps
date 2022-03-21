@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,9 +64,11 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.0.1 =
+* Bug fixes marker popups and dropdown list
 = 1.0.0 =
 * Rewrite to make plugin more extendable and developer-friendly
-* Store locator addon
+* Store locator functionality and addon
 * Numerous smaller bug fixes
 = 0.5.16 =
 * Allow MultiLineString and MultiPolygon uploads into features
