@@ -1,6 +1,6 @@
 <?php
   class Mapster_Wordpress_Maps_Admin_API {
-    
+
     public function mapster_wp_maps_frontend_submission() {
         register_rest_route('mapster-wp-maps', 'add-feature', array(
             'methods'   => 'POST',
@@ -143,6 +143,8 @@
 
         function mapster_wp_maps_import_geojson($request) {
 
+            global $wpdb;
+
             $body = $request->get_body();
             $decoded_body = json_decode($body);
 
@@ -152,6 +154,10 @@
             $marker_count = 0;
             $poly_count = 0;
             $line_count = 0;
+
+            wp_defer_term_counting( true );
+            wp_defer_comment_counting( true );
+            $wpdb->query( 'SET autocommit = 0;' );
 
             if(mapster_can_be_looped($geojson->features)) {
               foreach($geojson->features as $feature) {
@@ -210,10 +216,15 @@
               }
             }
 
+            wp_defer_term_counting( false );
+            wp_defer_comment_counting( false );
+            $wpdb->query( 'COMMIT;' );
+            $wpdb->query( 'SET autocommit = 1;' );
+
             ob_get_clean();
 
             return array(
-              "count" => $new_shape
+              "count" => $marker_count + $poly_count + $line_count
             );
         }
 

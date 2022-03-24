@@ -32,7 +32,6 @@
           category : $('#gl-js-import-category').val()
         })
       }).then(resp => resp.json()).then(response => {
-        console.log(response);
         $('#gl-js-import-result span').html(response.count);
         $('#gl-js-import-result').fadeIn();
       })
@@ -50,7 +49,6 @@
 
   const GeoJSONUploaded = async (e) => {
     const fileContents = await new Response(e.target.files[0]).json()
-    console.log(fileContents)
     importGeoJSON(fileContents)
   }
   const importGeoJSON = (file) => {
@@ -61,23 +59,72 @@
     }
   }
 
+  let featuresImported = 0;
+
+  const doGeoJSONImport = (geojsondocumentToImport, chunk) => {
+    fetch(window.params.rest_url + 'mapster-wp-maps/import-geojson', {
+      headers : {
+        'X-WP-Nonce' : window.params.nonce,
+        'Content-Type' : 'application/json'
+      },
+      method : "POST",
+      body : JSON.stringify({
+        file : {
+          type : "FeatureCollection",
+          features : chunk
+        },
+        category : $('#geojson-import-category').val()
+      })
+    }).then(resp => resp.json()).then(response => {
+      featuresImported = featuresImported + response.count;
+      $('#geojson-import-result span').html(featuresImported);
+      $('#geojson-import-result').fadeIn();
+      $('#geojson-import-progress').val((featuresImported/geojsondocumentToImport.features.length) * 100)
+    })
+  }
+
+  const fetchFunction = (chunk) => {
+    return fetch(window.params.rest_url + 'mapster-wp-maps/import-geojson', {
+      headers : {
+        'X-WP-Nonce' : window.params.nonce,
+        'Content-Type' : 'application/json'
+      },
+      method : "POST",
+      body : JSON.stringify({
+        file : {
+          type : "FeatureCollection",
+          features : chunk
+        },
+        category : $('#geojson-import-category').val()
+      })
+    }).then(resp => resp.json())
+  }
+
+  async function processArray(array, fn, totalFeatures) {
+    let results = [];
+    for (let i = 0; i < array.length; i++) {
+      let r = await fn(array[i]);
+      featuresImported = featuresImported + r.count;
+      $('#geojson-import-result').fadeIn();
+      $('#geojson-import-result span').html(featuresImported + ' / ' + totalFeatures);
+      $('#geojson-import-progress').val((featuresImported/totalFeatures) * 100)
+      results.push(r);
+    }
+    return results;    // will be resolved value of promise
+  }
+
   $(document).on('click', '#geojson-import-button', function() {
     if(geojsondocumentToImport) {
-      fetch(window.params.rest_url + 'mapster-wp-maps/import-geojson', {
-        headers : {
-          'X-WP-Nonce' : window.params.nonce,
-          'Content-Type' : 'application/json'
-        },
-        method : "POST",
-        body : JSON.stringify({
-          file : geojsondocumentToImport,
-          category : $('#geojson-import-category').val()
-        })
-      }).then(resp => resp.json()).then(response => {
-        console.log(response);
-        $('#geojson-import-result span').html(response.count);
-        $('#geojson-import-result').fadeIn();
-      })
+      const chunkSize = 50;
+      let loopVar = 0;
+      let chunks = [];
+      for (let i = 0; i < geojsondocumentToImport.features.length; i += chunkSize) {
+        const chunk = geojsondocumentToImport.features.slice(i, i + chunkSize);
+        chunks.push(chunk);
+        // doGeoJSONImport(geojsondocumentToImport, chunk)
+        // loopVar += 1;
+      }
+      processArray(chunks, fetchFunction, geojsondocumentToImport.features.length);
     } else {
       window.alert("Please upload a file.");
     }

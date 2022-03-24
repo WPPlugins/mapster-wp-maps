@@ -69,6 +69,7 @@
 				</div>
 				<button id="geojson-import-button" class="button button-primary button-large">Import</button>
 				<div id="geojson-import-result" style="display: none; margin-top: 10px;">
+					<progress id="geojson-import-progress" max="100" value="0"></progress>
 					<span></span> features imported!
 				</div>
 			</div>
