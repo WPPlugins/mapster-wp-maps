@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.9
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,9 @@ Wordpress Maps is the smoothest, easiest way to make maps for your site. No API 
 
 == Description ==
 
-Mapster's on a mission! With Wordpress Maps, we're trying to make the best map editor and creator available for Wordpress. So many of the existing plugins out there are outdated, difficult to use, and, worst of all, hide most features behind a paywall.
+Mapster's on a mission! With Mapster WP Maps, we're trying to make the best map editor and creator available for Wordpress. So many of the existing plugins out there are outdated, difficult to use, and, worst of all, hide really basic features behind a paywall.
+
+Check out [Mapster WP Maps Pro](https://wpmaps.mapster.me/pro) -- totally free while in beta! -- for much more advanced features.
 
 With Wordpress Maps, we currently integrate MapLibre (the open source Mapbox) and Mapbox.
 
@@ -64,8 +66,10 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
-= 1.0.4 =
-* Clustering fonts in Map Libre
+= 1.1.0 =
+* Numerous bug fixes
+* Splitting plugin into Basic and Pro
+* Quality of life fixes
 = 1.0.3 =
 * Editor bug fixes
 * Marker overlapping bug fix

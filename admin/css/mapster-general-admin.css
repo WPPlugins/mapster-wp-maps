@@ -16,3 +16,29 @@
 .post-type-mapster-wp-line .acf-field-group > .acf-label > label {
   font-size: larger;
 }
+
+
+/* Plugin hiding */
+.acf-field[data-name="store_locator_fields"] .acf-input .acf-true-false {
+  display : none;
+}
+
+.acf-field-group[data-name="store_locator_options"] .acf-input .acf-fields,
+.acf-field-group[data-name="hover_effects"] .acf-input .acf-fields,
+.acf-field-group[data-name="embed"] .acf-input .acf-fields  {
+  display : none;
+}
+
+.acf-field-group[data-name="user_submission_options"] {
+  display : none;
+}
+
+.acf-field[data-name="advanced_enable"] .acf-input .acf-true-false,
+.acf-field[data-name="functionality"],
+.acf-field[data-name="independent_children"],
+.acf-field[data-name="initial_visibility"],
+.acf-field[data-name="additional_filters"],
+.acf-field[data-name="pre_selected_categories"]
+ {
+  display : none;
+}

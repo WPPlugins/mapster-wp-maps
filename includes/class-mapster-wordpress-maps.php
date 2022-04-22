@@ -163,12 +163,12 @@ class Mapster_Wordpress_Maps {
 		$this->loader->add_action( 'init', $plugin_admin, 'create_mapster_wp_maps_post_types' );
 		$this->loader->add_action( 'init', $plugin_admin, 'mapster_add_default_popups' );
 		$this->loader->add_action( 'add_meta_boxes', $plugin_admin, 'add_mapster_wp_map_metabox' );
+
 		$this->loader->add_filter( 'manage_mapster-wp-map_posts_columns', $plugin_admin, 'set_custom_mapster_map_column' );
 		$this->loader->add_action( 'manage_mapster-wp-map_posts_custom_column', $plugin_admin, 'custom_mapster_map_shortcode_column', 10, 2 );
 
 		$this->loader->add_filter( 'use_block_editor_for_post_type', $plugin_admin, 'mapster_maps_disable_gutenberg', 10, 2 );
 		$this->loader->add_filter( 'post_row_actions', $plugin_admin, 'mapster_wp_maps_row_action_menu', 10, 2 );
-		$this->loader->add_action( 'admin_head-edit.php', $plugin_admin, 'mapster_add_user_submission' );
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
@@ -180,11 +180,14 @@ class Mapster_Wordpress_Maps {
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_single_feature');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_all_features');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_map');
-		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_features');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_category_features');
 		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_duplicate_post');
-		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_frontend_submission');
+		$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_gl_js_features');
+		if(!class_exists('Mapster_Wordpress_Maps_Pro')) {
+			$this->loader->add_action('rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_geojson_features');
+		}
 
+		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'mapster_wp_maps_custom_header' );
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'mapster_wp_maps_admin_notice' );
 
 		$this->loader->add_action( 'acf/prepare_field', $plugin_admin, 'mapster_wp_maps_determine_field_visibility');

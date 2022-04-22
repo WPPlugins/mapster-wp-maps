@@ -1,86 +1,6 @@
 <?php
   class Mapster_Wordpress_Maps_Admin_API {
 
-    public function mapster_wp_maps_frontend_submission() {
-        register_rest_route('mapster-wp-maps', 'add-feature', array(
-            'methods'   => 'POST',
-            'callback'  => 'mapster_wp_maps_add_feature',
-            'permission_callback' => function(){
-                return true; // open to public
-            },
-        ));
-
-        function mapster_wp_maps_add_feature($request) {
-
-          $body = $request->get_body();
-          $decoded_body = json_decode($body);
-
-          $feature = $decoded_body->feature;
-          $post_title = $decoded_body->post_title;
-          $post_description = $decoded_body->post_description;
-          $category_id = $decoded_body->category_id;
-          $publish = $decoded_body->publish;
-
-          $feature_copy = clone $feature;
-          $feature_geojson = array(
-            "type" => "FeatureCollection",
-            "features" => array($feature_copy)
-          );
-
-          if($feature->geometry->type == 'Point') {
-            $new_shape = wp_insert_post(array(
-              'post_type' => 'mapster-wp-location',
-              'post_status' => $publish == 'false' ? 'draft' : 'publish',
-              'post_title' => $post_title,
-              'post_content' => $post_description
-            ));
-            if($category_id !== "") {
-              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
-            }
-            mapster_setDefaults(acf_get_fields('group_6163732e0426e'), $new_shape);
-            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
-
-            update_field('location', json_encode($feature_geojson), $new_shape);
-          }
-          if($feature->geometry->type == 'Polygon' || $feature->geometry->type == 'MultiPolygon' ) {
-            $new_shape = wp_insert_post(array(
-              'post_type' => 'mapster-wp-polygon',
-              'post_status' => $publish == 'false' ? 'draft' : 'publish',
-              'post_title' => $post_title,
-              'post_content' => $post_description
-            ));
-            if($category_id !== "") {
-              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
-            }
-            mapster_setDefaults(acf_get_fields('group_616379566202f'), $new_shape);
-            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
-
-            update_field('polygon', json_encode($feature_geojson), $new_shape);
-          }
-          if($feature->geometry->type == 'LineString' || $feature->geometry->type == 'MultiLineString' ) {
-            $new_shape = wp_insert_post(array(
-              'post_type' => 'mapster-wp-line',
-              'post_status' => $publish == 'false' ? 'draft' : 'publish',
-              'post_title' => $post_title,
-              'post_content' => $post_description
-            ));
-            if($category_id !== "") {
-              wp_set_post_terms($new_shape, array($category_id), 'wp-map-category');
-            }
-            mapster_setDefaults(acf_get_fields('group_616377d62836b'), $new_shape);
-            mapster_setDefaults(acf_get_fields('group_6163d357655f4'), $new_shape);
-
-            update_field('line', json_encode($feature_geojson), $new_shape);
-          }
-
-          ob_get_clean();
-
-          return array(
-            "new_feature" => $new_shape
-          );
-        }
-    }
-
     public function mapster_wp_maps_duplicate_post() {
         register_rest_route('mapster-wp-maps', 'duplicate', array(
             'methods'   => 'POST',
@@ -132,7 +52,8 @@
         }
     }
 
-    public function mapster_wp_maps_import_features() {
+    public function mapster_wp_maps_import_geojson_features() {
+
         register_rest_route('mapster-wp-maps', 'import-geojson', array(
             'methods'   => 'POST',
             'callback'  => 'mapster_wp_maps_import_geojson',
@@ -143,8 +64,6 @@
 
         function mapster_wp_maps_import_geojson($request) {
 
-            global $wpdb;
-
             $body = $request->get_body();
             $decoded_body = json_decode($body);
 
@@ -154,10 +73,6 @@
             $marker_count = 0;
             $poly_count = 0;
             $line_count = 0;
-
-            wp_defer_term_counting( true );
-            wp_defer_comment_counting( true );
-            $wpdb->query( 'SET autocommit = 0;' );
 
             if(mapster_can_be_looped($geojson->features)) {
               foreach($geojson->features as $feature) {
@@ -216,17 +131,15 @@
               }
             }
 
-            wp_defer_term_counting( false );
-            wp_defer_comment_counting( false );
-            $wpdb->query( 'COMMIT;' );
-            $wpdb->query( 'SET autocommit = 1;' );
-
             ob_get_clean();
 
             return array(
               "count" => $marker_count + $poly_count + $line_count
             );
         }
+    }
+
+    public function mapster_wp_maps_import_gl_js_features() {
 
         register_rest_route('mapster-wp-maps', 'import-gl-js', array(
             'methods'   => 'POST',
@@ -368,6 +281,7 @@
                   "include_children" => false
                 )
               ),
+              'post_status' => 'publish',
               'posts_per_page' => -1
             );
             $the_query = new WP_Query( $args );
@@ -416,6 +330,7 @@
                       "include_children" => false
                     )
                   ),
+                  'post_status' => 'publish',
                   'posts_per_page' => -1
                 );
                 $the_query = new WP_Query( $args );
@@ -468,29 +383,57 @@
             $post_id = intval($params['id']);
             $acf_data = get_field_objects($post_id);
             $minimized_data = array();
+            // Top level properties
             if(mapster_can_be_looped($acf_data)) {
               foreach($acf_data as $key=>$data) {
                 $minimized_data[$key] = $data['value'];
               }
             }
+            $popup_styles = array();
+            $popup_styles_added = array();
+
             // Normal feature additions
             $minimized_location_data = array();
             if(mapster_can_be_looped($minimized_data['locations'])) {
               foreach($minimized_data['locations'] as $location) {
-                array_push($minimized_location_data, mapster_getOnlyValues($location->ID));
+                $dataToAdd = mapster_getOnlyValues($location->ID);
+                if($dataToAdd['data']['popup_style']) {
+                  if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                    array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                    array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                  }
+                  $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                }
+                array_push($minimized_location_data, $dataToAdd);
               }
             }
             $minimized_line_data = array();
             if(mapster_can_be_looped($minimized_data['lines'])) {
               foreach($minimized_data['lines'] as $line) {
-                array_push($minimized_line_data, mapster_getOnlyValues($line->ID));
+                $dataToAdd = mapster_getOnlyValues($line->ID);
+                if($dataToAdd['data']['popup_style']) {
+                  if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                    array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                    array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                  }
+                  $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                }
+                array_push($minimized_line_data, $dataToAdd);
               }
             }
 
             $minimized_polygon_data = array();
             if(mapster_can_be_looped($minimized_data['polygons'])) {
               foreach($minimized_data['polygons'] as $polygon) {
-                array_push($minimized_polygon_data, mapster_getOnlyValues($polygon->ID));
+                $dataToAdd = mapster_getOnlyValues($polygon->ID);
+                if($dataToAdd['data']['popup_style']) {
+                  if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                    array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                    array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                  }
+                  $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                }
+                array_push($minimized_polygon_data, $dataToAdd);
               }
             }
             // Check for category additions
@@ -506,19 +449,44 @@
                       "include_children" => false
                     )
                   ),
+                  'post_status' => 'publish',
                   'posts_per_page' => -1
                 );
                 $the_query = new WP_Query( $args );
                 if ( $the_query->have_posts() ) :
                   while ( $the_query->have_posts() ) : $the_query->the_post();
                     if(get_post_type() == 'mapster-wp-location') {
-                      array_push($minimized_location_data, mapster_getOnlyValues(get_the_ID()));
+                      $dataToAdd = mapster_getOnlyValues(get_the_ID());
+                      if($dataToAdd['data']['popup_style']) {
+                        if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                          array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                          array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                        }
+                        $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                      }
+                      array_push($minimized_location_data, $dataToAdd);
                     }
                     if(get_post_type() == 'mapster-wp-line') {
-                      array_push($minimized_line_data, mapster_getOnlyValues(get_the_ID()));
+                      $dataToAdd = mapster_getOnlyValues(get_the_ID());
+                      if($dataToAdd['data']['popup_style']) {
+                        if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                          array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                          array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                        }
+                        $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                      }
+                      array_push($minimized_line_data, $dataToAdd);
                     }
                     if(get_post_type() == 'mapster-wp-polygon') {
-                      array_push($minimized_polygon_data, mapster_getOnlyValues(get_the_ID()));
+                      $dataToAdd = mapster_getOnlyValues(get_the_ID());
+                      if($dataToAdd['data']['popup_style']) {
+                        if(!in_array($dataToAdd['data']['popup_style']['id'], $popup_styles_added)) {
+                          array_push($popup_styles, $dataToAdd['data']['popup_style']);
+                          array_push($popup_styles_added, $dataToAdd['data']['popup_style']['id']);
+                        }
+                        $dataToAdd['data']['popup_style'] = $dataToAdd['data']['popup_style']['id'];
+                      }
+                      array_push($minimized_polygon_data, $dataToAdd);
                     }
                   endwhile;
                 endif;
@@ -534,13 +502,64 @@
             return array(
               'id' => $post_id,
               'cats' => $categories,
+              'popup_styles' => $popup_styles,
+              'location_template' => mapster_getTemplate('location'),
+              'line_template' => mapster_getTemplate('line'),
+              'polygon_template' => mapster_getTemplate('polygon'),
               'map' => mapster_remakeUsingTemplate($minimized_data, 'map'),
-              'locations' => mapster_remakeUsingTemplate($minimized_location_data, 'location'),
-              'lines' => mapster_remakeUsingTemplate($minimized_line_data, 'line'),
-              'polygons' => mapster_remakeUsingTemplate($minimized_polygon_data, 'polygon')
+              'locations' => mapster_minimizeUsingTemplate(dynamic_popup_replace($minimized_location_data), 'location'),
+              'lines' => mapster_minimizeUsingTemplate(dynamic_popup_replace($minimized_line_data), 'line'),
+              'polygons' => mapster_minimizeUsingTemplate(dynamic_popup_replace($minimized_polygon_data), 'polygon')
             );
         }
     }
+}
+
+function dynamic_popup_replace($data) {
+  if(!class_exists('Mapster_Wordpress_Maps_Pro')) {
+    return $data;
+  } else {
+    $toReturn = array();
+    if(mapster_can_be_looped($data)) {
+      foreach($data as $feature) {
+        if(isset($feature['data']['popup'])) {
+          $custom_properties = carbon_get_post_meta($feature["id"], 'mapster_custom_properties');
+          $flattened_properties = array();
+          foreach($custom_properties as $property) {
+            $flattened_properties[$property['property_name']] = $property['property_value'];
+          }
+          if($feature['data']['popup']['header_text']) {
+            $feature['data']['popup']['header_text'] = replace_text_with_property_or_acf($feature["id"], $flattened_properties, $feature['data']['popup']['header_text']);
+          }
+          if($feature['data']['popup']['body_text']) {
+            $feature['data']['popup']['body_text'] = replace_text_with_property_or_acf($feature["id"], $flattened_properties, $feature['data']['popup']['body_text']);
+          }
+          if($feature['data']['popup']['button_text']) {
+            $feature['data']['popup']['button_text'] = replace_text_with_property_or_acf($feature["id"], $flattened_properties, $feature['data']['popup']['button_text']);
+          }
+        }
+        array_push($toReturn, $feature);
+      }
+    }
+    return $toReturn;
+  }
+}
+
+function replace_text_with_property_or_acf($post_id, $properties, $text) {
+  $new_text = $text;
+  preg_match_all('#\{(.*?)\}#', $new_text, $matches);
+  foreach($matches[0] as $index=>$match) {
+    if(isset($properties[$matches[1][$index]])) {
+      $new_text = str_replace($match, $properties[$matches[1][$index]], $new_text);
+    } else if(strpos($match, "acf") !== false) {
+      $acf_field_id = str_replace("acf.", "", $matches[1][$index]);
+      $field_data = get_field($acf_field_id, $post_id);
+      if($field_data) {
+        $new_text = str_replace($match, $field_data, $new_text);
+      }
+    }
+  }
+  return $new_text;
 }
 
 function mapster_setGroup($field, $sub_fields, $post_id) {
@@ -573,6 +592,21 @@ function mapster_setDefaults($all_fields, $post_id) {
   }
   return $field_names;
 }
+
+function mapster_minimizeUsingTemplate($data, $type) {
+  $toReturn = array();
+  $template = mapster_getTemplate($type);
+  if($type == 'map') {
+    $toReturn = mapster_replaceValueIfNotDefault($template, $data);
+  } else {
+    if(mapster_can_be_looped($data)) {
+      foreach($data as $feature) {
+        array_push($toReturn, mapster_replaceValueIfNotDefault($template, $feature));
+      }
+    }
+  }
+  return $toReturn;
+}
 // Using default ACF values to make the object
 // Therefore not worrying about undefined values that are newly added
 function mapster_remakeUsingTemplate($data, $type) {
@@ -585,6 +619,62 @@ function mapster_remakeUsingTemplate($data, $type) {
       foreach($data as $feature) {
         array_push($toReturn, mapster_replaceValueOrNot($template, $feature));
       }
+    }
+  }
+  return $toReturn;
+}
+
+function mapster_replaceValueIfNotDefault($template, $data) {
+  $toReturn = array();
+  if(mapster_can_be_looped($template)) {
+    foreach($template as $key=>$field) {
+      if(!is_null($field) || $key == 'popup_style') {
+        if(!isset($data[$key])) {
+          // $toReturn[$key] = $field;
+        } else {
+          if(mapster_can_be_looped($field)) {
+            $valueToAdd = mapster_replaceValueIfNotDefault($field, $data[$key]);
+            if(count($valueToAdd) > 0) {
+              $toReturn[$key] = $valueToAdd;
+            }
+          } else {
+            if(mapster_can_be_looped($data[$key])) {
+              if($data[$key] !== $field) {
+                $toReturn[$key] = $data[$key];
+              }
+            } else if(strval($data[$key]) !== strval($field)) {
+              $toReturn[$key] = $data[$key];
+            }
+          }
+        }
+      }
+    }
+  }
+  if(mapster_can_be_looped($data)) {
+    $all_field_keys = mapster_getAllTemplateFields($template);
+    foreach($data as $key=>$dataPiece) {
+      if(!is_null($dataPiece)) {
+        if(!in_array($key, $all_field_keys)) {
+          $toReturn['additional_details'][$key] = $dataPiece;
+        }
+      }
+    }
+    $extra_properties = mapster_getPropertyList($data);
+    foreach($extra_properties as $property_name=>$value) {
+      $toReturn['data']['additional_details'][$property_name] = $value;
+    }
+  }
+  return $toReturn;
+}
+
+function mapster_getAllTemplateFields($template) {
+  $toReturn = array();
+  foreach($template as $templateKey=>$field) {
+    if(mapster_can_be_looped($field)) {
+      array_push($toReturn, $templateKey);
+      $toReturn = array_merge($toReturn, mapster_getAllTemplateFields($field));
+    } else {
+      array_push($toReturn, $templateKey);
     }
   }
   return $toReturn;
@@ -608,8 +698,12 @@ function mapster_replaceValueOrNot($template, $data) {
   if(mapster_can_be_looped($data)) {
     foreach($data as $key=>$dataPiece) {
       if(!isset($toReturn[$key])) {
-        $toReturn['custom_fields'][$key] = $dataPiece;
+        $toReturn['additional_details'][$key] = $dataPiece;
       }
+    }
+    $extra_properties = mapster_getPropertyList($data);
+    foreach($extra_properties as $property_name=>$value) {
+      $toReturn['data']['additional_details'][$property_name] = $value;
     }
   }
   return $toReturn;
@@ -638,6 +732,19 @@ function mapster_returnPopupData($popup_id) {
   }
   $single_popup_style_data['id'] = $popup_id;
   return $single_popup_style_data;
+}
+
+function mapster_getPropertyList($data) {
+  $propertiesToReturn = array();
+  if(class_exists('Mapster_Wordpress_Maps_Pro')) {
+    if(isset($data['id'])) {
+      $custom_properties = carbon_get_post_meta($data["id"], 'mapster_custom_properties');
+      foreach($custom_properties as $property) {
+        $propertiesToReturn[$property['property_name']] = $property['property_value'];
+      }
+    }
+  }
+  return $propertiesToReturn;
 }
 
 function mapster_getTermList($object_id) {
@@ -671,11 +778,20 @@ function mapster_getOnlyValues($object_id) {
 
   if(mapster_can_be_looped($field_object_data)) {
     foreach($field_object_data as $key=>$data) {
-      $single_feature_data['data'][$key] = $data['value'];
+      $thisValue = $data['value'];
+      if(is_string($data['value']) && strpos($data['value'], "FeatureCollection") !== false) {
+        ini_set('serialize_precision','-1');
+        $thisGeoJSON = json_decode($data['value']);
+        $thisValue = array(
+          'type' => $thisGeoJSON->features[0]->geometry->type,
+          'coordinates' => $thisGeoJSON->features[0]->geometry->coordinates
+        );
+      }
+      $single_feature_data['data'][$key] = $thisValue;
 
       if($key == 'popup_style') {
         if($single_feature_data['data'][$key]->ID) {
-          $single_feature_data['data'][$key] = mapster_returnPopupData($single_feature_data['data'][$key]->ID);
+          $single_feature_data['data'][$key] =  mapster_returnPopupData($single_feature_data['data'][$key]->ID);
         }
       }
 
@@ -748,7 +864,8 @@ function mapster_arrange_sub_fields($field) {
   if(isset($field['sub_fields'])) {
     if(mapster_can_be_looped($field['sub_fields'])) {
       foreach($field['sub_fields'] as $sub_field) {
-        $toReturn[$sub_field['name']] = mapster_arrange_sub_fields($sub_field);
+        $value = mapster_arrange_sub_fields($sub_field);
+        $toReturn[$sub_field['name']] = $value;
       }
     }
     return $toReturn;

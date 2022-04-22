@@ -147,7 +147,7 @@ class mapster_acf_field_map extends acf_field {
 		  'ui_on_text' => 'On',
 		  'ui_off_text' => 'Off',
   		'type' => 'true_false',
-			'name'			=> 'mapster-draw-type-multiple'
+			'name' => 'mapster-draw-type-multiple'
 		));
 
 	}
@@ -195,124 +195,214 @@ class mapster_acf_field_map extends acf_field {
 			style="display:none;"
 		/>
 
-		<div class="mapster-map-container">
-			<div>
-				<div
-					class="mapster-map"
-					id="mapster-map-<?php echo $field['ID']; ?>"
-					style="height: 400px; width: 100%;"
-					data-point="<?php echo esc_attr($field['mapster-draw-type-point']); ?>"
-					data-linestring="<?php echo esc_attr($field['mapster-draw-type-linestring']); ?>"
-					data-polygon="<?php echo esc_attr($field['mapster-draw-type-polygon']); ?>"
-					data-multiple="<?php echo esc_attr($field['mapster-draw-type-multiple']); ?>"
-				></div>
-			</div>
-			<div>
-				<div class="mapster-map-input-container">
-					<?php if(esc_attr($field['mapster-draw-type-point']) == 1) { ?>
-						<div class="acf-label">
-							<label>Search for address</label>
-							<p class="description">Enter address to place a location on the map.</p>
-						</div>
-						<div>
-							<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
-							<ul id="mapster-geocoder-results"></ul>
-						</div>
-						<div class="button-container">
-							<div id="mapster-get-results" class="button button-primary">Search</div>
-						</div>
-						<div class="mapster-map-line">
-							<div>OR</div> <hr />
-						</div>
-						<div class="acf-label">
-							<label>Select a point manually</label>
-							<p class="description">Click below and then press on the map to create a location.</p>
-						</div>
-						<div id="draw-point" class="button button-primary"><?php echo $field['value'] ? 'Replace' : 'Start'; ?> Drawing</div>
-						<div id="draw-delete" class="button button-secondary">Delete</div>
-						<div class="mapster-map-line">
-							<div>OR</div> <hr />
-						</div>
-						<div class="acf-label">
-							<label>Manual entry</label>
-						</div>
-						<div>
-							<div class="point-inputs">
-								<input id="mapster-map-point-longitude" type="text" placeholder="Longitude" />
-								<input id="mapster-map-point-latitude" type="text" placeholder="Latitude" />
-							</div>
-							<div id="set-manual-point" class="button button-primary">Set Point</div>
-						</div>
-					<?php } ?>
-					<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1) { ?>
-						<div class="acf-label">
-							<label>Search for address</label>
-							<p class="description">Enter address to move the map closer to your desired area.</p>
-						</div>
-						<div>
-							<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
-							<ul id="mapster-geocoder-results"></ul>
-						</div>
-						<div class="button-container">
-							<div id="mapster-get-results" class="button button-primary">Search</div>
-						</div>
-						<div class="acf-label">
-							<label>Draw a line manually</label>
-							<p class="description">Click below and then click multiple times on the map to create a line. Click twice on the last point to complete the line.</p>
-						</div>
-						<div id="draw-linestring" class="button button-primary"><?php echo $field['value'] ? 'Replace' : 'Start'; ?> Drawing</div>
-						<div id="edit-linestring" class="button button-secondary">Edit Drawing</div>
-						<div id="draw-delete" class="button button-tertiary">Delete</div>
-						<div id="finish-drawing">
-							<div class="button button-primary">Done Drawing</div>
-						</div>
-						<div class="mapster-map-line">
-							<div>OR</div> <hr />
-						</div>
-						<div class="acf-label">
-							<label>Upload a GeoJSON</label>
-							<p class="description">Upload a GeoJSON with a single LineString feature. See an example.</p>
-						</div>
-						<div>
-							<input id="mapster-map-upload" data-type="LineString,MultiLineString" type="file" />'
-						</div>
-					<?php } ?>
-					<?php if(esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
-						<div class="acf-label">
-							<label>Search for address</label>
-							<p class="description">Enter address to move the map closer to your desired area.</p>
-						</div>
-						<div>
-							<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
-							<ul id="mapster-geocoder-results"></ul>
-						</div>
-						<div class="button-container">
-							<div id="mapster-get-results" class="button button-primary">Search</div>
-						</div>
-						<div class="acf-label">
-							<label>Draw a polygon manually</label>
-							<p class="description">Click below and then click multiple times on the map to create a polygon. Connect to the beginning of the polygon to complete the shape.</p>
-						</div>
-						<div id="draw-polygon" class="button button-primary"><?php echo $field['value'] ? 'Replace' : 'Start'; ?> Drawing</div>
-						<div id="edit-polygon" class="button button-secondary">Edit Drawing</div>
-						<div id="draw-delete" class="button button-tertiary">Delete</div>
-						<div id="finish-drawing">
-							<div class="button button-primary">Done Drawing</div>
-						</div>
-						<div class="mapster-map-line">
-							<div>OR</div> <hr />
-						</div>
-						<div class="acf-label">
-							<label>Upload a GeoJSON</label>
-							<p class="description">Upload a GeoJSON with a single Polygon feature. See an example.</p>
-						</div>
-						<div>
-							<input id="mapster-map-upload" data-type="Polygon,MultiPolygon" type="file" />'
-						</div>
-					<?php } ?>
+		<?php if ( is_admin() ) { ?>
+
+			<div class="mapster-map-container">
+				<div>
+					<div
+						class="mapster-map mapster-submission-map"
+						id="mapster-map-<?php echo $field['ID']; ?>"
+						style="height: 400px; width: 100%;"
+						data-point="<?php echo esc_attr($field['mapster-draw-type-point']); ?>"
+						data-linestring="<?php echo esc_attr($field['mapster-draw-type-linestring']); ?>"
+						data-polygon="<?php echo esc_attr($field['mapster-draw-type-polygon']); ?>"
+						data-multiple="<?php echo esc_attr($field['mapster-draw-type-multiple']); ?>"
+					></div>
 				</div>
+				<div>
+					<div class="mapster-map-input-container">
+						<?php if(esc_attr($field['mapster-draw-type-point']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Enter address to place a location on the map.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div>
+								<input id="mapster-map-geosearch" type="text" placeholder="<?php echo __('Enter address or location', 'mapster-wordpress-maps'); ?>" />
+								<ul id="mapster-geocoder-results"></ul>
+							</div>
+							<div class="button-container">
+								<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<div class="mapster-map-line">
+								<div><?php echo __('OR', 'mapster-wordpress-maps'); ?></div> <hr />
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Select a point manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then press on the map to create a location.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-point" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-secondary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+							<div class="mapster-map-line">
+								<div><?php echo __('OR', 'mapster-wordpress-maps'); ?></div> <hr />
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Manual Entry', 'mapster-wordpress-maps'); ?></label>
+							</div>
+							<div>
+								<div class="point-inputs">
+									<input id="mapster-map-point-longitude" type="text" placeholder="<?php echo __('Longitude', 'mapster-wordpress-maps'); ?>" />
+									<input id="mapster-map-point-latitude" type="text" placeholder="<?php echo __('Latitude', 'mapster-wordpress-maps'); ?>" />
+								</div>
+								<div id="set-manual-point" class="button button-primary"><?php echo __('Set Point', 'mapster-wordpress-maps'); ?></div>
+							</div>
+						<?php } ?>
+						<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Enter address to move the map closer to your desired area.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div>
+								<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+								<ul id="mapster-geocoder-results"></ul>
+							</div>
+							<div class="button-container">
+								<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Draw a line manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then click multiple times on the map to create a line. Click twice on the last point to complete the line.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-linestring" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="edit-linestring" class="button button-secondary"><?php echo __('Edit Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-tertiary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+							<div id="finish-drawing">
+								<div class="button button-primary"><?php echo __('Done Drawing', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<div class="mapster-map-line">
+								<div><?php echo __('OR', 'mapster-wordpress-maps'); ?></div> <hr />
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Upload a GeoJSON', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Upload a GeoJSON with a single LineString feature.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div>
+								<input id="mapster-map-upload" data-type="LineString,MultiLineString" type="file" />'
+							</div>
+						<?php } ?>
+						<?php if(esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Enter address to move the map closer to your desired area.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div>
+								<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+								<ul id="mapster-geocoder-results"></ul>
+							</div>
+							<div class="button-container">
+								<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Draw a polygon manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then click multiple times on the map to create a polygon. Connect to the beginning of the polygon to complete the shape.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-polygon" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="edit-polygon" class="button button-secondary"><?php echo __('Edit Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-tertiary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+							<div id="finish-drawing">
+								<div class="button button-primary"><?php echo __('Done Drawing', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<div class="mapster-map-line">
+								<div><?php echo __('OR', 'mapster-wordpress-maps'); ?></div> <hr />
+							</div>
+							<div class="acf-label">
+								<label><?php echo __('Upload a GeoJSON', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Upload a GeoJSON with a single Polygon feature.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div>
+								<input id="mapster-map-upload" data-type="Polygon,MultiPolygon" type="file" />'
+							</div>
+						<?php } ?>
+					</div>
 			</div>
 		</div>
+		<?php } ?>
+
+
+		<?php if ( !is_admin() ) { ?>
+
+			<div class="mapster-map-container mapster-map-submission-frontend">
+				<?php if(esc_attr($field['mapster-draw-type-point']) == 1) { ?>
+					<div class="acf-label">
+						<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
+						<p class="description"><?php echo __('Enter address to place a location on the map.', 'mapster-wordpress-maps'); ?></p>
+					</div>
+					<div>
+						<?php
+						 	if(get_field('geocoder') == 'free-geocoder') {
+								?>
+									<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+									<ul id="mapster-geocoder-results"></ul>
+								<?php
+							} else if(get_field('geocoder') == 'mapbox-geocoder') {
+								?>
+									<div id="mapster-geocoder-mapbox" data-access_token="<?php echo get_field('access_token'); ?>"></div>
+								<?php
+							}
+						?>
+					</div>
+					<div class="button-container">
+						<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
+					</div>
+				<? } ?>
+				<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1 || esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
+					<div class="acf-label">
+						<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
+						<p class="description"><?php echo __('Enter address to move the map closer to your desired area.', 'mapster-wordpress-maps'); ?></p>
+					</div>
+					<div>
+						<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+						<ul id="mapster-geocoder-results"></ul>
+					</div>
+				<? } ?>
+				<div>
+					<div
+						class="mapster-map mapster-submission-map"
+						id="mapster-map-<?php echo $field['ID']; ?>"
+						style="height: 400px; width: 100%;"
+						data-point="<?php echo esc_attr($field['mapster-draw-type-point']); ?>"
+						data-linestring="<?php echo esc_attr($field['mapster-draw-type-linestring']); ?>"
+						data-polygon="<?php echo esc_attr($field['mapster-draw-type-polygon']); ?>"
+						data-multiple="<?php echo esc_attr($field['mapster-draw-type-multiple']); ?>"
+					></div>
+				</div>
+				<div>
+					<div class="mapster-map-input-container">
+						<?php if(esc_attr($field['mapster-draw-type-point']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Select a point manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then press on the map to create a location.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-point" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-secondary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+						<?php } ?>
+						<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Draw a line manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then click multiple times on the map to create a line. Click twice on the last point to complete the line.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-linestring" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="edit-linestring" class="button button-secondary"><?php echo __('Edit Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-tertiary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+							<div id="finish-drawing">
+								<div class="button button-primary"><?php echo __('Done Drawing', 'mapster-wordpress-maps'); ?></div>
+							</div>
+						<?php } ?>
+						<?php if(esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
+							<div class="acf-label">
+								<label><?php echo __('Draw a polygon manually', 'mapster-wordpress-maps'); ?></label>
+								<p class="description"><?php echo __('Click below and then click multiple times on the map to create a polygon. Connect to the beginning of the polygon to complete the shape.', 'mapster-wordpress-maps'); ?></p>
+							</div>
+							<div id="draw-polygon" class="button button-primary"><?php echo $field['value'] ? __('Replace', 'mapster-wordpress-maps') : __('Start', 'mapster-wordpress-maps'); ?> <?php echo __('Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="edit-polygon" class="button button-secondary"><?php echo __('Edit Drawing', 'mapster-wordpress-maps'); ?></div>
+							<div id="draw-delete" class="button button-tertiary"><?php echo __('Delete', 'mapster-wordpress-maps'); ?></div>
+							<div id="finish-drawing">
+								<div class="button button-primary"><?php echo __('Done Drawing', 'mapster-wordpress-maps'); ?></div>
+							</div>
+						<?php } ?>
+					</div>
+				</div>
+			</div>
+		<?php } ?>
 
 		<?php
 	}
@@ -333,7 +423,6 @@ class mapster_acf_field_map extends acf_field {
 	*/
 
 	function input_admin_enqueue_scripts() {
-
 		// vars
 		$url = $this->settings['url'];
 		$version = $this->settings['version'];

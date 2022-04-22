@@ -77,6 +77,10 @@ class Mapster_Wordpress_Maps_Admin {
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/mapster-wordpress-maps.css', array(), $this->version, 'all' );
 		}
 
+  	if( $current_screen->id == "mapster-wp-map_page_wordpress-maps-settings" ) {
+			wp_enqueue_style('mapster_map_settings', plugin_dir_url( __FILE__ ) . "css/mapster-wordpress-settings.css", array(), $this->version);
+		}
+
   	if( $current_screen->id === "mapster-wp-popup" ) {
 			wp_enqueue_style('mapster_map_maplibre_css', plugin_dir_url( __FILE__ ) . "css/vendor/maplibre-1.15.2.css", array(), $this->version);
 			wp_enqueue_style($this->plugin_name . '-popup', plugin_dir_url( __FILE__ ) . "css/mapster-wordpress-popup.css", array(), $this->version);
@@ -92,18 +96,31 @@ class Mapster_Wordpress_Maps_Admin {
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
 
-		$additional_plugins = array('Mwm_Store_Locator');
-		$loaded_plugins = array();
-		foreach($additional_plugins as $plugin_class) {
-			if(class_exists($plugin_class)) {
-				array_push($loaded_plugins, $plugin_class);
-			}
-		}
+  	$current_screen = get_current_screen();
+		$i8ln = new Mapster_Wordpress_Maps_i18n();
 
   	$current_screen = get_current_screen();
   	if( $current_screen->id === "mapster-wp-map" ) {
 			$settings_page_id = get_option('mapster_settings_page');
 			$access_token = get_field('default_access_token', $settings_page_id);
+			// Get pro features enabled
+			$loaded_plugins = array();
+			if(class_exists('Mapster_Wordpress_Maps_Pro')) {
+				$settings_fields = acf_get_fields('group_6168be3bc0b53');
+				foreach($settings_fields as $field) {
+					if($field['key'] == 'field_623793d30cdd0') {
+						if( have_rows('field_623793d30cdd0', $settings_page_id) ): //parent group field
+							while( have_rows('field_623793d30cdd0', $settings_page_id) ): the_row();
+								foreach($field['sub_fields'] as $addon_field) {
+									if(get_sub_field($addon_field['key']) && strpos($addon_field['name'], 'mwm_') !== false) {
+										array_push($loaded_plugins, $addon_field['name']);
+									}
+								}
+							endwhile;
+						endif;
+					}
+				}
+			}
 			// register & include JS
     	global $post;
 			$map_type = get_field('map_type', $post->ID);
@@ -118,6 +135,7 @@ class Mapster_Wordpress_Maps_Admin {
 			wp_enqueue_script('mapster_map_geosearch_js', plugin_dir_url( __FILE__ ) . "js/vendor/leaflet-geosearch-3.0.5.js", array('mapster_map_geocoder_js'), $this->version);
 			wp_register_script($this->plugin_name, plugin_dir_url( __FILE__ ) . '/js/dist/mwp.js', array('mapster_map_geosearch_js'), $this->version, true );
 			wp_localize_script($this->plugin_name, 'params', array(
+					'strings' => $i8ln->get_mapster_strings()['admin_js'],
 					'public' => false,
 					'rest_url' => get_rest_url(),
 					'loaded_plugins' => $loaded_plugins,
@@ -128,8 +146,13 @@ class Mapster_Wordpress_Maps_Admin {
 		}
 
   	if( $current_screen->id === "mapster-wp-map_page_wordpress-maps-settings" ) {
-			wp_register_script('mapster_map_settings_js', plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-settings.js', array('jquery'), $this->version, true );
+			wp_enqueue_script("mapster_turf", plugin_dir_url( __FILE__ ) . '../admin/js/vendor/custom-turf.js', array('jquery'), $this->version);
+			wp_enqueue_script("mapster_togeojson", plugin_dir_url( __FILE__ ) . '../admin/js/vendor/togeojson.js', array('mapster_turf'), $this->version);
+			wp_enqueue_script("mapster_proj4", plugin_dir_url( __FILE__ ) . '../admin/js/vendor/proj4.js', array('mapster_togeojson'), $this->version);
+			wp_enqueue_script("mapster_shapefile", plugin_dir_url( __FILE__ ) . '../admin/js/vendor/shp.js', array('mapster_proj4'), $this->version);
+			wp_register_script('mapster_map_settings_js', plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-settings.js', array('mapster_shapefile'), $this->version, false );
 			wp_localize_script('mapster_map_settings_js', 'params', array(
+					'strings' => $i8ln->get_mapster_strings()['settings_js'],
 					'rest_url' => get_rest_url(),
 					'nonce' => wp_create_nonce( 'wp_rest' )
 			));
@@ -159,6 +182,7 @@ class Mapster_Wordpress_Maps_Admin {
 	 */
 	public function create_mapster_wp_maps_post_types()
 	{
+			$i8ln = new Mapster_Wordpress_Maps_i18n();
 			$settings_page_id = get_option('mapster_settings_page');
 			if($settings_page_id) {
 				$public_pages = get_field('public_pages', $settings_page_id);
@@ -167,21 +191,22 @@ class Mapster_Wordpress_Maps_Admin {
 			register_post_type('mapster-wp-map',
 					array(
 							'labels' => array(
-									'name' => 'Maps',
-									'menu_name' => 'Maps',
-									'singular_name' => 'Map',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Map',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Map',
-									'new_item' => 'New Map',
-									'view' => 'View',
-									'view_item' => 'View Map',
-									'search_items' => 'Search Map',
-									'not_found' => 'No Map found',
-									'not_found_in_trash' => 'No Map found in Trash',
-									'parent' => 'Parent Map',
+									'name' => $i8ln->get_mapster_strings()['admin']['Maps'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Maps'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Map'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Map'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Map'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Map'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Map'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Map'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Map found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Map found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Map'],
 							),
+							'menu_icon' => "dashicons-location-alt",
 							'public' => true,
         		  "publicly_queryable"  => $public_pages['maps'] ? true : false,
 		   				'exclude_from_search' => false,
@@ -198,28 +223,29 @@ class Mapster_Wordpress_Maps_Admin {
 	        array(
 	            'hierarchical' => true,
 							'show_in_rest' => true,
-	            'label' => 'Map Categories', // display name
-	            'query_var' => true
+	            'label' => $i8ln->get_mapster_strings()['admin']['Map Categories'], // display name
+	            'query_var' => true,
+							'show_admin_column' => true
 	        )
 	    );
 
 			register_post_type('mapster-wp-location',
 					array(
 							'labels' => array(
-									'name' => 'Locations',
-									'menu_name' => 'Locations',
-									'singular_name' => 'Location',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Location',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Location',
-									'new_item' => 'New Location',
-									'view' => 'View',
-									'view_item' => 'View Location',
-									'search_items' => 'Search Location',
-									'not_found' => 'No Location found',
-									'not_found_in_trash' => 'No Locations found in Trash',
-									'parent' => 'Parent Location',
+									'name' => $i8ln->get_mapster_strings()['admin']['Locations'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Locations'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Location'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Location'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Location'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Location'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Location'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Location'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Location found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Location found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Location'],
 							),
 							'public' => true,
         		  "publicly_queryable"  => $public_pages['locations'] ? true : false,
@@ -235,20 +261,20 @@ class Mapster_Wordpress_Maps_Admin {
 			register_post_type('mapster-wp-line',
 					array(
 							'labels' => array(
-									'name' => 'Lines',
-									'menu_name' => 'Lines',
-									'singular_name' => 'Line',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Line',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Line',
-									'new_item' => 'New Line',
-									'view' => 'View',
-									'view_item' => 'View Line',
-									'search_items' => 'Search Line',
-									'not_found' => 'No Line found',
-									'not_found_in_trash' => 'No Line found in Trash',
-									'parent' => 'Parent Line',
+									'name' => $i8ln->get_mapster_strings()['admin']['Lines'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Lines'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Line'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Line'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Line'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Line'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Line'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Line'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Line found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Line found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Line'],
 							),
 							'public' => true,
         		  "publicly_queryable"  => $public_pages['lines'] ? true : false,
@@ -264,20 +290,20 @@ class Mapster_Wordpress_Maps_Admin {
 			register_post_type('mapster-wp-polygon',
 					array(
 							'labels' => array(
-									'name' => 'Polygons',
-									'menu_name' => 'Polygons',
-									'singular_name' => 'Polygon',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Polygon',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Polygon',
-									'new_item' => 'New Polygon',
-									'view' => 'View',
-									'view_item' => 'View Polygon',
-									'search_items' => 'Search Polygon',
-									'not_found' => 'No Polygon found',
-									'not_found_in_trash' => 'No Polygon found in Trash',
-									'parent' => 'Parent Polygon',
+									'name' => $i8ln->get_mapster_strings()['admin']['Polygons'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Polygons'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Polygon'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Polygon'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Polygon'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Polygon'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Polygon'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Polygon'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Polygon found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Polygon found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Polygon'],
 							),
 							'public' => true,
         		  "publicly_queryable"  => $public_pages['polygons'] ? true : false,
@@ -293,20 +319,20 @@ class Mapster_Wordpress_Maps_Admin {
 			register_post_type('mapster-wp-popup',
 					array(
 							'labels' => array(
-									'name' => 'Popup Templates',
-									'menu_name' => 'Popup Templates',
-									'singular_name' => 'Popup Template',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Popup Template',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Popup Template',
-									'new_item' => 'New Popup Template',
-									'view' => 'View',
-									'view_item' => 'View Popup Template',
-									'search_items' => 'Search Popup Template',
-									'not_found' => 'No Popup Template found',
-									'not_found_in_trash' => 'No Popup Template found in Trash',
-									'parent' => 'Parent Popup Template',
+									'name' => $i8ln->get_mapster_strings()['admin']['Popup Templates'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Popup Templates'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Popup Template'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Popup Template'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Popup Template'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Popup Template'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Popup Template'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Popup Template'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Popup Template found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Popup Template found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Popup Template'],
 							),
 							'public' => true,
         		  "publicly_queryable"  => false,
@@ -319,23 +345,24 @@ class Mapster_Wordpress_Maps_Admin {
     					'show_in_menu' => 'edit.php?post_type=mapster-wp-map'
 					)
 			);
+
 			register_post_type('mapster-wp-settings',
 					array(
 							'labels' => array(
-									'name' => 'Mapster Settings',
-									'menu_name' => 'Mapster Settings',
-									'singular_name' => 'Mapster Settings',
-									'add_new' => 'Add New',
-									'add_new_item' => 'Add New Mapster Settings',
-									'edit' => 'Edit',
-									'edit_item' => 'Edit Mapster Settings',
-									'new_item' => 'New Mapster Settings',
-									'view' => 'View',
-									'view_item' => 'View Mapster Settings',
-									'search_items' => 'Search Mapster Settings',
-									'not_found' => 'No Mapster Settings found',
-									'not_found_in_trash' => 'No Mapster Settings found in Trash',
-									'parent' => 'Parent Mapster Settings',
+									'name' => $i8ln->get_mapster_strings()['admin']['Mapster Settings'],
+									'menu_name' => $i8ln->get_mapster_strings()['admin']['Mapster Settings'],
+									'singular_name' => $i8ln->get_mapster_strings()['admin']['Mapster Settings'],
+									'add_new' => $i8ln->get_mapster_strings()['admin']['Add New'],
+									'add_new_item' => $i8ln->get_mapster_strings()['admin']['Add New Mapster Settings'],
+									'edit' => $i8ln->get_mapster_strings()['admin']['Edit'],
+									'edit_item' => $i8ln->get_mapster_strings()['admin']['Edit Mapster Settings'],
+									'new_item' => $i8ln->get_mapster_strings()['admin']['New Mapster Settings'],
+									'view' => $i8ln->get_mapster_strings()['admin']['View'],
+									'view_item' => $i8ln->get_mapster_strings()['admin']['View Mapster Settings'],
+									'search_items' => $i8ln->get_mapster_strings()['admin']['Search Mapster Settings'],
+									'not_found' => $i8ln->get_mapster_strings()['admin']['No Mapster Settings found'],
+									'not_found_in_trash' => $i8ln->get_mapster_strings()['admin']['No Mapster Settings found in Trash'],
+									'parent' => $i8ln->get_mapster_strings()['admin']['Parent Mapster Settings'],
 							),
 							'public' => true,
         		  "publicly_queryable"  => false,
@@ -379,9 +406,10 @@ class Mapster_Wordpress_Maps_Admin {
 	 * @since    1.0.0
 	 */
   function set_custom_mapster_map_column($columns) {
+			$i8ln = new Mapster_Wordpress_Maps_i18n();
 			unset($columns['date']);
-      $columns['shortcode'] = __( 'Shortcode', 'mapster-wp-maps' );
-      $columns['date'] = __( 'Date', 'mapster-wp-maps' );
+      $columns['shortcode'] = $i8ln->get_mapster_strings()['admin']['Shortcode'];
+      $columns['date'] = $i8ln->get_mapster_strings()['admin']['Date'];
       return $columns;
   }
 
@@ -396,88 +424,7 @@ class Mapster_Wordpress_Maps_Admin {
           echo '[mapster_wp_map id="' . $post_id . '"]';
           break;
       }
-    }
-
-	/**
-	 * Add User Submissions button
-	 *
-	 * @since    1.0.0
-	 */
-	function mapster_add_user_submission() {
-    global $current_screen;
-
-    // Not our post type, exit earlier
-    // You can remove this if condition if you don't have any specific post type to restrict to.
-    if ('mapster-wp-location' == $current_screen->post_type || 'mapster-wp-line' == $current_screen->post_type || 'mapster-wp-polygon' == $current_screen->post_type) {
-			add_thickbox();
-
-    	?>
-        <script type="text/javascript">
-					jQuery(function () {
-						jQuery('hr.wp-header-end').before("<a name='User Submissions' href='#TB_inline?width=600&inlineId=mapster-user-submission-instructions' class='mapster-add-submission-shortcode-button thickbox add-new-h2'>Allow User Submissions</a>");
-					})
-        </script>
-				<div id="mapster-user-submission-instructions" style="display:none;">
-		      <div>
-		        <p>Add a shortcode to any page to allow users to create geographies and submit them into your site.</p>
-		        <p>Features can be restricted to any or all geographic types, given an optional category for easy addition later, and marked as drafts or published immediately.</p>
-						<hr />
-						<table style="margin-bottom: 10px;">
-							<tr>
-								<th>Longitude</th>
-								<th>Latitude</th>
-								<th>Zoom</th>
-							</tr>
-							<tr>
-								<td><input id="mapster-submission-longitude" class="mapster-submission-value" type="number" value="0" placeholder="Longitude" /></td>
-								<td><input id="mapster-submission-latitude" class="mapster-submission-value" type="number" value="0" placeholder="Latitude" /></td>
-								<td><input id="mapster-submission-zoom" class="mapster-submission-value" type="number" value="1" placeholder="Zoom" /></td>
-							</tr>
-						</table>
-						<div style="margin-bottom: 10px;">
-							<label style="margin-right: 10px;">Points</label>
-							<input id="mapster-submission-allow_points" class="mapster-submission-value" checked="checked" type="checkbox" />
-							<label style="margin-right: 10px;">Lines</label>
-							<input id="mapster-submission-allow_lines" class="mapster-submission-value" checked="checked" type="checkbox" />
-							<label style="margin-right: 10px;">Polygons</label>
-							<input id="mapster-submission-allow_polygons" class="mapster-submission-value" checked="checked" type="checkbox" />
-							<label style="margin-right: 10px;">Geocoder</label>
-							<input id="mapster-submission-include_geocoder" class="mapster-submission-value" checked="checked" type="checkbox" />
-							<label style="margin-right: 10px;">Publish</label>
-							<input id="mapster-submission-publish" class="mapster-submission-value" type="checkbox" />
-						</div>
-						<div>
-							<label style="margin-right: 10px;">Save as Category</label>
-							<select id="mapster-submission-mark_as_category" class="mapster-submission-value" >
-								<option value="">(none)</option>
-								<?php
-								 	$terms = get_terms(array( 'taxonomy' => 'wp-map-category', 'hide_empty' => false ));
-									foreach($terms as $term) { ?>
-										<option value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
-									<?php }
-								?>
-							</select>
-						</div>
-		        <div style="margin-top: 10px; background: #ccc; font-family: 'Courier New', monospace; color: #333; padding: 10px;">
-		          [mapster_wp_map_submit
-		            longitude="<span id="mapster-submission-longitude-val">0</span>"
-								latitude="<span id="mapster-submission-latitude-val">0</span>"
-		            zoom="<span id="mapster-submission-zoom-val">1</span>"
-		            allow_points="<span id="mapster-submission-allow_points-val">true</span>"
-		            allow_lines="<span id="mapster-submission-allow_lines-val">true</span>"
-		            allow_polygons="<span id="mapster-submission-allow_polygons-val">true</span>"
-		            mark_as_category="<span id="mapster-submission-mark_as_category-val"></span>"
-		            include_geocoder="<span id="mapster-submission-include_geocoder-val">true</span>"
-		            publish="<span id="mapster-submission-publish-val">false</span>"]
-		        </div>
-		        <p>Modify the shortcode as needed and place it wherever you need on your site, and a button will appear that opens a modal for users to submit locations.</p>
-		      </div>
-				</div>
-    	<?php
-		} else {
-			return;
-		}
-	}
+  }
 
 	/**
 	 * Add Mapster Map Metabox for main map editing
@@ -485,7 +432,8 @@ class Mapster_Wordpress_Maps_Admin {
 	 * @since    1.0.0
 	 */
 	public function add_mapster_wp_map_metabox() {
-		add_meta_box( 'mapster-wp-maps-preview', 'Map Preview', 'my_meta_box_callback',
+		$i8ln = new Mapster_Wordpress_Maps_i18n();
+		add_meta_box( 'mapster-wp-maps-preview', $i8ln->get_mapster_strings()['admin']['Map Preview'], 'my_meta_box_callback',
 				'mapster-wp-map', 'normal', 'core',
 				array(
 						'__block_editor_compatible_meta_box' => true,
@@ -579,8 +527,9 @@ class Mapster_Wordpress_Maps_Admin {
 	 */
 	public function mapster_wp_maps_row_action_menu($actions, $post)
 	{
+			$i8ln = new Mapster_Wordpress_Maps_i18n();
 			if($post->post_type == 'mapster-wp-popup' || $post->post_type == 'mapster-wp-polygon' || $post->post_type == 'mapster-wp-location' || $post->post_type == 'mapster-wp-line' || $post->post_type == 'mapster-wp-map') {
-				$actions['mapster-wp-maps-duplicate'] = '<a id="mapster-' . $post->ID . '" class="mapster-duplicate" href="#">Duplicate</a>';
+				$actions['mapster-wp-maps-duplicate'] = '<a id="mapster-' . $post->ID . '" class="mapster-duplicate" href="#">' . $i8ln->get_mapster_strings()['admin']['Duplicate'] . '</a>';
 			}
 			return $actions;
 	}
@@ -592,9 +541,10 @@ class Mapster_Wordpress_Maps_Admin {
 	 */
 	public function mapster_wp_maps_settings_menu()
 	{
-			add_submenu_page('edit.php?post_type=mapster-wp-map', 'Categories', 'Categories', 'manage_options', 'edit-tags.php?taxonomy=wp-map-category&post_type=mapster-wp-map');
-			add_submenu_page('edit.php?post_type=mapster-wp-map', 'Settings', 'Settings', 'manage_options', 'wordpress-maps-settings', function () {
-					include 'partials/mapster-wordpress-maps-settings.php';
+			$i8ln = new Mapster_Wordpress_Maps_i18n();
+			add_submenu_page('edit.php?post_type=mapster-wp-map', $i8ln->get_mapster_strings()['admin']['Categories'], $i8ln->get_mapster_strings()['admin']['Categories'], 'manage_options', 'edit-tags.php?taxonomy=wp-map-category&post_type=mapster-wp-map');
+			add_submenu_page('edit.php?post_type=mapster-wp-map', $i8ln->get_mapster_strings()['admin']['Settings'], $i8ln->get_mapster_strings()['admin']['Settings'], 'manage_options', 'wordpress-maps-settings', function () {
+					include 'partials/mapster-wordpress-maps-settings-page.php';
 			});
 	}
 
@@ -652,6 +602,40 @@ class Mapster_Wordpress_Maps_Admin {
 					<p><a href="https://wpmaps.mapster.me/documentation" target="_blank">Plugin Documentation</a> | <a href="https://www.mapbox.com/account/access-tokens" target="_blank">Your Mapbox Account</a></p>
 		    </div>
 	    <?php }
+	}
+
+	/**
+	 * Custom header a la ACF
+	 *
+	 * @since    1.0.0
+	 */
+	function mapster_wp_maps_custom_header() {
+		$i8ln = new Mapster_Wordpress_Maps_i18n();
+  	$current_screen = get_current_screen();
+  	if( strpos( $current_screen->id, "mapster" ) !== false || strpos( $current_screen->post_type, "mapster" ) !== false) {
+			?>
+				<div class="acf-admin-toolbar">
+					<h2><i class="acf-tab-icon dashicons dashicons-location-alt"></i> <?php echo $i8ln->get_mapster_strings()['admin']['Top Menu Header']; ?></h2>
+					<a class="acf-tab <?php echo $current_screen->id == 'edit-mapster-wp-map' || $current_screen->id === 'mapster-wp-map' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-map"><?php echo $i8ln->get_mapster_strings()['admin']['Maps']; ?></a>
+					<a class="acf-tab <?php echo $current_screen->post_type == 'mapster-wp-location' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-location"><?php echo $i8ln->get_mapster_strings()['admin']['Locations']; ?></a>
+					<a class="acf-tab <?php echo $current_screen->post_type == 'mapster-wp-line' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-line"><?php echo $i8ln->get_mapster_strings()['admin']['Lines']; ?></a>
+					<a class="acf-tab <?php echo $current_screen->post_type == 'mapster-wp-polygon' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-polygon"><?php echo $i8ln->get_mapster_strings()['admin']['Polygons']; ?></a>
+					<a class="acf-tab <?php echo $current_screen->post_type == 'mapster-wp-popup' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-popup"><?php echo $i8ln->get_mapster_strings()['admin']['Popup Templates']; ?></a>
+					<?php
+					  if(class_exists('Mapster_Wordpress_Maps_Pro')) { ?>
+							<a class="acf-tab <?php echo $current_screen->id == 'mapster-wp-map_page_wordpress-maps-mass-edit' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-map&page=wordpress-maps-mass-edit"><?php echo $i8ln->get_mapster_strings()['admin']['Mass Edit']; ?></a>
+					<?php } ?>
+					<a class="acf-tab <?php echo $current_screen->id == 'edit-wp-map-category' ? "is-active" : "" ?>" href="edit-tags.php?taxonomy=wp-map-category&post_type=mapster-wp-map"><?php echo $i8ln->get_mapster_strings()['admin']['Categories']; ?></a>
+					<a class="acf-tab <?php echo $current_screen->id == 'mapster-wp-map_page_wordpress-maps-settings' ? "is-active" : "" ?>" href="edit.php?post_type=mapster-wp-map&page=wordpress-maps-settings"><?php echo $i8ln->get_mapster_strings()['admin']['Settings']; ?></a>
+					<?php if(!class_exists('Mapster_Wordpress_Maps_Pro')) { ?>
+						<a target="_blank" href="https://wpmaps.mapster.me/pro" class="btn-upgrade">
+							<i style="margin-top: 5px;" class="dashicons dashicons-star-filled"></i>
+							<p><?php echo $i8ln->get_mapster_strings()['admin']['Download Pro']; ?></p>
+						</a>
+					<?php } ?>
+				</div>
+			<?php
+		}
 	}
 
 }

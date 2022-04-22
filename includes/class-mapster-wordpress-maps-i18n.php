@@ -42,6 +42,194 @@ class Mapster_Wordpress_Maps_i18n {
 
 	}
 
+	public function get_mapster_strings() {
+		return array(
+			"admin_js" => array(
+				"Mapbox Token Warning" => __("You must enter an access token to use Mapbox.", "mapster-wordpress-maps"),
+				"Sunday" => __("Sunday", "mapster-wordpress-maps"),
+				"Monday" => __("Monday", "mapster-wordpress-maps"),
+				"Tuesday" => __("Tuesday", "mapster-wordpress-maps"),
+				"Wednesday" => __("Wednesday", "mapster-wordpress-maps"),
+				"Thursday" => __("Thursday", "mapster-wordpress-maps"),
+				"Friday" => __("Friday", "mapster-wordpress-maps"),
+				"Saturday" => __("Saturday", "mapster-wordpress-maps"),
+				"Today" => __("Today", "mapster-wordpress-maps"),
+				"Tomorrow" => __("Tomorrow", "mapster-wordpress-maps"),
+				"Closed" => __("Closed", "mapster-wordpress-maps"),
+				"Open Until" => __("Open until", "mapster-wordpress-maps"),
+				"Miles" => __("miles", "mapster-wordpress-maps"),
+				"Kilometers" => __("km", "mapster-wordpress-maps"),
+				"Back" => __("Back to results", "mapster-wordpress-maps"),
+				"Directions" => __("Get Directions", "mapster-wordpress-maps"),
+				"Hours" => __("Hours of Operation", "mapster-wordpress-maps"),
+			),
+			"settings_js" => array(
+				"Upgrade Message 1" => __(' You may have too large a geoJSON for this importer. Check out <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster Pro</a>.', "mapster-wordpress-maps"),
+				"Error" => __('There was an error.', "mapster-wordpress-maps"),
+				"Please Upload" => __("Please upload a file.", "mapster-wordpress-maps"),
+				"Example Feature" => __('Example Feature', "mapster-wordpress-maps"),
+				"Looks Good" => __('Everything looks good!', "mapster-wordpress-maps"),
+				"Missing Properties" => __('Features are missing properties.', "mapster-wordpress-maps"),
+				"Inconsistent Data" => __('Properties have inconsistent data types.', "mapster-wordpress-maps"),
+				"Seem Wrong" => __('Does this number seem wrong?', "mapster-wordpress-maps"),
 
+				"Import Details" => __("Your import will include conditional styling with conditions: ", "mapster-wordpress-maps"),
+				"Upgrade Message 2" => __(' Get in touch with us for support.', "mapster-wordpress-maps"),
+				"Rules Description" => __('Select which features this condition should apply to. You can have it apply to all features of this type (Point, Line, or Polygon) or select specific subgroups of features based on the feature properties. Separate conditions that are true for a feature will result in that feature being duplicated.', "mapster-wordpress-maps"),
+				"Template Description" => __('Enter in a post ID from a feature that can serve as a base default for this import condition. You can find the IDs on the lists of features on the Location, Line, and Polygon pages.', "mapster-wordpress-maps"),
+				"Properties Description" => __('Property input. Use this to override any other template or default presets to any values for this feature type. Direct input will override property values. Be careful to use the correct type of data for each value.', "mapster-wordpress-maps"),
+				"Popup Description" => __('Popup property input. Use this to override any other template or default presets to any values for this feature type. Direct input will override property values. Be careful to use the correct type of data for each value.', "mapster-wordpress-maps"),
+				"All" => __('All', "mapster-wordpress-maps"),
+				"None" => __('None', "mapster-wordpress-maps"),
+				"Table Field" => __('Field', "mapster-wordpress-maps"),
+				"Table Value" => __('Value From Property', "mapster-wordpress-maps"),
+				"Table Input" => __('Direct Input', "mapster-wordpress-maps"),
+				"Enter ID" => __('Enter ID number here', "mapster-wordpress-maps"),
+				"Table Input" => __('Direct Input', "mapster-wordpress-maps"),
+				"Default" => __('Default:', "mapster-wordpress-maps"),
+				"Condition" => __('Condition', "mapster-wordpress-maps"),
+				"Button Rules" => __('Rules', "mapster-wordpress-maps"),
+				"Button Template" => __('Template', "mapster-wordpress-maps"),
+				"Button Properties" => __('Properties', "mapster-wordpress-maps"),
+				"Button Popup" => __('Popup', "mapster-wordpress-maps")
+			),
+
+			"submission" => array(
+				"No Permissions" => __("Sorry, you don't have permissions to submit information to the site.", "mapster-wordpress-maps")
+			),
+
+			"settings" => array(
+
+				"Settings Header" => __("Mapster Maps Settings", "mapster-wordpress-maps"),
+				"Settings Description" => __('See <a href="https://wpmaps.mapster.me/documentation" target="_blank">our website</a> for documentation and tutorials, and get in touch with us anytime.', "mapster-wordpress-maps"),
+				"Settings Save Button" => __("Save Settings", "mapster-wordpress-maps"),
+				"Settings Save Message" => __("Settings saved!", "mapster-wordpress-maps"),
+
+				"Import Data Header" => __("Import Data", "mapster-wordpress-maps"),
+				"Import Data Description" => __("Press the button below to start uploading from an external geographic file.", "mapster-wordpress-maps"),
+				"Import Data Button" => __("Data Importer", "mapster-wordpress-maps"),
+
+				"Import Data Modal Description" => __('From here, you can import multiple ways and, if you have <a href="https://wpmaps.mapster.me/pro">Mapster Pro</a> installed, assign styling to your imported features based on their properties.', "mapster-wordpress-maps"),
+				"Import Data Modal Category Description" => __('You can assign these features to a specific category (this makes it faster to import them to a map later). If you need to add a category, click Categories on the left menu.', "mapster-wordpress-maps"),
+				"Import Data Modal Category None" => __('none', "mapster-wordpress-maps"),
+				"Import Data Modal Imported" => __('features imported!', "mapster-wordpress-maps"),
+				"Import Data Modal Button" => __('Import', "mapster-wordpress-maps"),
+
+				"Import Data Modal Geo File Button" => __('Geo File Import', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Description" => __('Import a geoJSON, KML, GPX, or shapefile here. The importer will walk you through. <strong>Please note you must install the Pro plugin to reliably import more than 100 features at a time</strong>.', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Type" => __('File Type: ', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Reprojection Description" => __('<strong>It looks like your features are not using the Mercator EPSG:4326 projection.</strong> Please read the documentation at <a href="https://wpmaps.mapster.me/pro/import">https://wpmaps.mapster.me/pro/import</a> to see how to use this reprojection tool.', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Reprojection Placeholder" => __('Proj.4 string', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Reprojection Button" => __('Try reprojecting', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Table Type" => __('Type', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Table Features" => __('Features', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Table Example" => __('Example', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Table Warnings" => __('Warnings', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Import Options" => __('Import Options', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Import Category Header" => __('Category', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Import Category Description" => __('To assign imports to a category or style conditionally, please see <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster WP Maps Pro</a>.', "mapster-wordpress-maps"),
+
+				"Import Data Modal GL JS Button" => __('WP GL JS Maps Import', "mapster-wordpress-maps"),
+				"Import Data Modal GL JS Description" => __('This makes it easy (hopefully) to switch from our old Mapbox plugin to this new one. Export from your old map and import here. All your features will be added with their old styling included, then you will just need to go and create a new Map, and add your old features to it again. <a href="https://wpmaps.mapster.me/documentation" target="_blank">See our documentation for step-by-step instructions</a>.', "mapster-wordpress-maps"),
+
+				"Import Data Modal Conditional Header" => __('Conditional Styling & Popups', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional Points" => __('Points', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional Lines" => __('Lines', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional Polygons" => __('Polygons', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional JSON" => __('JSON', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional Add" => __('Add Condition', "mapster-wordpress-maps"),
+				"Import Data Modal Conditional JSON Description" => __("Here you can manually edit, download, or paste an import JSON you've used before.", "mapster-wordpress-maps"),
+				"Import Data Modal Conditional JSON Placeholder" => __("JSON here", "mapster-wordpress-maps"),
+				"Import Data Modal Conditional JSON Load" => __("Load this JSON", "mapster-wordpress-maps"),
+				"Import Data Modal Conditional JSON Download" => __("Download", "mapster-wordpress-maps"),
+
+			),
+			"admin" => array(
+				"Shortcode" => __("Shortcode", 'mapster-wordpress-maps'),
+				"Date" => __("Date", 'mapster-wordpress-maps'),
+				"Duplicate" => __("Duplicate", 'mapster-wordpress-maps'),
+
+				"Map Preview" => __("Map Preview", 'mapster-wordpress-maps'),
+
+				"Edit" => __("Edit", 'mapster-wordpress-maps'),
+				"Add New" => __("Add New", 'mapster-wordpress-maps'),
+				"View" => __("View", 'mapster-wordpress-maps'),
+
+				"Mass Edit" => __("Mass Edit", 'mapster-wordpress-maps'),
+				"Categories" => __("Categories", 'mapster-wordpress-maps'),
+				"Settings" => __("Settings", 'mapster-wordpress-maps'),
+				"Download Pro" => __("Download Pro", 'mapster-wordpress-maps'),
+				"Map Categories" => __("Map Categories", 'mapster-wordpress-maps'),
+
+				"Maps" => __("Maps", 'mapster-wordpress-maps'),
+				"Map" => __("Map", 'mapster-wordpress-maps'),
+				"Add New Map" => __("Add New Map", 'mapster-wordpress-maps'),
+				"Edit Map" => __("Edit Map", 'mapster-wordpress-maps'),
+				"New Map" => __("New Map", 'mapster-wordpress-maps'),
+				"View Map" => __("View Map", 'mapster-wordpress-maps'),
+				"Search Map" => __("Search Map", 'mapster-wordpress-maps'),
+				"No Map found" => __("No Map found", 'mapster-wordpress-maps'),
+				"No Map found in Trash" => __("No Map found in Trash", 'mapster-wordpress-maps'),
+				"Parent Map" => __("Parent Map", 'mapster-wordpress-maps'),
+
+				"Locations" => __("Locations", 'mapster-wordpress-maps'),
+				"Location" => __("Location", 'mapster-wordpress-maps'),
+				"Add New Location" => __("Add New Location", 'mapster-wordpress-maps'),
+				"Edit Location" => __("Edit Location", 'mapster-wordpress-maps'),
+				"New Location" => __("New Location", 'mapster-wordpress-maps'),
+				"View Location" => __("View Location", 'mapster-wordpress-maps'),
+				"Search Location" => __("Search Location", 'mapster-wordpress-maps'),
+				"No Location found" => __("No Location found", 'mapster-wordpress-maps'),
+				"No Location found in Trash" => __("No Location found in Trash", 'mapster-wordpress-maps'),
+				"Parent Location" => __("Parent Location", 'mapster-wordpress-maps'),
+
+				"Lines" => __("Lines", 'mapster-wordpress-maps'),
+				"Line" => __("Line", 'mapster-wordpress-maps'),
+				"Add New Line" => __("Add New Line", 'mapster-wordpress-maps'),
+				"Edit Line" => __("Edit Line", 'mapster-wordpress-maps'),
+				"New Line" => __("New Line", 'mapster-wordpress-maps'),
+				"View Line" => __("View Line", 'mapster-wordpress-maps'),
+				"Search Line" => __("Search Line", 'mapster-wordpress-maps'),
+				"No Line found" => __("No Line found", 'mapster-wordpress-maps'),
+				"No Line found in Trash" => __("No Line found in Trash", 'mapster-wordpress-maps'),
+				"Parent Line" => __("Parent Line", 'mapster-wordpress-maps'),
+
+				"Polygons" => __("Polygons", 'mapster-wordpress-maps'),
+				"Polygon" => __("Polygon", 'mapster-wordpress-maps'),
+				"Add New Polygon" => __("Add New Polygon", 'mapster-wordpress-maps'),
+				"Edit Polygon" => __("Edit Polygon", 'mapster-wordpress-maps'),
+				"New Polygon" => __("New Polygon", 'mapster-wordpress-maps'),
+				"View Polygon" => __("View Polygon", 'mapster-wordpress-maps'),
+				"Search Polygon" => __("Search Polygon", 'mapster-wordpress-maps'),
+				"No Polygon found" => __("No Polygon found", 'mapster-wordpress-maps'),
+				"No Polygon found in Trash" => __("No Polygon found in Trash", 'mapster-wordpress-maps'),
+				"Parent Polygon" => __("Parent Polygon", 'mapster-wordpress-maps'),
+
+				"Popup Templates" => __("Popup Templates", 'mapster-wordpress-maps'),
+				"Popup Template" => __("Popup Template", 'mapster-wordpress-maps'),
+				"Add New Popup Template" => __("Add New Popup Template", 'mapster-wordpress-maps'),
+				"Edit Popup Template" => __("Edit Popup Template", 'mapster-wordpress-maps'),
+				"New Popup Template" => __("New Popup Template", 'mapster-wordpress-maps'),
+				"View Popup Template" => __("View Popup Template", 'mapster-wordpress-maps'),
+				"Search Popup Template" => __("Search Popup Template", 'mapster-wordpress-maps'),
+				"No Popup Template found" => __("No Popup Template found", 'mapster-wordpress-maps'),
+				"No Popup Template found in Trash" => __("No Popup Template found in Trash", 'mapster-wordpress-maps'),
+				"Parent Popup Template" => __("Parent Popup Template", 'mapster-wordpress-maps'),
+
+				"Mapster Settings" => __("Mapster Settings", 'mapster-wordpress-maps'),
+				"Add New Mapster Settings" => __("Add New Mapster Settings", 'mapster-wordpress-maps'),
+				"Edit Mapster Settings" => __("Edit Mapster Settings", 'mapster-wordpress-maps'),
+				"New Mapster Settings" => __("New Mapster Settings", 'mapster-wordpress-maps'),
+				"View Mapster Settings" => __("View Mapster Settings", 'mapster-wordpress-maps'),
+				"Search Mapster Settings" => __("Search Mapster Settings", 'mapster-wordpress-maps'),
+				"No Mapster Settings found" => __("No Mapster Settings found", 'mapster-wordpress-maps'),
+				"No Mapster Settings found in Trash" => __("No Mapster Settings found in Trash", 'mapster-wordpress-maps'),
+				"Parent Mapster Settings" => __("Parent Mapster Settings", 'mapster-wordpress-maps'),
+
+				"Top Menu Header" => __("Mapster Wordpress Maps", 'mapster-wordpress-maps'),
+
+			)
+		);
+	}
 
 }

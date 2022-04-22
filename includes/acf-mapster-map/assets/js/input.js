@@ -4,9 +4,16 @@
 	var fieldSelector = false;
 	var map = false;
 	var currentMarker = false;
+	var isPublic = true;
 
 	// Mapping
 	function initializeMap() {
+		let center = [0, 0]
+		let zoom = 2;
+		if($('.mapster-map-submission-frontend').length) {
+			center = $('.mapster-front-submission-options').data('center');
+			zoom = $('.mapster-front-submission-options').data('zoom');
+		}
 		map = new maplibregl.Map({
 			container: getFieldElement().attr('id'),
 			style: {
@@ -32,8 +39,8 @@
 					}
 				]
 			},
-			center: [0, 0],
-			zoom: 2
+			center: center,
+			zoom: zoom
 		});
 		map.on('load', () => {
 			map.resize();
@@ -156,7 +163,7 @@
 		var values = getACFValues()
 		if(getPostType() === 'location' && getLocationType() === 'marker') {
 			manageMarker();
-		} else {
+		} else if((getPostType() === 'location' && getLocationType() !== 'marker') || getPostType() === 'line' || getPostType() === 'polygon') {
 			for(var field in values.paint) {
 				map.setPaintProperty('feature', `${getLayerType()}${field}`, values.paint[field]);
 			}
@@ -214,6 +221,7 @@
 			} else {
 				newGeoJSON.features = [e.features[0]]
 			}
+			console.log(newGeoJSON)
 			map.setLayoutProperty('feature', 'visibility', 'visible');
 			$('#finish-drawing div').fadeOut();
 			Draw.deleteAll();
@@ -305,11 +313,27 @@
 
 	// Saving
 	function setGeoJSON(geoJSON) {
+		simplifyCoordinates(geoJSON);
 		saveField(geoJSON);
 		map.getSource('feature').setData(geoJSON);
 		manageMarker()
 		if(getPostType() === 'location') {
 			showCurrentCoordinates()
+		}
+	}
+
+	function simplifyCoordinates(geoJSON) {
+		geoJSON.features.forEach(feature => {
+			feature.geometry.coordinates = feature.geometry.coordinates.map(checkIfNumberAndRound)
+		})
+		console.log(geoJSON)
+	}
+
+	function checkIfNumberAndRound(input) {
+		if(isNaN(input)) {
+			return input.map(checkIfNumberAndRound)
+		} else {
+			return Math.round(input * 100000000) / 100000000
 		}
 	}
 
@@ -319,7 +343,12 @@
 
 	// Helpers
 	function getLocationType() {
-		return $('.acf-field[data-name="location_style"]').find('select').val()
+
+		if($('.mapster-map-submission-frontend').length) {
+			return 'marker'
+		} else {
+			return $('.acf-field[data-name="location_style"]').find('select').val()
+		}
 	}
 
 	function getACFValues() {
@@ -506,9 +535,16 @@
 	}
 
 	function getPostType() {
-		var classList = $('body').attr("class").split(/\s+/);
-		var mapsterClass = classList.find(thisClass => thisClass.indexOf('post-type-mapster-wp-') > -1);
-		return mapsterClass.replace('post-type-mapster-wp-', '');
+		if($('.mapster-map-submission-frontend').length) {
+			let toReturn = $(".mapster-submission-map").data('linestring') === 1 ? 'line' : '';
+			toReturn = $(".mapster-submission-map").data('point') === 1 ? 'location' : toReturn;
+			toReturn = $(".mapster-submission-map").data('polygon') === 1 ? 'polygon' : toReturn;
+			return toReturn;
+		} else {
+			var classList = $('body').attr("class").split(/\s+/);
+			var mapsterClass = classList.find(thisClass => thisClass.indexOf('post-type-mapster-wp-') > -1);
+			return mapsterClass.replace('post-type-mapster-wp-', '');
+		}
 	}
 
 	function getGeoJSON() {
@@ -576,50 +612,73 @@
 	}
 
 	function setGeocoder() {
-		const provider = new GeoSearch.OpenStreetMapProvider();
-		$(document).on('click', `#mapster-get-results`, async function() {
-			var searchValue = $('#mapster-map-geosearch').val();
-			if(searchValue.length > 2) {
-				const results = await provider.search({ query: searchValue });
-				var htmlToAppend = createStoreGeneratorGeocoderResultsHTML(results)
-				$(`#mapster-geocoder-results`).empty().append(htmlToAppend)
-			} else {
-				$(`#mapster-geocoder-results`).empty();
-			}
-		})
-		$(document).on('keyup', `#mapster-map-geosearch`, function() {
-			var searchValue = $('#mapster-map-geosearch').val();
-			if(searchValue.length <= 2) {
-				$(`#mapster-geocoder-results`).empty();
-			}
-		});
-
-		// Selecting geocoder results
-		$(document).on('click', `#mapster-geocoder-results li`, function() {
-			var theseBounds = $(this).data('bounds');
-			var thisCenter = $(this).data('center');
-			var newGeoJSON = { type : "FeatureCollection", features : [{
-				type : "Feature",
-				properties : {},
-				geometry : {
-					type : "Point",
-					coordinates : thisCenter
+		if($('#mapster-map-geosearch').length) {
+			const provider = new GeoSearch.OpenStreetMapProvider();
+			$(document).on('click', `#mapster-get-results`, async function() {
+				var searchValue = $('#mapster-map-geosearch').val();
+				if(searchValue.length > 2) {
+					const results = await provider.search({ query: searchValue });
+					var htmlToAppend = createStoreGeneratorGeocoderResultsHTML(results)
+					$(`#mapster-geocoder-results`).empty().append(htmlToAppend)
+				} else {
+					$(`#mapster-geocoder-results`).empty();
 				}
-			}]}
-			setGeoJSON(newGeoJSON)
-			map.fitBounds(theseBounds.map(bound => bound.slice().reverse()), { padding: 20 });
-			$(`#mapster-geocoder-results`).empty();
-		});
-
-		const createStoreGeneratorGeocoderResultsHTML = (geocoderResults) => {
-			var html = '';
-			geocoderResults.slice(0, 5).forEach(result => {
-				html += `<li data-center="${JSON.stringify([result.x, result.y])}" data-bounds="${JSON.stringify(result.bounds)}">${result.label}</li>`
 			})
-			return html;
+			$(document).on('keyup', `#mapster-map-geosearch`, function() {
+				var searchValue = $('#mapster-map-geosearch').val();
+				if(searchValue.length <= 2) {
+					$(`#mapster-geocoder-results`).empty();
+				}
+			});
+
+			// Selecting geocoder results
+			$(document).on('click', `#mapster-geocoder-results li`, function() {
+				var theseBounds = $(this).data('bounds');
+				var thisCenter = $(this).data('center');
+				var newGeoJSON = { type : "FeatureCollection", features : [{
+					type : "Feature",
+					properties : {},
+					geometry : {
+						type : "Point",
+						coordinates : thisCenter
+					}
+				}]}
+				setGeoJSON(newGeoJSON)
+				map.fitBounds(theseBounds.map(bound => bound.slice().reverse()), { padding: 20 });
+				$(`#mapster-geocoder-results`).empty();
+			});
+
+			const createStoreGeneratorGeocoderResultsHTML = (geocoderResults) => {
+				var html = '';
+				geocoderResults.slice(0, 5).forEach(result => {
+					html += `<li data-center="${JSON.stringify([result.x, result.y])}" data-bounds="${JSON.stringify(result.bounds)}">${result.label}</li>`
+				})
+				return html;
+			}
+		}
+		if($('#mapster-geocoder-mapbox').length) {
+			const access_token = $('#mapster-geocoder-mapbox').data("access_token");
+			const geocoder = new MapboxGeocoder({
+				accessToken: access_token,
+				mapboxgl: maplibregl,
+				marker : false
+			});
+
+			geocoder.on('result', (e) => {
+				var newGeoJSON = { type : "FeatureCollection", features : [{
+					type : "Feature",
+					properties : {},
+					geometry : {
+						type : "Point",
+						coordinates : e.result.center
+					}
+				}]}
+				setGeoJSON(newGeoJSON)
+			})
+
+			document.getElementById('mapster-geocoder-mapbox').appendChild(geocoder.onAdd(map));
 		}
 	}
-
 
 
 	if( typeof acf.add_action !== 'undefined' ) {
