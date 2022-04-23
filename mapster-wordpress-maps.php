@@ -9,20 +9,20 @@
  * that starts the plugin.
  *
  * @link              https://mapster.me
- * @since             1.1.1
+ * @since             1.1.2
  * @package           Mapster_Wordpress_Maps
  *
  * @wordpress-plugin
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Mapster WP Maps is the smoothest, easiest way to make maps for your site. No API keys required.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       mapster-wp-maps
- * Domain Path:       /mapster-wp-maps
+ * Domain Path:       /languages
  */
 
 // If this file is called directly, abort.
@@ -32,7 +32,8 @@ if ( ! defined( 'WPINC' ) ) {
 
 /*
 JS BUILD COMMANDS
-terser .\admin\js\mapster-wordpress-maps-constants.js .\admin\js\mapster-wordpress-maps-custom-controls.js .\admin\js\mapster-wordpress-maps-pointers.js .\admin\js\mapster-wordpress-maps-utils.js .\admin\js\mapster-wordpress-maps.js --compress --mangle --output admin\js\dist\mwp.js
+terser .\admin\js\dev\controls\ListControl.js .\admin\js\dev\controls\PitchToggle.js .\admin\js\dev\controls\CategoryControl.js .\admin\js\dev\MapsterConstants.js .\admin\js\dev\MapsterHelpers.js .\admin\js\dev\MapsterCore.js .\admin\js\dev\MapsterContainer.js .\admin\js\dev\MapsterMap.js .\admin\js\dev\MapsterLoader.js --compress --mangle --output admin\js\dist\mwp.js
+
 terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .\admin\js\dist\mwp-popup.js
 */
 
@@ -41,7 +42,7 @@ terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.1.1' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.1.2' );
 
 if ( ! class_exists( 'ACF' ) ) {
 	include_once( plugin_dir_path( __FILE__ ) . 'includes/acf/acf.php' );

@@ -3,7 +3,7 @@
 	include dirname(__DIR__) . '/includes/mapster-wordpress-maps-settings.php';
 
 	if(class_exists('Mapster_Wordpress_Maps_Pro')) {
-		include dirname(__DIR__) . '/../../mapster-wordpress-maps-pro/admin/includes/mapster-wordpress-maps-pro-settings.php';
+		include dirname(__DIR__) . '/../../mapster-wp-maps-pro/admin/includes/mapster-wordpress-maps-pro-settings.php';
 	} else {
 		class Mapster_Wordpress_Maps_Admin_Settings_Pro extends Mapster_Wordpress_Maps_Admin_Settings {}
 	}
