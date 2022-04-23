@@ -186,6 +186,7 @@ class Mapster_Wordpress_Maps_Admin {
 			$settings_page_id = get_option('mapster_settings_page');
 			if($settings_page_id) {
 				$public_pages = get_field('public_pages', $settings_page_id);
+				$permalinks = get_field('permalinks', $settings_page_id);
 			}
 
 			register_post_type('mapster-wp-map',
@@ -212,6 +213,9 @@ class Mapster_Wordpress_Maps_Admin {
 		   				'exclude_from_search' => false,
 							'show_in_rest' => true,
 							'menu_position' => 15,
+    					'rewrite' => $permalinks['maps'] ? array(
+								'slug' => $permalinks['maps']
+							) : array(),
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
 							'has_archive' => true,
@@ -254,6 +258,9 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
+    					'rewrite' => $permalinks['locations'] ? array(
+								'slug' => $permalinks['locations']
+							) : array(),
 							'has_archive' => true,
     					'show_in_menu' => 'edit.php?post_type=mapster-wp-map'
 					)
@@ -283,6 +290,9 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
+    					'rewrite' => $permalinks['lines'] ? array(
+								'slug' => $permalinks['lines']
+							) : array(),
 							'has_archive' => true,
     					'show_in_menu' => 'edit.php?post_type=mapster-wp-map'
 					)
@@ -312,6 +322,9 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
+    					'rewrite' => $permalinks['polygons'] ? array(
+								'slug' => $permalinks['polygons']
+							) : array(),
 							'has_archive' => true,
     					'show_in_menu' => 'edit.php?post_type=mapster-wp-map'
 					)

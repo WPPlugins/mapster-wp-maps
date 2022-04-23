@@ -5342,6 +5342,160 @@ array(
 ),
 ),
 array(
+'key' => 'field_6262ee16ca263',
+'label' => 'Permalinks',
+'name' => 'permalinks',
+'type' => 'group',
+'instructions' => 'Customize the permalinks for Mapster\'s custom post types.',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_6168e0c0c684c',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_6168e0cdc684d',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_6168e0d7c684e',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_6168e0dcc684f',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_6262ee2eca264',
+		'label' => 'Maps',
+		'name' => 'maps',
+		'type' => 'text',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6168e0c0c684c',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
+	),
+	array(
+		'key' => 'field_6262ee40ca265',
+		'label' => 'Locations',
+		'name' => 'locations',
+		'type' => 'text',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6168e0cdc684d',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
+	),
+	array(
+		'key' => 'field_6262ee51ca266',
+		'label' => 'Lines',
+		'name' => 'lines',
+		'type' => 'text',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6168e0d7c684e',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
+	),
+	array(
+		'key' => 'field_6262ee64ca267',
+		'label' => 'Polygons',
+		'name' => 'polygons',
+		'type' => 'text',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6168e0dcc684f',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'prepend' => '',
+		'append' => '',
+		'maxlength' => '',
+	),
+),
+),
+array(
 'key' => 'field_623793d30cdd0',
 'label' => 'Pro',
 'name' => 'pro',
@@ -6570,6 +6724,33 @@ array(
 'return_format' => 'value',
 'ajax' => 0,
 'placeholder' => '',
+),
+array(
+'key' => 'field_6262e65ac707a',
+'label' => 'Keep Popup Open on Hover',
+'name' => 'keep_popup_open_on_hover',
+'type' => 'true_false',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_616a60fd2218f',
+			'operator' => '==',
+			'value' => 'hover',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
 ),
 array(
 'key' => 'field_61d61953367da',

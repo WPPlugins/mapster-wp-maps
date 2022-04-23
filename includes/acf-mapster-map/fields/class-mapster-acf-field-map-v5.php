@@ -5,7 +5,7 @@ if( ! defined( 'ABSPATH' ) ) exit;
 
 
 // check if class already exists
-if( !class_exists('mapster_acf_field_map') ) :
+if( !class_exists('mapster_acf_field_map') ) {
 
 
 class mapster_acf_field_map extends acf_field {
@@ -429,7 +429,7 @@ class mapster_acf_field_map extends acf_field {
 
 		if( function_exists('get_current_screen') ) {
 	  	$current_screen = get_current_screen();
-	  	if( $current_screen->id !== "mapster-wp-map" ) {
+	  	if( !$current_screen || $current_screen->id !== "mapster-wp-map" ) {
 
 				// register & include JS
 				wp_enqueue_script('mapster_map_field_turf_js', "{$url}assets/js/turf.js", array('acf-input'), $version);
@@ -821,6 +821,6 @@ new mapster_acf_field_map( $this->settings );
 
 
 // class_exists check
-endif;
+}
 
 ?>
