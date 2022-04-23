@@ -343,7 +343,7 @@ class mapster_acf_field_map extends acf_field {
 					<div class="button-container">
 						<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
 					</div>
-				<? } ?>
+				<?php } ?>
 				<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1 || esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
 					<div class="acf-label">
 						<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
@@ -353,7 +353,7 @@ class mapster_acf_field_map extends acf_field {
 						<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
 						<ul id="mapster-geocoder-results"></ul>
 					</div>
-				<? } ?>
+				<?php } ?>
 				<div>
 					<div
 						class="mapster-map mapster-submission-map"

@@ -213,7 +213,7 @@ class Mapster_Wordpress_Maps_Admin {
 		   				'exclude_from_search' => false,
 							'show_in_rest' => true,
 							'menu_position' => 15,
-    					'rewrite' => $permalinks['maps'] ? array(
+    					'rewrite' => isset($permalinks['maps']) ? array(
 								'slug' => $permalinks['maps']
 							) : array(),
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
@@ -258,7 +258,7 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
-    					'rewrite' => $permalinks['locations'] ? array(
+    					'rewrite' => isset($permalinks['locations']) ? array(
 								'slug' => $permalinks['locations']
 							) : array(),
 							'has_archive' => true,
@@ -290,7 +290,7 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
-    					'rewrite' => $permalinks['lines'] ? array(
+    					'rewrite' => isset($permalinks['lines']) ? array(
 								'slug' => $permalinks['lines']
 							) : array(),
 							'has_archive' => true,
@@ -322,7 +322,7 @@ class Mapster_Wordpress_Maps_Admin {
 							'menu_position' => 15,
 							'supports' => array('title', 'editor', 'excerpt', 'custom-fields'),
 							'taxonomies' => array('wp-map-category'),
-    					'rewrite' => $permalinks['polygons'] ? array(
+    					'rewrite' => isset($permalinks['polygons']) ? array(
 								'slug' => $permalinks['polygons']
 							) : array(),
 							'has_archive' => true,

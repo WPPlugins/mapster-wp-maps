@@ -9,14 +9,14 @@
  * that starts the plugin.
  *
  * @link              https://mapster.me
- * @since             1.1.2
+ * @since             1.1.3
  * @package           Mapster_Wordpress_Maps
  *
  * @wordpress-plugin
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Mapster WP Maps is the smoothest, easiest way to make maps for your site. No API keys required.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
@@ -42,16 +42,16 @@ terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.1.2' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.1.3' );
 
 if ( ! class_exists( 'ACF' ) ) {
 	include_once( plugin_dir_path( __FILE__ ) . 'includes/acf/acf.php' );
-	add_filter('acf/settings/url', 'my_acf_settings_url');
-	function my_acf_settings_url( $url ) {
+	add_filter('acf/settings/url', 'mapster_acf_settings_url');
+	function mapster_acf_settings_url( $url ) {
 	    return plugin_dir_url( __FILE__ ) . 'includes/acf/';
 	}
-	add_filter('acf/settings/show_admin', 'my_acf_settings_show_admin');
-	function my_acf_settings_show_admin( $show_admin ) {
+	add_filter('acf/settings/show_admin', 'mapster_acf_settings_show_admin');
+	function mapster_acf_settings_show_admin( $show_admin ) {
 	    return false;
 	}
 }
