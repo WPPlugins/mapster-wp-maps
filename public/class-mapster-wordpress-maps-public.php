@@ -98,6 +98,12 @@ class Mapster_Wordpress_Maps_Public {
 			$output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_the_ID() . '"]' );
 			$output_shortcode .= $content;
 			return $output_shortcode;
+		} else if(is_singular('mapster-wp-location') || is_singular('mapster-wp-line') || is_singular('mapster-wp-polygon')) {
+			if(get_field('field_626492dbed193', get_the_ID(), true) && get_field('field_6264930aed194', get_the_ID(), true)) {
+				$output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_field('field_6264930aed194', get_the_ID(), true) . '" single_feature_id="' . get_the_ID() . '"]' );
+				$output_shortcode .= $content;
+				return $output_shortcode;
+			}
 		} else {
 			return $content;
 		}
@@ -187,8 +193,12 @@ class Mapster_Wordpress_Maps_Public {
 		wp_enqueue_style( $this->plugin_name );
 		wp_enqueue_style( "mapster_map_public_css" );
 
+		$single_feature_id = "";
+		if(isset($atts["single_feature_id"])) {
+			$single_feature_id = $atts["single_feature_id"];
+		}
 
-		return "<div class='mapster-wp-maps-container'><div class='mapster-wp-maps' data-id='" . $atts['id'] . "' id='mapster-wp-maps-" . $atts['id'] . "'></div></div>";
+		return "<div class='mapster-wp-maps-container'><div class='mapster-wp-maps' data-id='" . $atts['id'] . "' data-single_feature_id='" . $single_feature_id . "' id='mapster-wp-maps-" . $atts['id'] . "'></div></div>";
 	}
 
 }

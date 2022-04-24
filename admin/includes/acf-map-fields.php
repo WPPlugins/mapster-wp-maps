@@ -911,6 +911,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -3403,6 +3404,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -3468,6 +3470,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -3775,6 +3778,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -4972,6 +4976,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -5185,6 +5190,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -5712,6 +5718,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -6355,6 +6362,95 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
+));
+
+acf_add_local_field_group(array(
+'key' => 'group_626492b319912',
+'title' => 'Post Display Options',
+'fields' => array(
+array(
+'key' => 'field_626492dbed193',
+'label' => 'Show Map in Post',
+'name' => 'show_map_in_post',
+'type' => 'true_false',
+'instructions' => 'Turn this on if you want this post to show a map of this single feature.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
+),
+array(
+'key' => 'field_6264930aed194',
+'label' => 'Template Map',
+'name' => 'template_map',
+'type' => 'post_object',
+'instructions' => 'This map will serve as the underlying template for the single feature display. However, it will only show the one feature for this post.',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_626492dbed193',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'post_type' => array(
+	0 => 'mapster-wp-map',
+),
+'taxonomy' => '',
+'allow_null' => 0,
+'multiple' => 0,
+'return_format' => 'id',
+'ui' => 1,
+),
+),
+'location' => array(
+array(
+array(
+	'param' => 'post_type',
+	'operator' => '==',
+	'value' => 'mapster-wp-location',
+),
+),
+array(
+array(
+	'param' => 'post_type',
+	'operator' => '==',
+	'value' => 'mapster-wp-line',
+),
+),
+array(
+array(
+	'param' => 'post_type',
+	'operator' => '==',
+	'value' => 'mapster-wp-polygon',
+),
+),
+),
+'menu_order' => 0,
+'position' => 'side',
+'style' => 'default',
+'label_placement' => 'top',
+'instruction_placement' => 'label',
+'hide_on_screen' => '',
+'active' => true,
+'description' => '',
+'show_in_rest' => 0,
 ));
 
 acf_add_local_field_group(array(
@@ -6637,6 +6733,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -7173,6 +7270,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 endif;

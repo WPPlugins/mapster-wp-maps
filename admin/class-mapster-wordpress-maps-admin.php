@@ -588,9 +588,11 @@ class Mapster_Wordpress_Maps_Admin {
 		$plugin_fields = array($mwm_mapbox_link_fields);
 
 		foreach($plugin_addons as $key=>$plugin_name) {
-			if(in_array($field['_name'], $plugin_fields[$key])) {
-				if(!is_plugin_active($plugin_name)) {
-					$return_field = false;
+			if($field) {
+				if(in_array($field['_name'], $plugin_fields[$key])) {
+					if(!is_plugin_active($plugin_name)) {
+						$return_field = false;
+					}
 				}
 			}
 		}
