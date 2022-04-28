@@ -523,7 +523,6 @@
 				} );
 			}
 
-
 			el.iris( {
 				/**
 				 * @summary Handles the onChange event if one has been defined in the options.

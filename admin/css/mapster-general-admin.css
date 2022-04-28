@@ -1,4 +1,5 @@
 
+
 .wrap .add-new-h2.mapster-add-submission-shortcode-button {
   border: none;
 }
@@ -17,6 +18,16 @@
   font-size: larger;
 }
 
+/* Freemius adjustments */
+#fs_promo_tab {
+  display: none;
+}
+.fs-secure-notice {
+  position: inherit;
+}
+.mapster-account-button {
+  float: right;
+}
 
 /* Plugin hiding */
 .acf-field[data-name="store_locator_fields"] .acf-input .acf-true-false {
@@ -25,7 +36,8 @@
 
 .acf-field-group[data-name="store_locator_options"] .acf-input .acf-fields,
 .acf-field-group[data-name="hover_effects"] .acf-input .acf-fields,
-.acf-field-group[data-name="embed"] .acf-input .acf-fields  {
+.acf-field-group[data-name="embed"] .acf-input .acf-fields,
+.acf-field-group[data-name="download_control"] .acf-input .acf-fields {
   display : none;
 }
 
@@ -38,7 +50,8 @@
 .acf-field[data-name="independent_children"],
 .acf-field[data-name="initial_visibility"],
 .acf-field[data-name="additional_filters"],
-.acf-field[data-name="pre_selected_categories"]
+.acf-field[data-name="pre_selected_categories"],
+.acf-field[data-name="show_all_languages"]
  {
   display : none;
 }
@@ -117,3 +130,6 @@
 	margin-left: -20px;
 	padding-left: 20px;
 }
+
+
+

@@ -911,7 +911,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -1531,6 +1530,32 @@ array(
 'load_terms' => 0,
 'return_format' => 'id',
 'multiple' => 0,
+),
+array(
+'key' => 'field_62657cf9c510a',
+'label' => 'Show all languages',
+'name' => 'show_all_languages',
+'type' => 'true_false',
+'instructions' => 'If this is true, posts from equivalent translated categories will be fetched.',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_6186d543b6f7f',
+			'operator' => '!=empty',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'message' => '',
+'default_value' => 0,
+'ui' => 1,
+'ui_on_text' => '',
+'ui_off_text' => '',
 ),
 array(
 'key' => 'field_616f6b591ebac',
@@ -2306,6 +2331,130 @@ array(
 ),
 ),
 array(
+'key' => 'field_626752b6d7c02',
+'label' => 'Download Control',
+'name' => 'download_control',
+'type' => 'group',
+'instructions' => 'Allow users to download the data from your map. Available in <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster Pro</a>.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_626752b6d7c03',
+		'label' => 'Enable',
+		'name' => 'enable',
+		'type' => 'true_false',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_626752b6d7c04',
+		'label' => 'Position',
+		'name' => 'position',
+		'type' => 'select',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_626752b6d7c03',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'top-right' => 'Top Right',
+			'top-left' => 'Top Left',
+			'bottom-right' => 'Bottom Right',
+			'bottom-left' => 'Bottom Left',
+		),
+		'default_value' => 'bottom-right',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
+	),
+	array(
+		'key' => 'field_626752cbd7c05',
+		'label' => 'Interact with Filters',
+		'name' => 'interact_with_filters',
+		'type' => 'true_false',
+		'instructions' => 'If this is turned on, the downloaded data will match any active category filters.',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_626752b6d7c03',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_626760e98fdf0',
+		'label' => 'Notify on Download',
+		'name' => 'notify_on_download',
+		'type' => 'user',
+		'instructions' => 'Select users to be notified when a download occurs.',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_626752b6d7c03',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'role' => '',
+		'allow_null' => 1,
+		'multiple' => 1,
+		'return_format' => 'id',
+	),
+),
+),
+array(
 'key' => 'field_616372615390b',
 'label' => 'Filter & List',
 'name' => '',
@@ -2870,7 +3019,7 @@ array(
 				'label' => 'Additional Filters',
 				'name' => 'additional_filters',
 				'type' => 'textarea',
-				'instructions' => 'You may want to include fields or feature properties in addition to categories when filtering. Enter these below using the syntax described in the <a href="https://wpmaps.mapster.me/pro/category-filter#additional-filters" target="_blank">Mapster docs</a>. Please note this will not work in the admin preview.',
+				'instructions' => 'You may want to include fields or feature properties in addition to categories when filtering. Enter these below using the syntax described in the <a href="https://wpmaps.mapster.me/documentation/advanced-category-filter" target="_blank">Mapster docs</a>. Please note this will not work in the admin preview.',
 				'required' => 0,
 				'conditional_logic' => array(
 					array(
@@ -3404,7 +3553,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -3470,7 +3618,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -3778,7 +3925,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -4976,7 +5122,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -5190,7 +5335,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -5203,25 +5347,6 @@ array(
 'name' => 'default_access_token',
 'type' => 'text',
 'instructions' => 'Enter your Mapbox Access Token. Not required for MapLibre maps.',
-'required' => 0,
-'conditional_logic' => 0,
-'wrapper' => array(
-	'width' => '100',
-	'class' => '',
-	'id' => '',
-),
-'default_value' => '',
-'placeholder' => '',
-'prepend' => '',
-'append' => '',
-'maxlength' => '',
-),
-array(
-'key' => 'field_621bb4e67bf9f',
-'label' => 'Secret Access Token',
-'name' => 'secret_access_token',
-'type' => 'text',
-'instructions' => 'Add a secret access token from Mapbox with the required capabilities for your addon plugin.',
 'required' => 0,
 'conditional_logic' => 0,
 'wrapper' => array(
@@ -5718,7 +5843,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -6362,7 +6486,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -6733,7 +6856,6 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -7270,8 +7392,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
 ));
 
-endif;
+endif;		
 ?>

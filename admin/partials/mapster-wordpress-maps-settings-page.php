@@ -2,24 +2,22 @@
 
 	include dirname(__DIR__) . '/includes/mapster-wordpress-maps-settings.php';
 
-	if(class_exists('Mapster_Wordpress_Maps_Pro')) {
-		include dirname(__DIR__) . '/../../mapster-wp-maps-pro/admin/includes/mapster-wordpress-maps-pro-settings.php';
-	} else {
-		class Mapster_Wordpress_Maps_Admin_Settings_Pro extends Mapster_Wordpress_Maps_Admin_Settings {}
-	}
-
-	$MWM_Admin_Settings = new Mapster_Wordpress_Maps_Admin_Settings_Pro;
+	$MWM_Admin_Settings = new Mapster_Wordpress_Maps_Admin_Settings;
 
 	$settings_page_id = get_option('mapster_settings_page');
 	add_thickbox();
 
-	$i8ln = new Mapster_Wordpress_Maps_i18n();
-	$translation_strings = $i8ln->get_mapster_strings()['settings'];
+	$i18n = new Mapster_Wordpress_Maps_i18n();
+	$translation_strings = $i18n->get_mapster_strings()['settings'];
 
 ?>
 	<div class="wrap">
-		<h1><?php echo $translation_strings['Settings Header']; ?></h1>
+		<h1>
+			<?php echo $translation_strings['Settings Header']; ?>
+			<?php $MWM_Admin_Settings->mapster_account_buttons(); ?>
+		</h1>
 		<p><?php echo $translation_strings['Settings Description']; ?></p>
+		<hr />
 		<div style="display: flex;">
 			<div style="width: 50%;">
 				<?php

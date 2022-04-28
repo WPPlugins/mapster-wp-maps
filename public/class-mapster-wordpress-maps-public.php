@@ -9,7 +9,6 @@
  * @package    Mapster_Wordpress_Maps
  * @subpackage Mapster_Wordpress_Maps/public
  */
-
 /**
  * The public-facing functionality of the plugin.
  *
@@ -20,185 +19,328 @@
  * @subpackage Mapster_Wordpress_Maps/public
  * @author     Mapster Technology Inc <hello@mapster.me>
  */
-class Mapster_Wordpress_Maps_Public {
-
-	/**
-	 * The ID of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
-	 */
-	private $plugin_name;
-
-	/**
-	 * The version of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
-	 */
-	private $version;
-
-	/**
-	 * Initialize the class and set its properties.
-	 *
-	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of the plugin.
-	 * @param      string    $version    The version of this plugin.
-	 */
-	public function __construct( $plugin_name, $version ) {
-
-		$this->plugin_name = $plugin_name;
-		$this->version = $version;
-
-	}
-
-	/**
-	 * Register the stylesheets for the public-facing side of the site.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_styles() {
-			wp_enqueue_style('dashicons');
-			wp_register_style('mapster_map_mapbox_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-2.4.1.css", array(), $this->version);
-			wp_register_style('mapster_map_maplibre_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/maplibre-1.15.2.css", array(), $this->version);
-			wp_register_style('mapster_map_directions_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/directions.css", array(), $this->version);
-			wp_register_style('mapster_map_geocoder_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-geocoder-4.7.2.css", array(), $this->version);
-			wp_register_style('mapster_map_geosearch_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/leaflet-geosearch-3.0.5.css", array(), $this->version);
-			wp_register_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . '../admin/css/mapster-wordpress-maps.css', array(), $this->version, 'all' );
-			wp_register_style( 'mapster_map_public_css', plugin_dir_url( __FILE__ ) . 'css/mapster-wordpress-maps-public.css', array(), $this->version, 'all' );
-			wp_register_style('mapster_map_draw_css', plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-draw-1.3.0.css", array(), $this->version);
-	}
-
-	/**
-	 * Register the JavaScript for the public-facing side of the site.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_scripts() {
-	}
-
-	/**
-	 * Register shortcode
-	 *
-	 * @since    1.0.0
-	 */
-	public function mapster_wordpress_maps_register_shortcodes() {
-		add_shortcode( 'mapster_wp_map', array( $this, 'mapster_wordpress_maps_shortcode_display') );
-	}
-
-	/**
-	 * Add shortcode to Map type content
-	 *
-	 * @since    1.0.0
-	 */
-	public function mapster_wordpress_maps_output_shortcode( $content ) {
-		if( is_singular('mapster-wp-map') ) {
-			$output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_the_ID() . '"]' );
-			$output_shortcode .= $content;
-			return $output_shortcode;
-		} else if(is_singular('mapster-wp-location') || is_singular('mapster-wp-line') || is_singular('mapster-wp-polygon')) {
-			if(get_field('field_626492dbed193', get_the_ID(), true) && get_field('field_6264930aed194', get_the_ID(), true)) {
-				$output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_field('field_6264930aed194', get_the_ID(), true) . '" single_feature_id="' . get_the_ID() . '"]' );
-				$output_shortcode .= $content;
-				return $output_shortcode;
-			}
-		} else {
-			return $content;
-		}
-	}
-
-	/**
-	 * Map shortcode logic
-	 *
-	 * @since    1.0.0
-	 */
-	public function mapster_wordpress_maps_shortcode_display( $atts ){
-
-		$settings_page_id = get_option('mapster_settings_page');
-		$access_token = get_field('default_access_token', $settings_page_id);
-		// Get pro features enabled
-		$loaded_plugins = array();
-		if(class_exists('Mapster_Wordpress_Maps_Pro')) {
-			$settings_fields = acf_get_fields('group_6168be3bc0b53');
-			foreach($settings_fields as $field) {
-				if($field['key'] == 'field_623793d30cdd0') {
-					if( have_rows('field_623793d30cdd0', $settings_page_id) ): //parent group field
-						while( have_rows('field_623793d30cdd0', $settings_page_id) ): the_row();
-							foreach($field['sub_fields'] as $addon_field) {
-								if(get_sub_field($addon_field['key']) && strpos($addon_field['name'], 'mwm_') !== false) {
-									array_push($loaded_plugins, $addon_field['name']);
-								}
-							}
-						endwhile;
-					endif;
-				}
-			}
-		}
-
-		$i8ln = new Mapster_Wordpress_Maps_i18n();
-		$injectedParams = array(
-				'strings' => $i8ln->get_mapster_strings()['admin_js'],
-				'public' => true,
-				'rest_url' => get_rest_url(),
-				'loaded_plugins' => $loaded_plugins,
-				'directory' => plugin_dir_url( __FILE__ ),
-				'mapbox_access_token' => $access_token
-		);
-
-		$map_provider = get_field('map_type', $atts['id'])['map_provider'];
-
-		// Check for required dependencies
-		$directions_enabled = get_field('directions_control', $atts['id'])['enable'];
-		$geocoder_enabled = false;
-		if(get_field('geocoder_control', $atts['id'])['enable'] == true) {
-			$geocoder_enabled = true;
-		};
-		if(get_field('filter', $atts['id'])['custom_search_filter']['enable'] == true) {
-			$geocoder_enabled = true;
-		};
-		if(get_field('filter', $atts['id'])['filter_dropdown']['enable'] == true) {
-			$geocoder_enabled = true;
-		};
-
-		$last_dependency = 'jquery';
-		if($map_provider === 'maplibre') {
-			wp_enqueue_script('mapster_map_'.$map_provider, plugin_dir_url( __FILE__ ) . "../admin/js/vendor/maplibre-1.15.2.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_'.$map_provider;
-		}
-		if($map_provider === 'mapbox') {
-			wp_enqueue_script('mapster_map_'.$map_provider, plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.4.1.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_'.$map_provider;
-		}
-		wp_enqueue_script('mapster_map_turf', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/custom-turf.js", array($last_dependency), $this->version);
-		$last_dependency = 'mapster_map_turf';
-
-		if($directions_enabled) {
-			wp_enqueue_style( "mapster_map_directions_css" );
-			wp_enqueue_script('mapster_map_directions_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-directions-4.1.0.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_directions_js';
-		}
-		if($geocoder_enabled) {
-			wp_enqueue_style( "mapster_map_geocoder_css" );
-			wp_enqueue_script('mapster_map_geocoder_js', plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-geocoder-4.7.2.js", array($last_dependency), $this->version);
-			$last_dependency = 'mapster_map_geocoder_js';
-		}
-		wp_enqueue_script( 'mapster_wp_maps_pro_js');
-		wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp.js', array($last_dependency), $this->version, true );
-		wp_localize_script( $this->plugin_name, 'params', $injectedParams);
-		wp_enqueue_script( $this->plugin_name);
-
-		wp_enqueue_style( "mapster_map_".$map_provider."_css" );
-		wp_enqueue_style( $this->plugin_name );
-		wp_enqueue_style( "mapster_map_public_css" );
-
-		$single_feature_id = "";
-		if(isset($atts["single_feature_id"])) {
-			$single_feature_id = $atts["single_feature_id"];
-		}
-
-		return "<div class='mapster-wp-maps-container'><div class='mapster-wp-maps' data-id='" . $atts['id'] . "' data-single_feature_id='" . $single_feature_id . "' id='mapster-wp-maps-" . $atts['id'] . "'></div></div>";
-	}
+class Mapster_Wordpress_Maps_Public
+{
+    /**
+     * The ID of this plugin.
+     *
+     * @since    1.0.0
+     * @access   private
+     * @var      string    $plugin_name    The ID of this plugin.
+     */
+    private  $plugin_name ;
+    /**
+     * The version of this plugin.
+     *
+     * @since    1.0.0
+     * @access   private
+     * @var      string    $version    The current version of this plugin.
+     */
+    private  $version ;
+    /**
+     * Initialize the class and set its properties.
+     *
+     * @since    1.0.0
+     * @param      string    $plugin_name       The name of the plugin.
+     * @param      string    $version    The version of this plugin.
+     */
+    public function __construct( $plugin_name, $version )
+    {
+        $this->plugin_name = $plugin_name;
+        $this->version = $version;
+    }
+    
+    /**
+     * Register the stylesheets for the public-facing side of the site.
+     *
+     * @since    1.0.0
+     */
+    public function enqueue_styles()
+    {
+        wp_enqueue_style( 'dashicons' );
+        wp_register_style(
+            'mapster_map_mapbox_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-2.4.1.css",
+            array(),
+            $this->version
+        );
+        wp_register_style(
+            'mapster_map_maplibre_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/maplibre-1.15.2.css",
+            array(),
+            $this->version
+        );
+        wp_register_style(
+            'mapster_map_directions_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/directions.css",
+            array(),
+            $this->version
+        );
+        wp_register_style(
+            'mapster_map_geocoder_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-geocoder-4.7.2.css",
+            array(),
+            $this->version
+        );
+        wp_register_style(
+            'mapster_map_geosearch_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/leaflet-geosearch-3.0.5.css",
+            array(),
+            $this->version
+        );
+        wp_register_style(
+            $this->plugin_name,
+            plugin_dir_url( __FILE__ ) . '../admin/css/mapster-wordpress-maps.css',
+            array(),
+            $this->version,
+            'all'
+        );
+        wp_register_style(
+            'mapster_map_public_css',
+            plugin_dir_url( __FILE__ ) . 'css/mapster-wordpress-maps-public.css',
+            array(),
+            $this->version,
+            'all'
+        );
+        wp_register_style(
+            'mapster_map_draw_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-draw-1.3.0.css",
+            array(),
+            $this->version
+        );
+    }
+    
+    /**
+     * Register the JavaScript for the public-facing side of the site.
+     *
+     * @since    1.0.0
+     */
+    public function enqueue_scripts()
+    {
+    }
+    
+    /**
+     * Register shortcode
+     *
+     * @since    1.0.0
+     */
+    public function mapster_wordpress_maps_register_shortcodes()
+    {
+        add_shortcode( 'mapster_wp_map', array( $this, 'mapster_wordpress_maps_shortcode_display' ) );
+    }
+    
+    /**
+     * Add shortcode to Map type content
+     *
+     * @since    1.0.0
+     */
+    public function mapster_wordpress_maps_output_shortcode( $content )
+    {
+        
+        if ( is_singular( 'mapster-wp-map' ) ) {
+            $output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_the_ID() . '"]' );
+            $output_shortcode .= $content;
+            return $output_shortcode;
+        } else {
+            
+            if ( is_singular( 'mapster-wp-location' ) || is_singular( 'mapster-wp-line' ) || is_singular( 'mapster-wp-polygon' ) ) {
+                
+                if ( get_field( 'field_626492dbed193', get_the_ID(), true ) && get_field( 'field_6264930aed194', get_the_ID(), true ) ) {
+                    $output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_field( 'field_6264930aed194', get_the_ID(), true ) . '" single_feature_id="' . get_the_ID() . '"]' );
+                    $output_shortcode .= $content;
+                    return $output_shortcode;
+                }
+            
+            } else {
+                return $content;
+            }
+        
+        }
+    
+    }
+    
+    /**
+     * Map shortcode logic
+     *
+     * @since    1.0.0
+     */
+    public function mapster_wordpress_maps_shortcode_display( $atts )
+    {
+        // Handle script loading
+        $settings_page_id = get_option( 'mapster_settings_page' );
+        $access_token = get_field( 'default_access_token', $settings_page_id );
+        $i8ln = new Mapster_Wordpress_Maps_i18n();
+        $injectedParams = array(
+            'strings'             => $i8ln->get_mapster_strings()['admin_js'],
+            'public'              => true,
+            'activated'           => ( mwm_fs()->can_use_premium_code() ? '1' : '0' ),
+            'rest_url'            => get_rest_url(),
+            'directory'           => plugin_dir_url( __FILE__ ),
+            'mapbox_access_token' => $access_token,
+        );
+        $map_provider = get_field( 'map_type', $atts['id'] )['map_provider'];
+        // Check for required dependencies
+        $directions_enabled = get_field( 'directions_control', $atts['id'] )['enable'];
+        $geocoder_enabled = false;
+        if ( get_field( 'geocoder_control', $atts['id'] )['enable'] == true ) {
+            $geocoder_enabled = true;
+        }
+        if ( get_field( 'filter', $atts['id'] )['custom_search_filter']['enable'] == true ) {
+            $geocoder_enabled = true;
+        }
+        if ( get_field( 'filter', $atts['id'] )['filter_dropdown']['enable'] == true ) {
+            $geocoder_enabled = true;
+        }
+        $last_dependency = 'jquery';
+        
+        if ( $map_provider === 'maplibre' ) {
+            wp_enqueue_script(
+                'mapster_map_' . $map_provider,
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/maplibre-1.15.2.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_' . $map_provider;
+        }
+        
+        
+        if ( $map_provider === 'mapbox' ) {
+            wp_enqueue_script(
+                'mapster_map_' . $map_provider,
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.4.1.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_' . $map_provider;
+        }
+        
+        wp_enqueue_script(
+            'mapster_map_turf',
+            plugin_dir_url( __FILE__ ) . "../admin/js/vendor/custom-turf.js",
+            array( $last_dependency ),
+            $this->version
+        );
+        $last_dependency = 'mapster_map_turf';
+        
+        if ( $directions_enabled ) {
+            wp_enqueue_style( "mapster_map_directions_css" );
+            wp_enqueue_script(
+                'mapster_map_directions_js',
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-directions-4.1.0.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_directions_js';
+        }
+        
+        
+        if ( $geocoder_enabled ) {
+            wp_enqueue_style( "mapster_map_geocoder_css" );
+            wp_enqueue_script(
+                'mapster_map_geocoder_js',
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-geocoder-4.7.2.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_geocoder_js';
+        }
+        
+        // DEVELOPMENT ENQUEUES
+        wp_enqueue_script( 'mapster_wp_maps_pro_hover_effects' );
+        wp_enqueue_script( 'mapster_wp_maps_pro_modal_popup' );
+        wp_enqueue_script( 'mapster_wp_maps_pro_category_control' );
+        
+        if ( MAPSTER_LOCAL_TESTING ) {
+            wp_enqueue_script(
+                $this->plugin_name . "-DownloadControl",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/DownloadControl.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-DownloadControl";
+            wp_enqueue_script(
+                $this->plugin_name . "-CategoryControl",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/CategoryControl.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-CategoryControl";
+            wp_enqueue_script(
+                $this->plugin_name . "-ListControl",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/ListControl.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-ListControl";
+            wp_enqueue_script(
+                $this->plugin_name . "-PitchToggle",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/PitchToggle.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-PitchToggle";
+            wp_enqueue_script(
+                $this->plugin_name . "-constants",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterConstants.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-constants";
+            wp_enqueue_script(
+                $this->plugin_name . "-helpers",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterHelpers.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-helpers";
+            wp_enqueue_script(
+                $this->plugin_name . "-core",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterCore.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-core";
+            wp_enqueue_script(
+                $this->plugin_name . "-container",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterContainer.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-container";
+            wp_enqueue_script(
+                $this->plugin_name . "-map",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterMap.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-map";
+            wp_register_script(
+                $this->plugin_name,
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterLoader.js',
+                array( $last_dependency ),
+                $this->version,
+                true
+            );
+        } else {
+            wp_register_script(
+                $this->plugin_name,
+                plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp.js',
+                array( $last_dependency ),
+                $this->version,
+                true
+            );
+        }
+        
+        wp_localize_script( $this->plugin_name, 'params', $injectedParams );
+        wp_enqueue_script( $this->plugin_name );
+        wp_enqueue_style( "mapster_map_" . $map_provider . "_css" );
+        wp_enqueue_style( $this->plugin_name );
+        wp_enqueue_style( "mapster_map_public_css" );
+        $single_feature_id = "";
+        if ( isset( $atts["single_feature_id"] ) ) {
+            $single_feature_id = $atts["single_feature_id"];
+        }
+        return "<div class='mapster-wp-maps-container'><div class='mapster-wp-maps' data-id='" . $atts['id'] . "' data-single_feature_id='" . $single_feature_id . "' id='mapster-wp-maps-" . $atts['id'] . "'></div></div>";
+    }
 
 }

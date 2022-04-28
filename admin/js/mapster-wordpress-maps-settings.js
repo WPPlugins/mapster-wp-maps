@@ -10,7 +10,6 @@ class MWM_Settings_Importer {
     }
     this.fetchedFields = {};
     this.currentFile = false;
-    console.log(window.params)
   }
 
   setUpgradeMessage(message) {

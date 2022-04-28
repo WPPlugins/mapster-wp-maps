@@ -105,6 +105,9 @@ class Mapster_Wordpress_Maps_i18n {
 				"Settings Save Button" => __("Save Settings", "mapster-wordpress-maps"),
 				"Settings Save Message" => __("Settings saved!", "mapster-wordpress-maps"),
 
+				"Account Button" => __("Account Management", "mapster-wordpress-maps"),
+				"Upgrade Button" => __("Upgrade to Pro", "mapster-wordpress-maps"),
+
 				"Import Data Header" => __("Import Data", "mapster-wordpress-maps"),
 				"Import Data Description" => __("Press the button below to start uploading from an external geographic file.", "mapster-wordpress-maps"),
 				"Import Data Button" => __("Data Importer", "mapster-wordpress-maps"),
@@ -118,7 +121,7 @@ class Mapster_Wordpress_Maps_i18n {
 				"Import Data Modal Geo File Button" => __('Geo File Import', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Description" => __('Import a geoJSON, KML, GPX, or shapefile here. The importer will walk you through. <strong>Please note you must install the Pro plugin to reliably import more than 100 features at a time</strong>.', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Type" => __('File Type: ', "mapster-wordpress-maps"),
-				"Import Data Modal Geo File Reprojection Description" => __('<strong>It looks like your features are not using the Mercator EPSG:4326 projection.</strong> Please read the documentation at <a href="https://wpmaps.mapster.me/pro/import">https://wpmaps.mapster.me/pro/import</a> to see how to use this reprojection tool.', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Reprojection Description" => __('<strong>It looks like your features are not using the Mercator EPSG:4326 projection.</strong> Please read the documentation at <a href="https://wpmaps.mapster.me/documentation/settings#import-geo-file">Mapster docs</a> to see how to use this reprojection tool.', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Reprojection Placeholder" => __('Proj.4 string', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Reprojection Button" => __('Try reprojecting', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Table Type" => __('Type', "mapster-wordpress-maps"),
@@ -227,7 +230,23 @@ class Mapster_Wordpress_Maps_i18n {
 				"Parent Mapster Settings" => __("Parent Mapster Settings", 'mapster-wordpress-maps'),
 
 				"Top Menu Header" => __("Mapster Wordpress Maps", 'mapster-wordpress-maps'),
-
+			),
+			"mass_edit_js" => array(
+				"Confirmation" => __("Are you sure you want to mass edit these features? This cannot be easily reversed!", "mapster-wordpress-maps"),
+				"Edit This Data" => __("Edit This Data", "mapster-wordpress-maps"),
+			),
+			"mass_edit" => array(
+				"Mass Edit Header" => __("Mapster Maps Mass Edit", "mapster-wordpress-maps"),
+				"Mass Edit Select" => __("Select Feature Posts", "mapster-wordpress-maps"),
+				"Mass Edit Search" => __("Select by category:", "mapster-wordpress-maps"),
+				"Mass Edit Features" => __("and/or select individual features:", "mapster-wordpress-maps"),
+				"Mass Edit Edit" => __("Editor", "mapster-wordpress-maps"),
+				"Mass Edit Points" => __("Points", "mapster-wordpress-maps"),
+				"Mass Edit Lines" => __("Lines", "mapster-wordpress-maps"),
+				"Mass Edit Polygons" => __("Polygons", "mapster-wordpress-maps"),
+				"Mass Edit Popups" => __("Popups", "mapster-wordpress-maps"),
+				"Mass Edit Button" => __("Mass Edit", "mapster-wordpress-maps"),
+				"Mass Edit Edited" => __("features edited!", "mapster-wordpress-maps"),
 			)
 		);
 	}

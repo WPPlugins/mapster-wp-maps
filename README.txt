@@ -1,20 +1,19 @@
-=== Plugin Name ===
+=== Mapster WP Maps ===
 Contributors: tempranova, mapster
 Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
-Tested up to: 5.9
-Stable tag: 1.1.4
+Tested up to: 5.9.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Wordpress Maps is the smoothest, easiest way to make maps for your site. No API keys required.
+Mapster WP Maps is the smoothest, easiest way to make maps for your site. No API keys required.
 
 == Description ==
 
 Mapster's on a mission! With Mapster WP Maps, we're trying to make the best map editor and creator available for Wordpress. So many of the existing plugins out there are outdated, difficult to use, and, worst of all, hide really basic features behind a paywall.
 
-Check out [Mapster WP Maps Pro](https://wpmaps.mapster.me/pro) -- totally free while in beta! -- for much more advanced features.
 
 With Wordpress Maps, we currently integrate MapLibre (the open source Mapbox) and Mapbox.
 
@@ -50,6 +49,10 @@ Your Friends at [Mapster](https://mapster.me)
 
 == Frequently Asked Questions ==
 
+= Something seems broken! =
+
+Get in touch with us at https://wpmaps.mapster.me/ and we'll message you back right away.
+
 = I'm not sure which type of map I should make! =
 
 No worries, we have posts to help you understand at https://wpmaps.mapster.me/.
@@ -66,13 +69,15 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.1.5 =
+* Updates for WPML fetch all language posts
+* Fixing front end geocoder
 = 1.1.4 =
 * Adding map display to location, line, and polygon post types
 * Fatal error
 * Image issue fixed
 = 1.1.3 =
 * Major PHP bug fixed
-* Minor permalink unset bug
 = 1.1.2 =
 * CSS Admin menu
 * Domain fix

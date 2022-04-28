@@ -326,23 +326,29 @@ class mapster_acf_field_map extends acf_field {
 						<label><?php echo __('Search for address', 'mapster-wordpress-maps'); ?></label>
 						<p class="description"><?php echo __('Enter address to place a location on the map.', 'mapster-wordpress-maps'); ?></p>
 					</div>
-					<div>
-						<?php
-						 	if(get_field('geocoder') == 'free-geocoder') {
-								?>
-									<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
-									<ul id="mapster-geocoder-results"></ul>
-								<?php
-							} else if(get_field('geocoder') == 'mapbox-geocoder') {
-								?>
-									<div id="mapster-geocoder-mapbox" data-access_token="<?php echo get_field('access_token'); ?>"></div>
-								<?php
-							}
-						?>
-					</div>
-					<div class="button-container">
-						<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
-					</div>
+					<?php
+						$freeOrMapbox = "free";
+						if(get_field('geocoder') == 'mapbox-geocoder' && get_field('access_token') !== "") {
+							$freeOrMapbox = 'mapbox';
+						}
+					 	if($freeOrMapbox == "free") {
+							?>
+							<div>
+								<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+								<ul id="mapster-geocoder-results"></ul>
+							</div>
+							<div class="button-container">
+								<div id="mapster-get-results" class="button button-primary"><?php echo __('Search', 'mapster-wordpress-maps'); ?></div>
+							</div>
+							<?php
+						} else if($freeOrMapbox == 'mapbox') {
+							?>
+							<div>
+								<div id="mapster-geocoder-mapbox" data-access_token="<?php echo get_field('access_token'); ?>"></div>
+							</div>
+							<?php
+						}
+					?>
 				<?php } ?>
 				<?php if(esc_attr($field['mapster-draw-type-linestring']) == 1 || esc_attr($field['mapster-draw-type-polygon']) == 1) { ?>
 					<div class="acf-label">
