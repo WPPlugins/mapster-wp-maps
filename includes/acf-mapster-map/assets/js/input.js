@@ -96,10 +96,17 @@
 				source : 'feature'
 			});
 		}
-		if(getPostType() === 'polygon') {
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill') {
 			map.addLayer({
 				id : 'feature',
 				type : 'fill',
+				source : 'feature'
+			});
+		}
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill-extrusion') {
+			map.addLayer({
+				id : 'feature',
+				type : 'fill-extrusion',
 				source : 'feature'
 			});
 		}
@@ -134,6 +141,23 @@
 		setValueChangeListeners()
 	}
 
+	function setPolygonType() {
+		if(map.getLayer('feature')) {
+			map.removeLayer('feature');
+		}
+		addLayers()
+		setValueChangeListeners()
+	}
+
+	function setPolygonTypeListener() {
+		if($('.acf-field[data-name="polygon_style"]').length) {
+			$(document).on('change', '.acf-field[data-name="polygon_style"] :input', function() {
+				setPolygonType()
+				setPaintAndLayoutProperties()
+			})
+		}
+	}
+
 	function setLocationTypeListener() {
 		if($('.acf-field[data-name="location_style"]').length) {
 			$(document).on('change', '.acf-field[data-name="location_style"] :input', function() {
@@ -161,10 +185,13 @@
 
 	function setPaintAndLayoutProperties() {
 		var values = getACFValues()
+			console.log(values)
 		if(getPostType() === 'location' && getLocationType() === 'marker') {
 			manageMarker();
 		} else if((getPostType() === 'location' && getLocationType() !== 'marker') || getPostType() === 'line' || getPostType() === 'polygon') {
 			for(var field in values.paint) {
+				console.log(`${getLayerType()}${field}`)
+				console.log(values.paint)
 				map.setPaintProperty('feature', `${getLayerType()}${field}`, values.paint[field]);
 			}
 			for(var field in values.layout) {
@@ -221,7 +248,6 @@
 			} else {
 				newGeoJSON.features = [e.features[0]]
 			}
-			console.log(newGeoJSON)
 			map.setLayoutProperty('feature', 'visibility', 'visible');
 			$('#finish-drawing div').fadeOut();
 			Draw.deleteAll();
@@ -309,6 +335,10 @@
 			setManualEntryListener();
 		}
 
+		if(getPostType() === 'polygon') {
+			setPolygonTypeListener();
+		}
+
 	}
 
 	// Saving
@@ -326,7 +356,6 @@
 		geoJSON.features.forEach(feature => {
 			feature.geometry.coordinates = feature.geometry.coordinates.map(checkIfNumberAndRound)
 		})
-		console.log(geoJSON)
 	}
 
 	function checkIfNumberAndRound(input) {
@@ -343,12 +372,15 @@
 
 	// Helpers
 	function getLocationType() {
-
 		if($('.mapster-map-submission-frontend').length) {
 			return 'marker'
 		} else {
 			return $('.acf-field[data-name="location_style"]').find('select').val()
 		}
+	}
+
+	function getPolygonType() {
+		return $('.acf-field[data-name="polygon_style"]').find('select').val()
 	}
 
 	function getACFValues() {
@@ -468,7 +500,7 @@
 			return lineValues;
 		}
 
-		if(getPostType() === 'polygon') {
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill') {
 			var colorVal = $('.acf-field[data-name="color"]').find('input').val()
 			var opacityVal = $('.acf-field[data-name="opacity"]').find('input').val()
 			var outlineColorVal = $('.acf-field[data-name="outline-color"]').find('input').val()
@@ -477,6 +509,22 @@
 					color : colorVal !== '' ? colorVal : '#000',
 					opacity : opacityVal !== '' ? parseFloat(opacityVal)/100 : 1,
 					'outline-color' : outlineColorVal !== '' ? outlineColorVal : 'rgba(0, 0, 0, 0)'
+				}
+			}
+			return polygonValues;
+		}
+
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill-extrusion') {
+			var colorVal = $('.acf-field[data-name="color"]').find('input').val()
+			var opacityVal = $('.acf-field[data-name="opacity"]').find('input').val()
+			var extrusionBaseVal = $('.acf-field[data-name="base"]').find('input').val()
+			var extrusionHeightVal = $('.acf-field[data-name="height"]').find('input').val()
+			const polygonValues = {
+				paint : {
+					'color' : colorVal !== '' ? colorVal : '#000',
+					'opacity' : opacityVal !== '' ? parseFloat(opacityVal)/100 : 1,
+					'base' : extrusionBaseVal !== '' ? parseFloat(extrusionBaseVal) : 0,
+					'height' : extrusionHeightVal !== '' ? parseFloat(extrusionHeightVal) : 0,
 				}
 			}
 			return polygonValues;
@@ -493,8 +541,11 @@
 		if(getPostType() === 'line') {
 			return 'line-';
 		}
-		if(getPostType() === 'polygon') {
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill') {
 			return 'fill-';
+		}
+		if(getPostType() === 'polygon' && getPolygonType() === 'fill-extrusion') {
+			return 'fill-extrusion-';
 		}
 	}
 

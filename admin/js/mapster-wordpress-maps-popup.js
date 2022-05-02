@@ -49,6 +49,7 @@
     }
 
     var css = getCSS();
+    var html = getHTML();
     var layout = getLayout();
 
     var style = `
@@ -132,7 +133,7 @@
         display : ${layout.enable_pointer ? 'block' : 'none'};
       }
     `;
-		
+
     setCustomCSS(style);
 
     var defaultValues = getDefaultValues();
@@ -147,31 +148,40 @@
     })
       .setLngLat(map.getCenter())
       .setHTML(`
-        <style>${style}</style>
+      	<style>${style}</style>
         ${layout.use_custom_css ? `<style>${css.css_editor}</style>` : ''}
-        <div id="mapster-popup" class="map-popup-background ${layout.popup_class}">
-          ${layout.enable_header ?
-            `<div class="map-popup-header">
-              <h2>${content.header_text_preview}</h2>
-            </div>`
-          : ''}
-          ${layout.enable_image ?
-            `<div class="map-popup-image"></div>`
-          : ''}
-          ${layout.enable_body ?
-            `<div class="map-popup-body">
-              <p>${content.content_preview}
-            </div>`
-          : ''}
-          ${layout.enable_footer ?
-            `<div class="map-popup-footer">
-              <button class="map-popup-footer-button">${content.button_text_preview}</button>
-            </div>`
-          : ''}
-        </div>
+        ${layout.use_custom_html ?
+					replaceHTMLValues(html.html_editor, content) :
+	        `<div id="mapster-popup" class="map-popup-background ${layout.popup_class}">
+	          ${layout.enable_header ?
+	            `<div class="map-popup-header">
+	              <h2>${content.header_text_preview}</h2>
+	            </div>`
+	          : ''}
+	          ${layout.enable_image ?
+	            `<div class="map-popup-image"></div>`
+	          : ''}
+	          ${layout.enable_body ?
+	            `<div class="map-popup-body">
+	              <p>${content.content_preview}
+	            </div>`
+	          : ''}
+	          ${layout.enable_footer ?
+	            `<div class="map-popup-footer">
+	              <button class="map-popup-footer-button">${content.button_text_preview}</button>
+	            </div>`
+	          : ''}
+	        </div>`
+				}
       `)
       .addTo(map);
   }
+
+	function replaceHTMLValues(html, content) {
+		let htmlToReturn;
+		
+		return htmlToReturn;
+	}
 
   function getDefaultValues() {
     return {
@@ -191,8 +201,16 @@
       enable_pointer : $('.acf-field[data-name="enable_pointer"] :input').is(':checked'),
 			popup_class : $('.acf-field[data-name="popup_class"] :input').val(),
       use_custom_css : $('.acf-field[data-name="use_custom_css"] :input').is(':checked'),
+      use_custom_html : $('.acf-field[data-name="use_custom_html"] :input').is(':checked'),
     }
   }
+
+  function getHTML() {
+		// {header} {image_url} {content} {button_link} {button_text}
+    return {
+			html_editor : $('.acf-field[data-name="html_editor"] :input').val()
+		}
+	}
 
   function getCSS() {
     return {
@@ -225,8 +243,14 @@
     }
   }
 
+  function setCustomHTML(html) {
+    if($('.acf-field[data-name="css_editor"] :input').val() === '') {
+      $('.acf-field[data-name="css_editor"] :input').val(style);
+    }
+  }
+
   function setEventListeners() {
-    var inputs = { ...getDefaultValues(), ...getCSS(), ...getLayout(), ...getContent() };
+    var inputs = { ...getDefaultValues(), ...getCSS(), ...getLayout(), ...getContent(), ...getHTML() };
     for(var name in inputs) {
       $(document).on('change', `.acf-field[data-name="${name}"] :input`, function() {
         setPopup()
