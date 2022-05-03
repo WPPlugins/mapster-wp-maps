@@ -443,7 +443,16 @@ class mapster_acf_field_map extends acf_field {
 				wp_enqueue_script('mapster_map_field_mapbox_draw_js', "{$url}assets/js/mapbox-gl-draw.js", array('mapster_map_field_maplibre_js'), $version);
 				wp_enqueue_script('mapster_map_field_geosearch_js', "{$url}assets/js/leaflet-geosearch-3.0.5.js", array('mapster_map_field_mapbox_draw_js'), $version);
 				wp_enqueue_script('mapster_map_field_geojsonhint_js', "{$url}assets/js/geojsonhint.js", array('mapster_map_field_mapbox_draw_js'), $version);
-				wp_enqueue_script('mapster_mapbox_field_js', "{$url}assets/js/input.js", array('mapster_map_field_geojsonhint_js'), $version);
+				$last_enqueue = 'mapster_map_field_mapbox_draw_js';
+			  if ( mwm_fs()->is__premium_only() ) {
+					if( mwm_fs()->can_use_premium_code() ) {
+						if($current_screen->id == "mapster-wp-location") {
+							wp_enqueue_script('mapster_map_threebox_js', "{$url}../../admin/js/vendor/threebox.min.js", array('mapster_map_field_mapbox_draw_js'), $version);
+							$last_enqueue = 'mapster_map_threebox_js';
+						}
+					}
+				}
+				wp_enqueue_script('mapster_mapbox_field_js', "{$url}assets/js/input.js", array($last_enqueue), $version);
 
 				// register & include CSS
 				wp_enqueue_style('mapster_map_field_maplibre_css', "{$url}assets/css/maplibre-1.15.2.css", array('acf-input'), $version);

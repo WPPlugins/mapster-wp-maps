@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 5.9.3
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,12 +70,18 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.4 =
+* Map projections
+* Update Mapbox 2.8.2
+* Adding 3D models first pass
 = 1.2.3 =
 * Clustering for markers
 * 3D extrusions
 * Pitch and rotate enabled
 = 1.2.2 =
 * Hover effects for popups
+= 1.2.1 =
+* Custom HTML for popups
 = 1.2.0 =
 * Integrating Freemius
 = 1.1.5 =

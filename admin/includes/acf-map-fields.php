@@ -1093,7 +1093,7 @@ array(
 	),
 	array(
 		'key' => 'field_616cc11de5b4f',
-		'label' => 'Terrain',
+		'label' => '3D Terrain',
 		'name' => 'terrain',
 		'type' => 'true_false',
 		'instructions' => 'Add 3D terrain to the map.',
@@ -1121,6 +1121,44 @@ array(
 		'ui' => 1,
 		'ui_on_text' => '',
 		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_6270aedc7a9dc',
+		'label' => 'Projection',
+		'name' => 'projection',
+		'type' => 'select',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'mercator' => 'Mercator',
+			'naturalEarth' => 'Natural Earth',
+			'albers' => 'Albers',
+			'equalEarth' => 'Equal Earth',
+			'equirectangular' => 'Equirectangular',
+			'lambertConformalConic' => 'Lambert Comformal Conic',
+			'winkelTripel' => 'Winkel Tripel',
+		),
+		'default_value' => 'mercator',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
 	),
 ),
 ),
@@ -4363,6 +4401,7 @@ array(
 	'circle' => 'Circle',
 	'marker' => 'Marker',
 	'label' => 'Label & Icon',
+	'3d-model' => '3D Model',
 ),
 'default_value' => 'marker',
 'allow_null' => 0,
@@ -5500,6 +5539,50 @@ array(
 	),
 ),
 ),
+array(
+'key' => 'field_6270b6fdaf84f',
+'label' => '3D Model',
+'name' => '3d_model',
+'type' => 'group',
+'instructions' => 'Adding 3D models is available in <a href="https://wpmaps.mapster.me" target="_blank">Mapster WP Maps Pro</a>.',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61637347292a4',
+			'operator' => '==',
+			'value' => '3d-model',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_6270b743af850',
+		'label' => 'GLTF File',
+		'name' => 'gltf_file',
+		'type' => 'file',
+		'instructions' => 'Upload a GLTF file here. Check https://docs.mapbox.com/mapbox-gl-js/example/add-3d-model/ for an example of a working model.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'return_format' => 'url',
+		'library' => 'all',
+		'min_size' => '',
+		'max_size' => '',
+		'mime_types' => 'gltf, glb',
+	),
+),
+),
 ),
 'location' => array(
 array(
@@ -5560,7 +5643,7 @@ array(
 	'fill' => 'Flat',
 	'fill-extrusion' => '3D',
 ),
-'default_value' => 'flat',
+'default_value' => 'fill',
 'allow_null' => 0,
 'multiple' => 0,
 'ui' => 0,
@@ -8038,5 +8121,5 @@ array(
 'description' => '',
 ));
 
-endif;		
+endif;
 ?>
