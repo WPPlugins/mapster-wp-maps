@@ -222,16 +222,7 @@
 				});
 			})
 		}
-		/* <fs_premium_only> */
-		if(getPostType() === 'location' && getLocationType() === '3d-model') {
-			var specialEvents = ['gltf_file'];
-			specialEvents.forEach(thisName => {
-				$(document).on('change', `.acf-field[data-name="${thisName}"] :input`, function() {
-					load3DModel();
-				});
-			})
-		}
-		/* </fs_premium_only> */
+		
 	}
 
 	// Drawing
