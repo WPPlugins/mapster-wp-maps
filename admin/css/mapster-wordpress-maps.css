@@ -64,6 +64,9 @@
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
   min-width: 200px;
 }
+.mapster-category-control.mapster-google-category-control {
+  margin: 10px;
+}
 .mapster-category-control h3 {
   margin: 0;
   padding: 0;
@@ -79,6 +82,9 @@
   margin : 0px;
   padding-left: 10px;
   list-style-type : none;
+}
+.mapster-category-control.mapster-google-category-control li {
+  margin-top: 5px;
 }
 
 .mapster-category-control .mapster-switch {
@@ -156,6 +162,7 @@
   border-radius: 4px;
   background: #fff;
   padding: 10px;
+  font-size: 12px;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
   min-width: 200px;
 }
@@ -175,6 +182,7 @@
 .mapster-list-control li {
   padding: 5px;
   margin: 0;
+  font-size: 12px;
   border-radius: 4px;
 }
 .mapster-list-control li:hover {
@@ -286,4 +294,107 @@
 /* Modal popup */
 .mapster-modal-content-in-popup {
   display : none;
+}
+
+/* Google Maps special styles */
+body .mapster-wp-maps .gm-style-iw {
+   padding: 0px;
+}
+body .mapster-wp-maps .gm-style-iw-d {
+   overflow: auto !important;
+}
+body .mapster-wp-maps .gm-style-iw button.gm-ui-hover-effect {
+   visibility: hidden;
+}
+body .mapster-wp-maps .gm-style .mapster-google-geolocation-button,
+body #mapster-wp-maps-preview .gm-style .mapster-google-geolocation-button {
+   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='29' height='29' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg' fill='%23000000'%3E %3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z'/%3E %3Ccircle id='dot' cx='10' cy='10' r='2'/%3E %3Cpath id='stroke' d='M14 5l1 1-9 9-1-1 9-9z' display='none'/%3E %3C/svg%3E");
+   background-position: center center;
+   background-repeat: none;
+   background-color: white;
+   border: thin solid #ccc;
+   color: black;
+   width: 30px;
+   height: 30px;
+   padding: 0px;
+   margin: 0px;
+   border-radius: 3px;
+   box-shadow: 1px 1px 2px #888;
+   margin: 10px;
+}
+body .mapster-wp-maps .gm-style .mapster-google-geolocation-button:hover,
+body #mapster-wp-maps-preview .gm-style .mapster-google-geolocation-button:hover {
+  background-color: #eee;
+}
+
+body .mapster-wp-maps .gm-style .mapster-google-download-button,
+body #mapster-wp-maps-preview .gm-style .mapster-google-download-button {
+   background-color: white;
+   border: thin solid #ccc;
+   color: black;
+   padding: 5px 10px;
+   font-size: 14px;
+   margin: 0px;
+   border-radius: 3px;
+   box-shadow: 1px 1px 2px #888;
+   margin: 10px;
+}
+body .mapster-wp-maps .gm-style .mapster-google-download-button:hover,
+body #mapster-wp-maps-preview .gm-style .mapster-google-download-button:hover {
+  background-color: #eee;
+}
+
+body .mapster-wp-maps .gm-style .mapster-google-geocoder-input,
+body #mapster-wp-maps-preview .gm-style .mapster-google-geocoder-input {
+  margin: 10px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: thin solid #ccc;
+  box-shadow: 1px 1px 2px #888;
+  width: 250px;
+  height: 30px;
+}
+
+body .mapster-wp-maps .gm-style .mapster-google-filter-dropdown,
+body #mapster-wp-maps-preview .gm-style .mapster-google-filter-dropdown {
+  min-width: 100px;
+  margin: 10px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: thin solid #ccc;
+  box-shadow: 1px 1px 2px #888;
+  min-height: 30px;
+}
+
+body .mapster-wp-maps .gm-style .mapster-list-control.mapster-list-control-google,
+body #mapster-wp-maps-preview .gm-style .mapster-list-control.mapster-list-control-google {
+  margin: 10px;
+  border-radius: 3px;
+  border: thin solid #ccc;
+  width: 300px;
+  box-shadow: 1px 1px 2px #888;
+}
+body .mapster-wp-maps.google-maps-store-locator-overflow {
+  overflow: visible !important;
+}
+body .mapster-wp-maps-container .mapster-list-control.google-maps-list-locator-mobile {
+  margin: 0px;
+  width: 100%;
+}
+body .mapster-wp-maps-container .mapster-list-control.google-maps-list-locator-mobile .mapster-google-geocoder-input.geocoder-google-store-locator {
+  padding: 10px;
+}
+body .mapster-wp-maps-container .mapster-google-geocoder-input.geocoder-google-store-locator {
+  left: 0px !important;
+  margin: 0px;
+  width: 100%;
+  margin-bottom: 10px;
+  position: relative !important;
+}
+
+body .pac-item.custom-search-filter-result {
+  display: none;
+}
+body .pac-container.mapster-no-geocoder .pac-item:not(.custom-search-filter-result) {
+  display: none !important;
 }

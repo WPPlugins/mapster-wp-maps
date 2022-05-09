@@ -30,6 +30,10 @@
 }
 
 /* Plugin hiding */
+.acf-field-list-wrap .acf-field-list .acf-table .acf-field-settings .acf-input option[value="mapster-map"] {
+  display: none;
+}
+
 .acf-field[data-name="store_locator_fields"] .acf-input .acf-true-false {
   display : none;
 }

@@ -964,6 +964,7 @@ array(
 		'choices' => array(
 			'maplibre' => 'MapLibre',
 			'mapbox' => 'Mapbox',
+			'google-maps' => 'Google Maps',
 		),
 		'default_value' => 'maplibre',
 		'allow_null' => 0,
@@ -980,7 +981,22 @@ array(
 		'type' => 'text',
 		'instructions' => 'Insert your access token here. By default, it\'s loaded from your settings, but you can remove it.',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1048,6 +1064,22 @@ array(
 					'field' => 'field_61636d761864c',
 					'operator' => '==empty',
 				),
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636d761864c',
+					'operator' => '==empty',
+				),
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
 			),
 		),
 		'wrapper' => array(
@@ -1073,13 +1105,55 @@ array(
 		'placeholder' => '',
 	),
 	array(
+		'key' => 'field_6278706cd0583',
+		'label' => 'Snazzy Map Style',
+		'name' => 'snazzy_map_style',
+		'type' => 'textarea',
+		'instructions' => 'Go to <a href="https://snazzymaps.com/" target="_blank">Snazzy Maps</a>, and copy-paste the "Javascript Style Array" from the map you want. See the <a href="https://wpmaps.mapster.me" target="_blank">Mapster docs</a> for more information.',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'google-maps',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'maxlength' => '',
+		'rows' => 6,
+		'new_lines' => '',
+	),
+	array(
 		'key' => 'field_616b319f75796',
 		'label' => 'Custom Mapbox Style',
 		'name' => 'custom_mapbox_style',
 		'type' => 'text',
 		'instructions' => 'Enter a style from your Mapbox account here.',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1098,7 +1172,22 @@ array(
 		'type' => 'textarea',
 		'instructions' => 'See <a href="https://docs.mapbox.com/mapbox-gl-js/style-spec/" target="_blank">Mapbox docs</a> to learn more about making a style JSON.',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1315,7 +1404,22 @@ array(
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1336,7 +1440,22 @@ array(
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1512,7 +1631,22 @@ array(
 		'type' => 'true_false',
 		'instructions' => 'This makes copies of the world map horizontally.',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1637,7 +1771,22 @@ array(
 'type' => 'true_false',
 'instructions' => '',
 'required' => 0,
-'conditional_logic' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'maplibre',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'mapbox',
+		),
+	),
+),
 'wrapper' => array(
 	'width' => '55',
 	'class' => '',
@@ -1656,7 +1805,22 @@ array(
 'type' => 'true_false',
 'instructions' => '',
 'required' => 0,
-'conditional_logic' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'maplibre',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'mapbox',
+		),
+	),
+),
 'wrapper' => array(
 	'width' => '55',
 	'class' => '',
@@ -1703,13 +1867,40 @@ array(
 'layout' => 'block',
 'sub_fields' => array(
 	array(
+		'key' => 'field_62746e6b5e449',
+		'label' => 'Enable Cluster Options',
+		'name' => 'enable_cluster_options',
+		'type' => 'true_false',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
 		'key' => 'field_626f2d653dd55',
 		'label' => 'Small Clusters',
 		'name' => '',
 		'type' => 'tab',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_62746e6b5e449',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -1742,7 +1933,22 @@ array(
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1784,7 +1990,22 @@ array(
 		'type' => 'color_picker',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -1796,12 +2017,27 @@ array(
 	),
 	array(
 		'key' => 'field_626f3093eb6d1',
-		'label' => 'Small Cluster Width',
+		'label' => 'Small Cluster Border Width',
 		'name' => 'small_cluster_width',
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1822,7 +2058,15 @@ array(
 		'type' => 'tab',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_62746e6b5e449',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -1855,7 +2099,22 @@ array(
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1897,7 +2156,22 @@ array(
 		'type' => 'color_picker',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -1909,12 +2183,27 @@ array(
 	),
 	array(
 		'key' => 'field_626f30a2eb6d2',
-		'label' => 'Medium Cluster Width',
+		'label' => 'Medium Cluster Border Width',
 		'name' => 'medium_cluster_width',
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1935,7 +2224,15 @@ array(
 		'type' => 'tab',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_62746e6b5e449',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -1968,7 +2265,22 @@ array(
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -1989,7 +2301,22 @@ array(
 		'type' => 'color_picker',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '',
 			'class' => '',
@@ -2001,12 +2328,27 @@ array(
 	),
 	array(
 		'key' => 'field_626f30b3eb6d3',
-		'label' => 'Large Cluster Width',
+		'label' => 'Large Cluster Border Width',
 		'name' => 'large_cluster_width',
 		'type' => 'number',
 		'instructions' => '',
 		'required' => 0,
-		'conditional_logic' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
 		'wrapper' => array(
 			'width' => '55',
 			'class' => '',
@@ -2138,6 +2480,85 @@ array(
 'endpoint' => 0,
 ),
 array(
+'key' => 'field_6273f3f2b3b69',
+'label' => 'Map Type Control',
+'name' => 'map_type_control',
+'type' => 'group',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'google-maps',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_6273f3f2b3b6a',
+		'label' => 'Enable',
+		'name' => 'enable',
+		'type' => 'true_false',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 1,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_6273f3f2b3b6b',
+		'label' => 'Position',
+		'name' => 'position',
+		'type' => 'select',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6273f3f2b3b6a',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'top-right' => 'Top Right',
+			'top-left' => 'Top Left',
+			'bottom-right' => 'Bottom Right',
+			'bottom-left' => 'Bottom Left',
+		),
+		'default_value' => 'top-left',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
+	),
+),
+),
+array(
 'key' => 'field_616768aa0ad63',
 'label' => 'Zoom Control',
 'name' => 'zoom_control',
@@ -2199,6 +2620,85 @@ array(
 			'bottom-left' => 'Bottom Left',
 		),
 		'default_value' => 'top-right',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
+	),
+),
+),
+array(
+'key' => 'field_6273fa0c97377',
+'label' => 'Street View Control',
+'name' => 'street_view_control',
+'type' => 'group',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'google-maps',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_6273fa0c97378',
+		'label' => 'Enable',
+		'name' => 'enable',
+		'type' => 'true_false',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 1,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_6273fa0c97379',
+		'label' => 'Position',
+		'name' => 'position',
+		'type' => 'select',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6273fa0c97378',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'top-right' => 'Top Right',
+			'top-left' => 'Top Left',
+			'bottom-right' => 'Bottom Right',
+			'bottom-left' => 'Bottom Left',
+		),
+		'default_value' => 'bottom-right',
 		'allow_null' => 0,
 		'multiple' => 0,
 		'ui' => 0,
@@ -2340,7 +2840,22 @@ array(
 'type' => 'group',
 'instructions' => 'Adds a button that allows the user to easily switch to a 3D tilted view.',
 'required' => 0,
-'conditional_logic' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'maplibre',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'mapbox',
+		),
+	),
+),
 'wrapper' => array(
 	'width' => '',
 	'class' => '',
@@ -2411,7 +2926,22 @@ array(
 'type' => 'group',
 'instructions' => 'Requires a Mapbox token.',
 'required' => 0,
-'conditional_logic' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'maplibre',
+		),
+	),
+	array(
+		array(
+			'field' => 'field_61636c71d48e1',
+			'operator' => '==',
+			'value' => 'mapbox',
+		),
+	),
+),
 'wrapper' => array(
 	'width' => '',
 	'class' => '',
@@ -2759,6 +3289,23 @@ array(
 					'field' => 'field_6167693919e0a',
 					'operator' => '==',
 					'value' => '1',
+				),
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'maplibre',
+				),
+			),
+			array(
+				array(
+					'field' => 'field_6167693919e0a',
+					'operator' => '==',
+					'value' => '1',
+				),
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
 				),
 			),
 		),
@@ -3177,8 +3724,6 @@ array(
 					'bottom-right' => 'Bottom Right',
 					'top-left' => 'Top Left',
 					'bottom-left' => 'Bottom Left',
-					'above-map' => 'Above Map',
-					'below-map' => 'Below Map',
 				),
 				'default_value' => 'top-right',
 				'allow_null' => 0,
@@ -6031,6 +6576,25 @@ array(
 'name' => 'default_access_token',
 'type' => 'text',
 'instructions' => 'Enter your Mapbox Access Token. Not required for MapLibre maps.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '100',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => '',
+'placeholder' => '',
+'prepend' => '',
+'append' => '',
+'maxlength' => '',
+),
+array(
+'key' => 'field_62773cf2300be',
+'label' => 'Google Maps API Key',
+'name' => 'google_maps_api_key',
+'type' => 'text',
+'instructions' => 'If you want to use Google Maps, enter your <a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank">API key</a> here.',
 'required' => 0,
 'conditional_logic' => 0,
 'wrapper' => array(

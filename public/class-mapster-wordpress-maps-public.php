@@ -180,7 +180,7 @@ class Mapster_Wordpress_Maps_Public
         );
         $map_provider = get_field( 'map_type', $atts['id'] )['map_provider'];
         // Check for required dependencies
-        $directions_enabled = get_field( 'directions_control', $atts['id'] )['enable'];
+        $directions_enabled = ( get_field( 'directions_control', $atts['id'] ) ? get_field( 'directions_control', $atts['id'] )['enable'] : false );
         $geocoder_enabled = false;
         if ( get_field( 'geocoder_control', $atts['id'] )['enable'] == true ) {
             $geocoder_enabled = true;
@@ -208,6 +208,18 @@ class Mapster_Wordpress_Maps_Public
             wp_enqueue_script(
                 'mapster_map_' . $map_provider,
                 plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.8.2.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_' . $map_provider;
+        }
+        
+        
+        if ( $map_provider === 'google-maps' ) {
+            $google_api_key = get_field( 'google_maps_api_key', $settings_page_id );
+            wp_enqueue_script(
+                'mapster_map_' . $map_provider,
+                "https://maps.googleapis.com/maps/api/js?key=" . $google_api_key . "&libraries=places",
                 array( $last_dependency ),
                 $this->version
             );
@@ -311,23 +323,114 @@ class Mapster_Wordpress_Maps_Public
             );
             $last_dependency = $this->plugin_name . "-map";
             wp_register_script(
-                $this->plugin_name,
+                $this->plugin_name . "-main-js",
                 plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterLoader.js',
                 array( $last_dependency ),
                 $this->version,
                 true
             );
+            
+            if ( $map_provider == 'google-maps' ) {
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-label",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/vendor/google-maps-label.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-label";
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-clustering",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/vendor/google-maps-clustering.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-clustering";
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-category-control",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/google/CategoryControlGoogle.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-category-control";
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-list-control",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/google/ListControlGoogle.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-list-control";
+                wp_enqueue_script(
+                    $this->plugin_name . "-core-google",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/google/MapsterCoreGoogle.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-core-google";
+                wp_enqueue_script(
+                    $this->plugin_name . "-helpers-google",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/google/MapsterHelpersGoogle.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-helpers-google";
+                wp_enqueue_script(
+                    $this->plugin_name . "-map-google",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/google/MapsterMapGoogle.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-map-google";
+            }
+        
         } else {
             wp_register_script(
-                $this->plugin_name,
+                $this->plugin_name . "-main-js",
                 plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp.js',
+                array( $last_dependency ),
+                $this->version,
+                true
+            );
+            $last_dependency = $this->plugin_name . "-main-js";
+            
+            if ( $map_provider == 'google-maps' ) {
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-label",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/vendor/google-maps-label.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-label";
+                wp_enqueue_script(
+                    $this->plugin_name . "-google-clustering",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/vendor/google-maps-clustering.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                $last_dependency = $this->plugin_name . "-google-clustering";
+                wp_register_script(
+                    $this->plugin_name . "-google",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp-google.js',
+                    array( $last_dependency ),
+                    $this->version,
+                    true
+                );
+                $last_dependency = $this->plugin_name . "-google";
+            }
+            
+            wp_register_script(
+                $this->plugin_name,
+                plugin_dir_url( __FILE__ ) . '../admin/js/dist/mwp-loader.js',
                 array( $last_dependency ),
                 $this->version,
                 true
             );
         }
         
-        wp_localize_script( $this->plugin_name, 'params', $injectedParams );
+        wp_localize_script( $this->plugin_name . "-main-js", 'params', $injectedParams );
+        wp_enqueue_script( $this->plugin_name . "-main-js" );
+        if ( $map_provider == 'google-maps' ) {
+            wp_enqueue_script( $this->plugin_name . "-google" );
+        }
         wp_enqueue_script( $this->plugin_name );
         wp_enqueue_style( "mapster_map_" . $map_provider . "_css" );
         wp_enqueue_style( $this->plugin_name );

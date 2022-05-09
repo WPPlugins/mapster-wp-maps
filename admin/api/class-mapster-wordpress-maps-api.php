@@ -75,6 +75,7 @@ class Mapster_Wordpress_Maps_Admin_API
             if ( mapster_can_be_looped( $geojson->features ) ) {
                 foreach ( $geojson->features as $feature ) {
                     $feature_copy = clone $feature;
+                    $feature_copy->properties = new stdClass();
                     $feature_geojson = array(
                         "type"     => "FeatureCollection",
                         "features" => array( $feature_copy ),
@@ -971,6 +972,8 @@ function mapster_getOnlyValues( $object_id )
                 if ( $single_feature_data['data'][$key]['icon_properties']['icon-image'] ) {
                     $newImageData['id'] = $single_feature_data['data'][$key]['icon_properties']['icon-image']['id'];
                     $newImageData['url'] = $single_feature_data['data'][$key]['icon_properties']['icon-image']['url'];
+                    $newImageData['height'] = $single_feature_data['data'][$key]['icon_properties']['icon-image']['height'];
+                    $newImageData['width'] = $single_feature_data['data'][$key]['icon_properties']['icon-image']['width'];
                     $single_feature_data['data'][$key]['icon_properties']['icon-image'] = $newImageData;
                 }
             

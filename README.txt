@@ -3,8 +3,8 @@ Contributors: tempranova, mapster
 Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
-Tested up to: 5.9.3
-Stable tag: 1.2.5
+Tested up to: 6.0
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Mapster's on a mission! With Mapster WP Maps, we're trying to make the best map 
 
 Check out [Mapster WP Maps Pro](https://wpmaps.mapster.me/pro) for much more advanced features such as mass editing, huge imports, store locators, hover styling, and more.
 
-With Wordpress Maps, we currently integrate MapLibre (the open source Mapbox) and Mapbox.
+With Wordpress Maps, we currently integrate MapLibre (the open source Mapbox), Mapbox, and Google Maps.
 
 Learn more about the plugin, get started, and check out the documentation at [https://wpmaps.mapster.me/](https://wpmaps.mapster.me/).
 
@@ -70,8 +70,13 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
-= 1.2.5 =
+= 1.2.6 =
 * Adding custom style JSON
+* Google Maps first integration
+* Hiding Mapster WP Maps ACF field
+= 1.2.5 =
+* Import bug with many properties
+* Mass edit small bug
 = 1.2.4 =
 * Map projections
 * Update Mapbox 2.8.2

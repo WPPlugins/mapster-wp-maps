@@ -9,14 +9,14 @@
  * that starts the plugin.
  *
  * @link              https://mapster.me
- * @since             1.2.5
+ * @since             1.2.6
  * @package           Mapster_Wordpress_Maps
  *
  * @wordpress-plugin
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Mapster WP Maps is the smoothest, easiest way to make maps for your site. No API keys required.
- * Version:           1.2.5
+ * Version:           1.2.6
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
@@ -31,7 +31,11 @@ if ( !defined( 'WPINC' ) ) {
 }
 /*
 JS BUILD COMMANDS
-terser .\admin\js\dev\controls\DownloadControl.js .\admin\js\dev\controls\ListControl.js .\admin\js\dev\controls\PitchToggle.js .\admin\js\dev\controls\CategoryControl.js .\admin\js\dev\MapsterConstants.js .\admin\js\dev\MapsterHelpers.js .\admin\js\dev\MapsterCore.js .\admin\js\dev\MapsterContainer.js .\admin\js\dev\MapsterMap.js .\admin\js\dev\MapsterLoader.js --compress --mangle --comments /\<\/?fs_premium_only\>/i --output admin\js\dist\mwp.js
+terser .\admin\js\dev\controls\DownloadControl.js .\admin\js\dev\controls\ListControl.js .\admin\js\dev\controls\PitchToggle.js .\admin\js\dev\controls\CategoryControl.js .\admin\js\dev\MapsterConstants.js .\admin\js\dev\MapsterHelpers.js .\admin\js\dev\MapsterCore.js .\admin\js\dev\MapsterContainer.js .\admin\js\dev\MapsterMap.js --compress --mangle --comments /\<\/?fs_premium_only\>/i --output admin\js\dist\mwp.js
+terser .\admin\js\dev\MapsterLoader.js --compress --mangle --comments /\<\/?fs_premium_only\>/i --output admin\js\dist\mwp-loader.js
+
+terser .\admin\js\dev\google\CategoryControlGoogle.js .\admin\js\dev\google\ListControlGoogle.js .\admin\js\dev\google\MapsterHelpersGoogle.js .\admin\js\dev\google\MapsterCoreGoogle.js .\admin\js\dev\google\MapsterMapGoogle.js --compress --mangle --comments /\<\/?fs_premium_only\>/i --output admin\js\dist\mwp-google.js
+
 terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .\admin\js\dist\mwp-popup.js
 */
 /**
@@ -39,7 +43,7 @@ terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.2.5' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.2.6' );
 define( 'MAPSTER_LOCAL_TESTING', ( get_bloginfo( 'name' ) == "Mapster Wordpress Maps Development" ? true : false ) );
 /**
  * Freemius loading and integration
