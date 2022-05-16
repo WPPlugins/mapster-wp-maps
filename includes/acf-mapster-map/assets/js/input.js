@@ -7,15 +7,15 @@
 	var isPublic = true;
 
 	// Mapping
-	function initializeMap() {
+	function initializeMap(id) {
 		let center = [0, 0]
 		let zoom = 2;
 		if($('.mapster-map-submission-frontend').length) {
 			center = $('.mapster-front-submission-options').data('center');
 			zoom = $('.mapster-front-submission-options').data('zoom');
 		}
-		map = new maplibregl.Map({
-			container: getFieldElement().attr('id'),
+		let newMap = new maplibregl.Map({
+			container: id,
 			style: {
 				'version': 8,
 				"glyphs": "https://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
@@ -42,14 +42,15 @@
 			center: center,
 			zoom: zoom
 		});
-		map.on('load', () => {
-			map.resize();
+		newMap.on('load', () => {
+			newMap.resize();
 
 			if(getGeoJSON().features.length > 0) {
 				var bbox = turf.bbox(getGeoJSON());
-				map.fitBounds(bbox, { padding : 20, maxZoom : 13, duration: 0 });
+				newMap.fitBounds(bbox, { padding : 20, maxZoom : 13, duration: 0 });
 			}
 		});
+		return newMap;
 	}
 
 	function initializeGeoJSON() {
@@ -226,6 +227,10 @@
 	}
 
 	// Drawing
+	function initializeMultiDraw(multiMap) {
+		
+	}
+
 	function initializeDraw() {
 		var fieldOptions = getFieldOptions();
 		var Draw = new MapboxDraw({
@@ -242,7 +247,7 @@
 		map.on('draw.create', (e) => {
 			var newGeoJSON = getGeoJSON();
 			if(getFieldOptions().multipleAllowed) {
-				newGeoJSON.features.push(e.features[0]);
+				newGeoJSON.features.push(e.features[0])
 			} else {
 				newGeoJSON.features = [e.features[0]]
 			}
@@ -258,6 +263,12 @@
 			map.setLayoutProperty('feature', 'visibility', 'visible');
 			setGeoJSON(newGeoJSON)
 		});
+
+		map.on('draw.update', (e) => {
+			var newGeoJSON = getGeoJSON();
+			newGeoJSON.features = [e.features[0]]
+			setGeoJSON(newGeoJSON)
+		})
 
 		map.on('load', () => {
 			$(document).on('click', '#draw-point', () => {
@@ -280,7 +291,6 @@
 			})
 			$(document).on('click', '#draw-polygon', () => {
 				map.setLayoutProperty('feature', 'visibility', 'none');
-				$('#finish-drawing div').fadeIn();
 				Draw.changeMode('draw_polygon');
 			})
 			$(document).on('click', '#edit-polygon', () => {
@@ -312,17 +322,35 @@
 		})
 	}
 
+	function setMultiGeometryListener() {
+		let multiMapInitialized = false;
+		$(document).on('click', '.open-multigeom', function() {
+			$('.open-multigeom-a').trigger('click');
+			if(!multiMapInitialized) {
+				if(getPostType() === 'line') {
+					$('#draw-single-line').show();
+				} else if (getPostType() === 'polygon') {
+					$('#draw-single-polygon').show();
+				}
+				let multiMap = initializeMap(getFieldElement().attr('id')+'-multi');
+				initializeMultiDraw(multiMap);
+				multiMapInitialized = true;
+			}
+		})
+	}
+
 
 	function initialize_field( $field ) {
 
 		// UI modifications
 		fieldSelector = $field;
 
-		initializeMap();
+		map = initializeMap(getFieldElement().attr('id'));
 		initializeDraw();
 		initializeGeoJSON();
 		setValueChangeListeners();
 		setGeocoder();
+		setMultiGeometryListener();
 
 		if(getPostType() === 'line' || getPostType() === 'polygon') {
 			setUploader();
@@ -580,8 +608,6 @@
 		const modelOrigin = getGeoJSON().features[0] ? getGeoJSON().features[0].geometry.coordinates : false;
 		const modelAltitude = 0;
 		const modelRotate = [Math.PI / 2, 0, 0];
-
-		console.log(modelOrigin)
 
 		if(gltfRef !== "" && modelOrigin) {
 			if(map.getLayer('3d-model')) {

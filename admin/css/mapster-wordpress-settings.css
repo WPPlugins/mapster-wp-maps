@@ -2,6 +2,25 @@
 .acf-form-submit {
   margin: 10px;
 }
+body .acf-fields > .acf-tab-wrap {
+  background: none;
+}
+
+.mapster-tileset-layout {
+  display: flex;
+}
+.mapster-tileset-layout > div {
+  width: 50%;
+  padding-right: 10px;
+}
+.mapster-tileset-layout #new-tileset-creation, .mapster-tileset-layout #existing-tileset-selection {
+  margin-top: 10px;
+  display: none;
+}
+#tileset-responses {
+  display: none;
+}
+
 /* Importer layout */
 #TB_window {
   width: 80% !important;

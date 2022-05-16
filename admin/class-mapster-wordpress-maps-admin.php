@@ -51,6 +51,47 @@ class Mapster_Wordpress_Maps_Admin
     }
     
     /**
+     * ACF loading and integration
+     *
+     * @since    1.0.0
+     */
+    public function mapster_load_acf()
+    {
+        
+        if ( !class_exists( 'ACF' ) ) {
+            include_once plugin_dir_path( __FILE__ ) . '../includes/acf/acf.php';
+            add_filter( 'acf/settings/url', 'my_acf_settings_url' );
+            function my_acf_settings_url( $url )
+            {
+                return plugin_dir_url( __FILE__ ) . '../includes/acf/';
+            }
+            
+            
+            if ( !MAPSTER_LOCAL_TESTING ) {
+                add_filter( 'acf/settings/show_admin', 'my_acf_settings_show_admin' );
+                function my_acf_settings_show_admin( $show_admin )
+                {
+                    
+                    if ( is_plugin_active( 'advanced-custom-fields/acf.php' ) || is_plugin_active( 'advanced-custom-fields-pro/acf.php' ) ) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                
+                }
+            
+            }
+        
+        }
+        
+        include_once plugin_dir_path( __FILE__ ) . '../includes/acf-mapster-map/acf-mapster-map.php';
+        include_once plugin_dir_path( __FILE__ ) . '../includes/acf-photo-gallery-field/navz-photo-gallery.php';
+        if ( !MAPSTER_LOCAL_TESTING ) {
+            include_once plugin_dir_path( __FILE__ ) . '../admin/includes/acf-map-fields.php';
+        }
+    }
+    
+    /**
      * Register the stylesheets for the admin area.
      *
      * @since    1.0.0
@@ -376,6 +417,7 @@ class Mapster_Wordpress_Maps_Admin
         
         
         if ( $current_screen->id == "mapster-wp-map_page_wordpress-maps-settings" ) {
+            $settings_page_id = get_option( 'mapster_settings_page' );
             wp_enqueue_script(
                 "mapster_turf",
                 plugin_dir_url( __FILE__ ) . '../admin/js/vendor/custom-turf.js',
@@ -408,9 +450,11 @@ class Mapster_Wordpress_Maps_Admin
                 false
             );
             wp_localize_script( 'mapster_map_settings_js', 'params', array(
-                'strings'  => $i18n->get_mapster_strings()['settings_js'],
-                'rest_url' => get_rest_url(),
-                'nonce'    => wp_create_nonce( 'wp_rest' ),
+                'strings'             => $i18n->get_mapster_strings()['settings_js'],
+                'mapbox_username'     => get_field( 'mapbox_username', $settings_page_id ),
+                'mapbox_secret_token' => get_field( 'mapbox_secret_token', $settings_page_id ),
+                'rest_url'            => get_rest_url(),
+                'nonce'               => wp_create_nonce( 'wp_rest' ),
             ) );
             wp_enqueue_script( 'mapster_map_settings_js' );
         }

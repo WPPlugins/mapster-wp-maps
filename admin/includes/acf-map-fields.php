@@ -2464,6 +2464,64 @@ array(
 'ui_off_text' => 'Disable',
 ),
 array(
+'key' => 'field_627afe7ba0d2f',
+'label' => 'Minimum Sidebar Width',
+'name' => 'minimum_sidebar_width',
+'type' => 'number',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61dcb6807d0b8',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => 100,
+'placeholder' => '',
+'prepend' => '',
+'append' => 'px',
+'min' => 0,
+'max' => '',
+'step' => '',
+),
+array(
+'key' => 'field_627b0007a0d30',
+'label' => 'Maximum Sidebar Width',
+'name' => 'maximum_sidebar_width',
+'type' => 'number',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => array(
+	array(
+		array(
+			'field' => 'field_61dcb6807d0b8',
+			'operator' => '==',
+			'value' => '1',
+		),
+	),
+),
+'wrapper' => array(
+	'width' => '55',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => 250,
+'placeholder' => '',
+'prepend' => '',
+'append' => 'px',
+'min' => 0,
+'max' => '',
+'step' => '',
+),
+array(
 'key' => 'field_61636fb2af179',
 'label' => 'Controls',
 'name' => '',
@@ -4965,7 +5023,7 @@ array(
 	'circle' => 'Circle',
 	'marker' => 'Marker',
 	'label' => 'Label & Icon',
-	'3d-model' => '3D Model',
+	'3d-model' => '3D Model (In development)',
 ),
 'default_value' => 'marker',
 'allow_null' => 0,
@@ -6571,6 +6629,22 @@ acf_add_local_field_group(array(
 'title' => 'Mapster Settings',
 'fields' => array(
 array(
+'key' => 'field_627f0fb446178',
+'label' => 'General',
+'name' => '',
+'type' => 'tab',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'placement' => 'top',
+'endpoint' => 0,
+),
+array(
 'key' => 'field_6168be7458083',
 'label' => 'Default Access Token',
 'name' => 'default_access_token',
@@ -6875,6 +6949,60 @@ array(
 ),
 ),
 array(
+'key' => 'field_627f0fc346179',
+'label' => 'Advanced Options',
+'name' => '',
+'type' => 'tab',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'placement' => 'top',
+'endpoint' => 0,
+),
+array(
+'key' => 'field_628077bc3a048',
+'label' => 'Mapbox Username',
+'name' => 'mapbox_username',
+'type' => 'text',
+'instructions' => 'This is only needed for advanced functionality.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => '',
+'placeholder' => '',
+'prepend' => '',
+'append' => '',
+'maxlength' => '',
+),
+array(
+'key' => 'field_62806fc79ed47',
+'label' => 'Mapbox Secret Token',
+'name' => 'mapbox_secret_token',
+'type' => 'text',
+'instructions' => 'The secret token is used for more advanced functionality, such as managing tilesets and datasets from inside Wordpress. Your token must have tileset:read, tileset:write, and tileset:list enabled. See <a href="https://wpmaps-docs.mapster.me/" target="_blank">the docs</a>.',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'default_value' => '',
+'placeholder' => '',
+'prepend' => '',
+'append' => '',
+'maxlength' => '',
+),
+array(
 'key' => 'field_623793d30cdd0',
 'label' => 'Pro',
 'name' => 'pro',
@@ -7070,6 +7198,25 @@ array(
 				'return_format' => 'id',
 			),
 		),
+	),
+	array(
+		'key' => 'field_627f10194617b',
+		'label' => 'Spatial API',
+		'name' => 'spatial_api',
+		'type' => 'true_false',
+		'instructions' => '<a href="https://wpmaps-docs.mapster.me/" target="_blank">See the docs</a> for details on how to query the spatial API, including returning GeoJSONs, Point-In-Polygon queries, polygon overlaps, and more.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => 'On',
+		'ui_off_text' => 'Off',
 	),
 ),
 ),
@@ -7663,7 +7810,7 @@ array(
 'type' => 'acf_code_field',
 'instructions' => 'This will replace all the HTML that appears inside the popup. Use the "CSS" tab, erase the default CSS, and write new CSS there to use it for this HTML. Or just erase it and write your CSS in a stylesheet.
 
-Available tags that will substitute dynamic content: {header} {image_url} {content} {button_link} {button_text}',
+Available tags that will substitute dynamic content: {header} {image_url} {content} {button_link} {button_text}. You can also add custom fields that you know exist on your features. See the <a href="https://wpmaps-docs.mapster.me/pro-features/advanced-popups/custom-html" target="_blank">Mapster docs</a> for more information.',
 'required' => 0,
 'conditional_logic' => array(
 	array(
@@ -8723,5 +8870,5 @@ array(
 'description' => '',
 ));
 
-endif;
+endif;		
 ?>

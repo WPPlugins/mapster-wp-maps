@@ -622,40 +622,7 @@ class Mapster_Wordpress_Maps_Admin_API
 }
 function dynamic_popup_replace( $data )
 {
-    
-    if ( !mwm_fs()->can_use_premium_code() ) {
-        return $data;
-    } else {
-        $toReturn = array();
-        if ( mapster_can_be_looped( $data ) ) {
-            foreach ( $data as $feature ) {
-                
-                if ( isset( $feature['data']['popup'] ) ) {
-                    $custom_properties = carbon_get_post_meta( $feature["id"], 'mapster_custom_properties' );
-                    $flattened_properties = array();
-                    foreach ( $custom_properties as $property ) {
-                        $flattened_properties[$property['property_name']] = $property['property_value'];
-                    }
-                    if ( $feature['data']['popup']['header_text'] ) {
-                        $feature['data']['popup']['header_text'] = replace_text_with_property_or_acf( $feature["id"], $flattened_properties, $feature['data']['popup']['header_text'] );
-                    }
-                    if ( $feature['data']['popup']['body_text'] ) {
-                        $feature['data']['popup']['body_text'] = replace_text_with_property_or_acf( $feature["id"], $flattened_properties, $feature['data']['popup']['body_text'] );
-                    }
-                    if ( $feature['data']['popup']['button_text'] ) {
-                        $feature['data']['popup']['button_text'] = replace_text_with_property_or_acf( $feature["id"], $flattened_properties, $feature['data']['popup']['button_text'] );
-                    }
-                    if ( $feature['data']['popup']['modal_details'] ) {
-                        $feature['data']['popup']['modal_details'] = replace_text_with_property_or_acf( $feature["id"], $flattened_properties, $feature['data']['popup']['modal_details'] );
-                    }
-                }
-                
-                array_push( $toReturn, $feature );
-            }
-        }
-        return $toReturn;
-    }
-
+    return $data;
 }
 
 function replace_text_with_property_or_acf( $post_id, $properties, $text )

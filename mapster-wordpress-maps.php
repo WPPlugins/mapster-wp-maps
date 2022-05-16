@@ -9,14 +9,14 @@
  * that starts the plugin.
  *
  * @link              https://mapster.me
- * @since             1.2.6
+ * @since             1.2.9
  * @package           Mapster_Wordpress_Maps
  *
  * @wordpress-plugin
  * Plugin Name:       Mapster WP Maps
  * Plugin URI:        https://wpmaps.mapster.me/
  * Description:       Mapster WP Maps is the smoothest, easiest way to make maps for your site. No API keys required.
- * Version:           1.2.6
+ * Version:           1.2.9
  * Author:            Mapster Technology Inc
  * Author URI:        https://mapster.me
  * License:           GPL-2.0+
@@ -43,7 +43,7 @@ terser .\admin\js\mapster-wordpress-maps-popup.js --compress --mangle --output .
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.2.6' );
+define( 'MAPSTER_WORDPRESS_MAPS_VERSION', '1.2.9' );
 define( 'MAPSTER_LOCAL_TESTING', ( get_bloginfo( 'name' ) == "Mapster Wordpress Maps Development" ? true : false ) );
 /**
  * Freemius loading and integration
@@ -105,41 +105,6 @@ if ( function_exists( 'mwm_fs' ) ) {
 
 }
 
-/**
- * ACF loading and integration
- */
-
-if ( !class_exists( 'ACF' ) ) {
-    include_once plugin_dir_path( __FILE__ ) . 'includes/acf/acf.php';
-    add_filter( 'acf/settings/url', 'my_acf_settings_url' );
-    function my_acf_settings_url( $url )
-    {
-        return plugin_dir_url( __FILE__ ) . 'includes/acf/';
-    }
-    
-    
-    if ( !MAPSTER_LOCAL_TESTING ) {
-        add_filter( 'acf/settings/show_admin', 'my_acf_settings_show_admin' );
-        function my_acf_settings_show_admin( $show_admin )
-        {
-            
-            if ( is_plugin_active( 'advanced-custom-fields/acf.php' ) ) {
-                return true;
-            } else {
-                return false;
-            }
-        
-        }
-    
-    }
-
-}
-
-include_once plugin_dir_path( __FILE__ ) . 'includes/acf-mapster-map/acf-mapster-map.php';
-include_once plugin_dir_path( __FILE__ ) . 'includes/acf-photo-gallery-field/navz-photo-gallery.php';
-if ( !MAPSTER_LOCAL_TESTING ) {
-    include_once plugin_dir_path( __FILE__ ) . 'admin/includes/acf-map-fields.php';
-}
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-mapster-wordpress-maps-activator.php

@@ -147,6 +147,7 @@ class Mapster_Wordpress_Maps
     private function define_admin_hooks()
     {
         $plugin_admin = new Mapster_Wordpress_Maps_Admin( $this->get_plugin_name(), $this->get_version() );
+        $this->loader->add_action( 'plugins_loaded', $plugin_admin, 'mapster_load_acf' );
         $this->loader->add_action( 'init', $plugin_admin, 'add_mapster_wp_maps_default_options' );
         $this->loader->add_action( 'init', $plugin_admin, 'create_mapster_wp_maps_post_types' );
         $this->loader->add_action( 'init', $plugin_admin, 'mapster_add_default_popups' );

@@ -108,6 +108,17 @@ class Mapster_Wordpress_Maps_i18n {
 				"Account Button" => __("Account Management", "mapster-wordpress-maps"),
 				"Upgrade Button" => __("Upgrade to Pro", "mapster-wordpress-maps"),
 
+				"Tileset Management Header" => __("Tileset Management", "mapster-wordpress-maps"),
+				"Tileset Management Description" => __("Handle uploading and tiling data in Mapbox, using the latest Mapbox Tiling Service functions. Pick a category to tile, then select an existing tileset or create a new one. This uses a default tile recipe but get in touch with us if you need the ability to add a custom recipe instead. See the <a href='https://wpmaps-docs.mapster.me/' target='_blank'>docs</a> for detailed instructions.", "mapster-wordpress-maps"),
+				"Tileset Management Button" => __("Update Tileset Source", "mapster-wordpress-maps"),
+				"Tileset Management Category" => __("Category", "mapster-wordpress-maps"),
+				"Tileset Management Tileset Source" => __("Tileset Source", "mapster-wordpress-maps"),
+				"Tileset Management New Tileset Source" => __("New Tileset Source", "mapster-wordpress-maps"),
+				"Tileset Management Existing Tileset Source" => __("Existing Tileset Source", "mapster-wordpress-maps"),
+				"Tileset Management Special Characters" => __("The only allowed special characters are - and _.", "mapster-wordpress-maps"),
+				"Tileset Management Tileset Source Name" => __("Tileset Source Name", "mapster-wordpress-maps"),
+				"Tileset Management API Responses" => __("API Responses", "mapster-wordpress-maps"),
+
 				"Import Data Header" => __("Import Data", "mapster-wordpress-maps"),
 				"Import Data Description" => __("Press the button below to start uploading from an external geographic file.", "mapster-wordpress-maps"),
 				"Import Data Button" => __("Data Importer", "mapster-wordpress-maps"),

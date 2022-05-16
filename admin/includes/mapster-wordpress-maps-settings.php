@@ -31,6 +31,14 @@ class Mapster_Wordpress_Maps_Admin_Settings
     <?php 
     }
     
+    public function mapster_output_tileset_management_info()
+    {
+    }
+    
+    public function mapster_output_tileset_management_section()
+    {
+    }
+    
     public function mapster_output_importer_button()
     {
         $i18n = new Mapster_Wordpress_Maps_i18n();

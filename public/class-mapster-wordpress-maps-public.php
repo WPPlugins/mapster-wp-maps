@@ -149,6 +149,8 @@ class Mapster_Wordpress_Maps_Public
                     $output_shortcode = do_shortcode( '[mapster_wp_map id="' . get_field( 'field_6264930aed194', get_the_ID(), true ) . '" single_feature_id="' . get_the_ID() . '"]' );
                     $output_shortcode .= $content;
                     return $output_shortcode;
+                } else {
+                    return $content;
                 }
             
             } else {

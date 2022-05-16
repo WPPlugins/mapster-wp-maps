@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 3.0.1
 Tested up to: 6.0
-Stable tag: 1.2.6
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,19 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.9 =
+* Adding custom spatial database
+* Adding MultiPolygon, MultiLineString editing
+* Spatial API 1.0
+* Fix for local ACF and ACF Pro
+= 1.2.8 =
+* Minor Mass Edit js bug
+= 1.2.7 =
+* Full width fix for all containers
+* Optional widths for sidebar
+* Secondary categories in advanced importer
+* Adding dynamic features to custom HTML popup templates
+* Gallery margin-left fix
 = 1.2.6 =
 * Adding custom style JSON
 * Google Maps first integration

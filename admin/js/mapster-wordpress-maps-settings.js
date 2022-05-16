@@ -251,6 +251,10 @@ class MWM_Settings_Importer {
     }
   }
 
+  createNewTileset() {}
+  selectExistingTileset() {}
+  updateTileset() {}
+
   init() {
     let that = this;
     that.setUpgradeMessage();
@@ -265,6 +269,16 @@ class MWM_Settings_Importer {
     })
     jQuery(document).on('click', '#gl-js-import-button', function() {
       that.doGLJSImport();
+    })
+
+    jQuery(document).on('click', '#existing-tileset-source', function() {
+      that.selectExistingTileset();
+    })
+    jQuery(document).on('click', '#new-tileset-source', function() {
+      that.createNewTileset();
+    })
+    jQuery(document).on('click', '#update-tileset-source-button', function() {
+      that.updateTileset();
     })
 
     jQuery(document).on('click', '.nav-tab', function() {

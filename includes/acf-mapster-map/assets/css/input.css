@@ -33,6 +33,9 @@
   width: 90%;
 }
 
+#draw-single-polygon, #draw-single-line {
+  display : none;
+}
 
 #mapster-geocoder-results {
   position: absolute;

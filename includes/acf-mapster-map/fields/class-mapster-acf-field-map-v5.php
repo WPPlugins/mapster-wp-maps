@@ -308,6 +308,8 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                     echo  __( 'Done Drawing', 'mapster-wordpress-maps' ) ;
                     ?></div>
 							</div>
+							<?php 
+                    ?>
 							<div class="mapster-map-line">
 								<div><?php 
                     echo  __( 'OR', 'mapster-wordpress-maps' ) ;
@@ -373,6 +375,8 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                     echo  __( 'Done Drawing', 'mapster-wordpress-maps' ) ;
                     ?></div>
 							</div>
+							<?php 
+                    ?>
 							<div class="mapster-map-line">
 								<div><?php 
                     echo  __( 'OR', 'mapster-wordpress-maps' ) ;
@@ -394,6 +398,8 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                 
                 ?>
 					</div>
+					<?php 
+                ?>
 			</div>
 		</div>
 		<?php 
