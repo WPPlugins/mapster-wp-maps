@@ -98,6 +98,7 @@ class Mapster_Wordpress_Maps_Admin
      */
     public function enqueue_styles()
     {
+        wp_enqueue_style( 'wp-pointer' );
         $current_screen = get_current_screen();
         
         if ( $current_screen->id === "mapster-wp-map" ) {
@@ -187,6 +188,19 @@ class Mapster_Wordpress_Maps_Admin
      */
     public function enqueue_scripts( $hook_suffix )
     {
+        wp_enqueue_script( 'wp-pointer' );
+        wp_register_script(
+            'mapster_map_tutorial',
+            plugin_dir_url( __FILE__ ) . "js/mapster-wordpress-maps-tutorial.js",
+            array( 'jquery', 'wp-pointer' ),
+            $this->version
+        );
+        wp_localize_script( 'mapster_map_tutorial', 'mapster_tutorial', array(
+            'tutorial' => get_option( 'mapster_tutorial' ),
+            'nonce'    => wp_create_nonce( 'wp_rest' ),
+            'rest_url' => get_rest_url(),
+        ) );
+        wp_enqueue_script( 'mapster_map_tutorial' );
         $current_screen = get_current_screen();
         $i18n = new Mapster_Wordpress_Maps_i18n();
         
@@ -249,12 +263,13 @@ class Mapster_Wordpress_Maps_Admin
                 array( 'mapster_map_geocoder_js' ),
                 $this->version
             );
+            $last_dependency = 'mapster_map_geosearch_js';
             
             if ( MAPSTER_LOCAL_TESTING ) {
                 wp_enqueue_script(
                     $this->plugin_name . "-DownloadControl",
                     plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/DownloadControl.js',
-                    array( 'mapster_map_geosearch_js' ),
+                    array( $last_dependency ),
                     $this->version
                 );
                 wp_enqueue_script(
@@ -362,7 +377,7 @@ class Mapster_Wordpress_Maps_Admin
                 wp_register_script(
                     $this->plugin_name . "-main-js",
                     plugin_dir_url( __FILE__ ) . '/js/dist/mwp.js',
-                    array( 'mapster_map_geosearch_js' ),
+                    array( $last_dependency ),
                     $this->version,
                     true
                 );
@@ -400,7 +415,7 @@ class Mapster_Wordpress_Maps_Admin
                 );
             }
             
-            wp_localize_script( $this->plugin_name . "-main-js", 'params', array(
+            wp_localize_script( $this->plugin_name . "-main-js", 'mapster_params', array(
                 'strings'             => $i18n->get_mapster_strings()['admin_js'],
                 'public'              => false,
                 'activated'           => ( mwm_fs()->can_use_premium_code() ? '1' : '0' ),
@@ -449,11 +464,12 @@ class Mapster_Wordpress_Maps_Admin
                 $this->version,
                 false
             );
-            wp_localize_script( 'mapster_map_settings_js', 'params', array(
+            wp_localize_script( 'mapster_map_settings_js', 'mapster_settings', array(
                 'strings'             => $i18n->get_mapster_strings()['settings_js'],
                 'mapbox_username'     => get_field( 'mapbox_username', $settings_page_id ),
                 'mapbox_secret_token' => get_field( 'mapbox_secret_token', $settings_page_id ),
                 'rest_url'            => get_rest_url(),
+                'tutorial'            => get_option( 'mapster_tutorial' ),
                 'nonce'               => wp_create_nonce( 'wp_rest' ),
             ) );
             wp_enqueue_script( 'mapster_map_settings_js' );
@@ -484,7 +500,7 @@ class Mapster_Wordpress_Maps_Admin
                 $this->version,
                 true
             );
-            wp_localize_script( $this->plugin_name . '-general', 'params', array(
+            wp_localize_script( $this->plugin_name . '-general', 'mapster_general', array(
                 'rest_url' => get_rest_url(),
                 'nonce'    => wp_create_nonce( 'wp_rest' ),
             ) );
@@ -790,6 +806,19 @@ class Mapster_Wordpress_Maps_Admin
             echo  '<div id="mapster-wp-maps-map" style="width: 100%; height: 400px;"></div>' ;
         }
     
+    }
+    
+    /**
+     * Register default options
+     *
+     * @since    1.0.0
+     */
+    function mapster_set_position_infobox( $priority, $field_group )
+    {
+        if ( 'Mapster Help' === $field_group['title'] ) {
+            $priority = 'high';
+        }
+        return $priority;
     }
     
     /**

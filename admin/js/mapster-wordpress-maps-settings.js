@@ -13,7 +13,7 @@ class MWM_Settings_Importer {
   }
 
   setUpgradeMessage(message) {
-    this.upgradeMessage = window.params.strings["Upgrade Message 1"];
+    this.upgradeMessage = window.mapster_settings.strings["Upgrade Message 1"];
   }
 
   async doGeoJSONImport() {
@@ -22,10 +22,10 @@ class MWM_Settings_Importer {
         const response = await this.doGeoJSONImportPost(this.geojsondocumentToImport, this.jsonImport);
         this.displayAfterImport(response.count);
       } catch (err) {
-        jQuery('.mapster-import-error').html(window.params.strings["Error"] + this.upgradeMessage);
+        jQuery('.mapster-import-error').html(window.mapster_settings.strings["Error"] + this.upgradeMessage);
       }
     } else {
-      window.alert(window.params.strings["Please Upload"]);
+      window.alert(window.mapster_settings.strings["Please Upload"]);
     }
   }
 
@@ -61,7 +61,7 @@ class MWM_Settings_Importer {
 
   importGeoJSON(file) {
     if(!file) {
-      window.alert(window.params.strings["Please Upload"]);
+      window.alert(window.mapster_settings.strings["Please Upload"]);
     } else {
       this.showDataAboutImport(file)
       this.geojsondocumentToImport = file;
@@ -141,19 +141,19 @@ class MWM_Settings_Importer {
             <tr>
               <td>${type}</td>
               <td>${theseFeatures.length}</td>
-              <td><a href="#" data-index="feature-${Math.floor(Math.random()*theseFeatures.length)}" class="mapster-example-feature-${type}">${window.params.strings["Example Feature"]}</a></td>
+              <td><a href="#" data-index="feature-${Math.floor(Math.random()*theseFeatures.length)}" class="mapster-example-feature-${type}">${window.mapster_settings.strings["Example Feature"]}</a></td>
               <td>${allHaveProperties&&allHaveTypesRight ? `
                 <span class="tooltip dashicons dashicons-yes-alt">
-                  <span class="tooltiptext">${window.params.strings["Looks Good"]}</span>
+                  <span class="tooltiptext">${window.mapster_settings.strings["Looks Good"]}</span>
                 </span>` : `
                 ${!allHaveProperties ?
                   `<span class="tooltip dashicons dashicons-warning">
-                    <span class="tooltiptext">${window.params.strings["Missing Properties"]}</span>
+                    <span class="tooltiptext">${window.mapster_settings.strings["Missing Properties"]}</span>
                   </span>`
                 : ''}
                 ${!allHaveTypesRight ?
                   `<span class="tooltip dashicons dashicons-warning">
-                    <span class="tooltiptext">${window.params.strings["Inconsistent Data"]}</span>
+                    <span class="tooltiptext">${window.mapster_settings.strings["Inconsistent Data"]}</span>
                   </span>`
                 : ''}
                 `}
@@ -193,9 +193,9 @@ class MWM_Settings_Importer {
   doGeoJSONImportPost(geojson, import_json) {
     let that = this;
     jQuery('.mapster-map-loader').show();
-    return fetch(window.params.rest_url + 'mapster-wp-maps/import-geojson', {
+    return fetch(window.mapster_settings.rest_url + 'mapster-wp-maps/import-geojson', {
       headers : {
-        'X-WP-Nonce' : window.params.nonce,
+        'X-WP-Nonce' : window.mapster_settings.nonce,
         'Content-Type' : 'application/json'
       },
       method : "POST",
@@ -213,7 +213,7 @@ class MWM_Settings_Importer {
     jQuery('#geojson-import-result span').html(this.featuresImported);
     jQuery('#geojson-import-result').fadeIn();
     jQuery('#geojson-import-progress').val((this.featuresImported/this.geojsondocumentToImport.features.length) * 100)
-    jQuery('.mapster-import-error').html(window.params.strings["Seem Wrong"] + this.upgradeMessage);
+    jQuery('.mapster-import-error').html(window.mapster_settings.strings["Seem Wrong"] + this.upgradeMessage);
   }
 
   async glJSgeoJSONUploaded(e) {
@@ -223,7 +223,7 @@ class MWM_Settings_Importer {
 
   importGLJSGeoJSON(file) {
     if(!file) {
-      window.alert(window.params.strings["Please Upload"]);
+      window.alert(window.mapster_settings.strings["Please Upload"]);
     } else {
       this.gljsdocumentToImport = file;
     }
@@ -232,9 +232,9 @@ class MWM_Settings_Importer {
   doGLJSImport() {
     let that = this;
     if(this.gljsdocumentToImport) {
-      fetch(window.params.rest_url + 'mapster-wp-maps/import-gl-js', {
+      fetch(window.mapster_settings.rest_url + 'mapster-wp-maps/import-gl-js', {
         headers : {
-          'X-WP-Nonce' : window.params.nonce,
+          'X-WP-Nonce' : window.mapster_settings.nonce,
           'Content-Type' : 'application/json'
         },
         method : "POST",
@@ -247,7 +247,7 @@ class MWM_Settings_Importer {
         jQuery('#gl-js-import-result').fadeIn();
       })
     } else {
-      window.alert(window.params.strings["Please Upload"]);
+      window.alert(window.mapster_settings.strings["Please Upload"]);
     }
   }
 

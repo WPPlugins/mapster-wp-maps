@@ -188,13 +188,15 @@
 		var values = getACFValues()
 		if(getPostType() === 'location' && getLocationType() === 'marker') {
 			manageMarker();
-		} else if((getPostType() === 'location' && getLocationType() !== 'marker') || getPostType() === 'line' || getPostType() === 'polygon') {
+		} else if((getPostType() === 'location' && getLocationType() !== 'marker' && getLocationType() !== '3d-model') || getPostType() === 'line' || getPostType() === 'polygon') {
 			for(var field in values.paint) {
 				map.setPaintProperty('feature', `${getLayerType()}${field}`, values.paint[field]);
 			}
 			for(var field in values.layout) {
 				map.setLayoutProperty('feature', `${getLayerType()}${field}`, values.layout[field]);
 			}
+		} else if(getPostType() === 'location' && getLocationType() === '3d-model') {
+			load3DModel();
 		}
 	}
 
@@ -375,6 +377,9 @@
 		manageMarker()
 		if(getPostType() === 'location') {
 			showCurrentCoordinates()
+			if(getLocationType() === '3d-model') {
+				load3DModel();
+			}
 		}
 	}
 
@@ -604,72 +609,7 @@
 	}
 
 	function load3DModel() {
-		const gltfRef = $(".acf-field[data-name='gltf_file'] a[data-name='filename']").attr('href');
-		const modelOrigin = getGeoJSON().features[0] ? getGeoJSON().features[0].geometry.coordinates : false;
-		const modelAltitude = 0;
-		const modelRotate = [Math.PI / 2, 0, 0];
-
-		if(gltfRef !== "" && modelOrigin) {
-			if(map.getLayer('3d-model')) {
-				map.removeLayer('3d-model')
-			}
-
-			map.addLayer({
-				id: 'custom_layer',
-				type: 'custom',
-				renderingMode: '3d',
-				onAdd: function (currentMap, mbxContext) {
-
-					window.tb = new Threebox(
-						currentMap,
-						mbxContext,
-						{ defaultLights: true }
-					);
-
-					var options = {
-						obj: gltfRef,
-						type: 'gltf',
-						scale: 1000,
-						units: 'meters',
-						rotation: { x: 90, y: 0, z: 0 } //default rotation
-					}
-
-					tb.loadObj(options, function (model) {
-						soldier = model.setCoords(modelOrigin);
-						tb.add(soldier);
-					})
-
-				},
-				render: function (gl, matrix) {
-					tb.update();
-				}
-			});
-
-			// Adding any ThreeJS generated model
-			// window.tb = new Threebox(
-			// 	map,
-			// 	map.getCanvas().getContext('webgl'), //get the context from the map canvas
-			// 	{ defaultLights: true }
-			// );
-			// map.addLayer({
-			// 	id: 'custom_layer',
-			// 	type: 'custom',
-			// 	renderingMode: '3d',
-			// 	onAdd: function (currentMap, gl) {
-			// 		var geometry = new THREE.BoxGeometry(30, 60, 120);
-			// 		let cube = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ color: 0x660000 }));
-			// 		cube = tb.Object3D({ obj: cube, units: 'meters' });
-			// 		cube.setCoords(modelOrigin);
-			// 		tb.add(cube);
-			// 	},
-			// 	render: function (gl, matrix) {
-			// 		tb.update(); //update Threebox scene
-			// 	}
-			// });
-			map.setPitch(45);
-		} else {
-			map.removeLayer('3d-model')
-		}
+    
 
 	}
 

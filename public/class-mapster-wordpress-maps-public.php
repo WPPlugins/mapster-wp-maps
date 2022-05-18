@@ -108,6 +108,12 @@ class Mapster_Wordpress_Maps_Public
             array(),
             $this->version
         );
+        wp_register_style(
+            'mapster_map_threebox_css',
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/threebox.css",
+            array(),
+            $this->version
+        );
     }
     
     /**
@@ -181,6 +187,7 @@ class Mapster_Wordpress_Maps_Public
             'mapbox_access_token' => $access_token,
         );
         $map_provider = get_field( 'map_type', $atts['id'] )['map_provider'];
+        $model_3d_library = get_field( 'load_3d_model_libraries', $atts['id'] );
         // Check for required dependencies
         $directions_enabled = ( get_field( 'directions_control', $atts['id'] ) ? get_field( 'directions_control', $atts['id'] )['enable'] : false );
         $geocoder_enabled = false;
@@ -257,6 +264,18 @@ class Mapster_Wordpress_Maps_Public
                 $this->version
             );
             $last_dependency = 'mapster_map_geocoder_js';
+        }
+        
+        
+        if ( $model_3d_library ) {
+            wp_enqueue_style( "mapster_map_threebox_css" );
+            wp_enqueue_script(
+                'mapster_map_threebox_js',
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/threebox.min.js",
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = 'mapster_map_threebox_js';
         }
         
         
@@ -428,7 +447,7 @@ class Mapster_Wordpress_Maps_Public
             );
         }
         
-        wp_localize_script( $this->plugin_name . "-main-js", 'params', $injectedParams );
+        wp_localize_script( $this->plugin_name . "-main-js", 'mapster_params', $injectedParams );
         wp_enqueue_script( $this->plugin_name . "-main-js" );
         if ( $map_provider == 'google-maps' ) {
             wp_enqueue_script( $this->plugin_name . "-google" );

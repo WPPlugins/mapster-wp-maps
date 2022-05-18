@@ -1,10 +1,10 @@
 (function( $ ) {
+	'use strict';
 
   $(document).on('click', '.mapster-duplicate', function() {
-
-    fetch(window.params.rest_url + 'mapster-wp-maps/duplicate', {
+    fetch(window.mapster_general.rest_url + 'mapster-wp-maps/duplicate', {
       headers : {
-        'X-WP-Nonce' : window.params.nonce,
+        'X-WP-Nonce' : window.mapster_general.nonce,
         'Content-Type' : 'application/json'
       },
       method : "POST",
@@ -27,4 +27,4 @@
     $('#' + thisID + '-val').html(thisVal);
   });
 
-})(jQuery)
+})( jQuery );

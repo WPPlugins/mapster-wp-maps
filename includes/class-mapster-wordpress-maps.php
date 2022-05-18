@@ -185,11 +185,19 @@ class Mapster_Wordpress_Maps
         $this->loader->add_action( 'rest_api_init', $custom_endpoints, 'mapster_wp_maps_get_category_features' );
         $this->loader->add_action( 'rest_api_init', $custom_endpoints, 'mapster_wp_maps_duplicate_post' );
         $this->loader->add_action( 'rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_gl_js_features' );
+        $this->loader->add_action( 'rest_api_init', $custom_endpoints, 'mapster_wp_maps_set_option' );
         if ( !mwm_fs()->can_use_premium_code() ) {
             $this->loader->add_action( 'rest_api_init', $custom_endpoints, 'mapster_wp_maps_import_geojson_features' );
         }
         $this->loader->add_action( 'in_admin_header', $plugin_admin, 'mapster_wp_maps_custom_header' );
         $this->loader->add_action( 'admin_notices', $plugin_admin, 'mapster_wp_maps_admin_notice' );
+        $this->loader->add_filter(
+            'acf/input/meta_box_priority',
+            $plugin_admin,
+            'mapster_set_position_infobox',
+            10,
+            2
+        );
     }
     
     /**
