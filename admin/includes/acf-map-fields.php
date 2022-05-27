@@ -6758,6 +6758,49 @@ array(
 ));
 
 acf_add_local_field_group(array(
+'key' => 'group_62832f795a8b9',
+'title' => 'Mapster Help',
+'fields' => array(
+array(
+'key' => 'field_62832f86ed5ce',
+'label' => 'Mapster WP Maps Introduction',
+'name' => '',
+'type' => 'message',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'message' => '<strong>Confused about how to use this plugin?</strong> We have <a href="https://wpmaps-docs.mapster.me/guides/creating-your-first-map" target="_blank">extensive documentation available</a>.
+
+<a href="#" id="mapster-view-quick-tutorial" class="button button-secondary">View Quick Tutorial</a>',
+'new_lines' => 'wpautop',
+'esc_html' => 0,
+),
+),
+'location' => array(
+array(
+array(
+	'param' => 'post_type',
+	'operator' => '==',
+	'value' => 'mapster-wp-map',
+),
+),
+),
+'menu_order' => 0,
+'position' => 'side',
+'style' => 'default',
+'label_placement' => 'top',
+'instruction_placement' => 'label',
+'hide_on_screen' => '',
+'active' => true,
+'description' => '',
+));
+
+acf_add_local_field_group(array(
 'key' => 'group_6168be3bc0b53',
 'title' => 'Mapster Settings',
 'fields' => array(

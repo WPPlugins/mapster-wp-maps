@@ -2,9 +2,9 @@
 Contributors: tempranova, mapster
 Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
-Requires at least: 3.0.1
+Requires at least: 5.0.0
 Tested up to: 6.0
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,11 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.11 =
+* Bug with duplication importing
+* Migration tool and documentation
+* Category fix
+* Semantic change user submission
 = 1.2.10 =
 * First implementation 3D models
 * Adding starter tutorial

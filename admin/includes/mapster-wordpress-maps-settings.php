@@ -81,9 +81,32 @@ class Mapster_Wordpress_Maps_Admin_Settings
         <div id="gl-js-import" class='nav-tab'><?php 
         echo  $i18n->get_mapster_strings()['settings']['Import Data Modal GL JS Button'] ;
         ?></div>
+        <div id="mapster-export-import" class='nav-tab'><?php 
+        echo  $i18n->get_mapster_strings()['settings']['Migration Button'] ;
+        ?></div>
       </div>
       <hr style="clear: both;"/>
     <?php 
+    }
+    
+    public function mapster_output_migration_parent()
+    {
+        $i18n = new Mapster_Wordpress_Maps_i18n();
+        ?>
+       <div id="mapster-export-import-options" class="nav-box">
+         <p><?php 
+        echo  $i18n->get_mapster_strings()['settings']['Migration Description'] ;
+        ?></p>
+         <?php 
+        $this->mapster_migration_buttons();
+        ?>
+       </div>
+    <?php 
+    }
+    
+    public function mapster_migration_buttons()
+    {
+        $i18n = new Mapster_Wordpress_Maps_i18n();
     }
     
     public function mapster_output_geo_file_importer_parent()

@@ -143,6 +143,11 @@ class Mapster_Wordpress_Maps_i18n {
 				"Import Data Modal Geo File Import Category Header" => __('Category', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Import Category Description" => __('To assign imports to a category or style conditionally, please see <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster WP Maps Pro</a>.', "mapster-wordpress-maps"),
 
+				"Migration Button" => __('Migration', "mapster-wordpress-maps"),
+				"Migration Description" => __('Your best bet for migrating your Mapster WP Maps to another Wordpress installation is to follow <a href="https://wpmaps-docs.mapster.me/fundamentals/global-settings/migration" target="_blank">our guide here</a>. If you want to export and import this settings page and your preset options, you can use the exporter below as well. This settings exporter is only available in <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster WP Maps Pro</a>.', "mapster-wordpress-maps"),
+				"Migration Button Export" => __('Export Mapster WP Maps Settings', "mapster-wordpress-maps"),
+				"Migration Button Import" => __('Import Mapster WP Maps Settings', "mapster-wordpress-maps"),
+
 				"Import Data Modal GL JS Button" => __('WP GL JS Maps Import', "mapster-wordpress-maps"),
 				"Import Data Modal GL JS Description" => __('This makes it easy (hopefully) to switch from our old Mapbox plugin to this new one. Export from your old map and import here. All your features will be added with their old styling included, then you will just need to go and create a new Map, and add your old features to it again. <a href="https://wpmaps.mapster.me/documentation" target="_blank">See our documentation for step-by-step instructions</a>.', "mapster-wordpress-maps"),
 

@@ -972,11 +972,8 @@ class Mapster_Wordpress_Maps_Admin
             echo  plugin_dir_url( __FILE__ ) ;
             ?>/images/logo-Mapster.png" />
 					<h2>Thanks for installing Mapster Wordpress Maps!</h2>
-					<p>You don't need to use a Mapbox Access Token to use the plugin, but more features are enabled when you do. It's up to you! If you want to, go to <a href="<?php 
-            echo  get_admin_url() ;
-            ?>/edit.php?post_type=mapster-wp-map&page=wordpress-maps-settings">the settings page</a> to enter yours.</p>
-					<p>If you're not sure what an Access Token is, we have lots of help available.</p>
-					<p><a href="https://wpmaps.mapster.me/documentation" target="_blank">Plugin Documentation</a> | <a href="https://www.mapbox.com/account/access-tokens" target="_blank">Your Mapbox Account</a></p>
+					<p>We have MapLibre (no API key), Mapbox, and Google Maps available. Head to "Maps" on the left to check it out and get started.</p>
+					<p><a href="https://wpmaps.mapster.me/documentation" target="_blank">Plugin Documentation</a></p>
 		    </div>
 	    <?php 
         }

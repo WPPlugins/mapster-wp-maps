@@ -512,19 +512,21 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                     ?>
 							<div class="acf-label">
 								<label><?php 
-                    echo  __( 'Select a point manually', 'mapster-wordpress-maps' ) ;
+                    echo  __( 'Add a point manually', 'mapster-wordpress-maps' ) ;
                     ?></label>
 								<p class="description"><?php 
                     echo  __( 'Click below and then press on the map to create a location.', 'mapster-wordpress-maps' ) ;
                     ?></p>
 							</div>
 							<div id="draw-point" class="button button-primary"><?php 
-                    echo  ( $field['value'] ? __( 'Replace', 'mapster-wordpress-maps' ) : __( 'Start', 'mapster-wordpress-maps' ) ) ;
+                    echo  ( $field['value'] !== '{ "type" : "FeatureCollection", "features" : [] }' ? __( 'Replace', 'mapster-wordpress-maps' ) : __( 'Add', 'mapster-wordpress-maps' ) ) ;
                     ?> <?php 
-                    echo  __( 'Drawing', 'mapster-wordpress-maps' ) ;
+                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
                     ?></div>
 							<div id="draw-delete" class="button button-secondary"><?php 
                     echo  __( 'Delete', 'mapster-wordpress-maps' ) ;
+                    ?> <?php 
+                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
                     ?></div>
 						<?php 
                 }

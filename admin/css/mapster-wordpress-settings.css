@@ -6,6 +6,10 @@ body .acf-fields > .acf-tab-wrap {
   background: none;
 }
 
+#import-mapster-installation {
+  display: none;
+}
+
 .mapster-tileset-layout {
   display: flex;
 }

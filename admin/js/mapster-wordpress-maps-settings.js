@@ -2,12 +2,14 @@ class MWM_Settings_Importer {
   constructor() {
     this.geojsondocumentToImport = false;
     this.gljsdocumentToImport = false;
+    this.importInstallationFile = false;
     this.featuresImported = 0;
     this.upgradeMessage = '';
     this.initializedInputs = [];
     this.jsonImport = {
       categories : [], point : [], line : [], polygon : []
     }
+    this.postsImported = 0;
     this.fetchedFields = {};
     this.currentFile = false;
   }
@@ -255,6 +257,10 @@ class MWM_Settings_Importer {
   selectExistingTileset() {}
   updateTileset() {}
 
+  exportMapster() {}
+  uploadMapster(e) {}
+  importMapster() {}
+
   init() {
     let that = this;
     that.setUpgradeMessage();
@@ -269,6 +275,16 @@ class MWM_Settings_Importer {
     })
     jQuery(document).on('click', '#gl-js-import-button', function() {
       that.doGLJSImport();
+    })
+
+    jQuery(document).on('click', '#export-mapster-installation', function() {
+      that.exportMapster();
+    })
+    jQuery(document).on('change', '#upload-mapster-installation', function(e) {
+      that.uploadMapster(e);
+    })
+    jQuery(document).on('click', '#import-mapster-installation', function() {
+      that.importMapster();
     })
 
     jQuery(document).on('click', '#existing-tileset-source', function() {

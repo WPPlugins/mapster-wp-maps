@@ -46,7 +46,7 @@
           position: 'top',
           buttons : function(event, t) {
             const buttons = $('<div></div>');
-            var buttonEnd = $('<a class="button button-secondary button-small" style="margin-right: 10px; margin-top: 2px;" href="#"></a>').text( wp.i18n.__( 'End Tutorial' ) );
+            var buttonEnd = $('<a class="button button-secondary button-small" style="margin-right: 10px; margin-top: 2px;" href="#"></a>').text('End Tutorial');
             buttonEnd.on( 'click.pointer', function(e) {
     					e.preventDefault();
               runningTutorial = false;
@@ -54,7 +54,7 @@
     					t.element.pointer('close');
     				})
             if(pointerTutorial[currentPointer+1]) {
-              var buttonClose = $('<a class="button button-primary" href="#"></a>').text( wp.i18n.__( 'Next' ) );
+              var buttonClose = $('<a class="button button-primary" href="#"></a>').text('Next');
               buttonClose.on( 'click.pointer', function(e) {
       					e.preventDefault();
       					t.element.pointer('close');

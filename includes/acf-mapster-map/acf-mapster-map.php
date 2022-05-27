@@ -70,7 +70,7 @@ class mapster_acf_plugin_map {
 	function include_field( $version = false ) {
 
 		// support empty $version
-		if( !$version ) $version = 4;
+		// if( !$version ) $version = 4;
 
 
 		// load textdomain
@@ -78,7 +78,7 @@ class mapster_acf_plugin_map {
 
 
 		// include
-		include_once('fields/class-mapster-acf-field-map-v' . $version . '.php');
+		include_once('fields/class-mapster-acf-field-map-v5.php');
 	}
 
 }
