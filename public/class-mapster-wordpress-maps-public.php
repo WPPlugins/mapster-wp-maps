@@ -460,7 +460,7 @@ class Mapster_Wordpress_Maps_Public
         if ( isset( $atts["single_feature_id"] ) ) {
             $single_feature_id = $atts["single_feature_id"];
         }
-        return "<div class='mapster-wp-maps-container'><div class='mapster-wp-maps' data-id='" . $atts['id'] . "' data-single_feature_id='" . $single_feature_id . "' id='mapster-wp-maps-" . $atts['id'] . "'></div></div>";
+        return "\r\n\t\t\t<div class='mapster-wp-maps-container'>\r\n\t\t\t\t<div class='mapster-wp-maps'\r\n\t\t\t\t\tid='mapster-wp-maps-" . $atts['id'] . "'\r\n\t\t\t\t\tdata-id='" . $atts['id'] . "'\r\n\t\t\t\t\tdata-latitude='" . (( isset( $atts['latitude'] ) ? $atts['latitude'] : "null" )) . "'\r\n\t\t\t\t\tdata-longitude='" . (( isset( $atts['longitude'] ) ? $atts['longitude'] : "null" )) . "'\r\n\t\t\t\t\tdata-zoom='" . (( isset( $atts['zoom'] ) ? $atts['zoom'] : "null" )) . "'\r\n\t\t\t\t\tdata-single_feature_id='" . $single_feature_id . "'>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t";
     }
 
 }

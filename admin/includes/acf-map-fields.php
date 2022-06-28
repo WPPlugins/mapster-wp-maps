@@ -4129,6 +4129,33 @@ array(
 				'rows' => '',
 				'new_lines' => '',
 			),
+			array(
+				'key' => 'field_62a44a63232d9',
+				'label' => 'Render in External Div',
+				'name' => 'render_in_external_div',
+				'type' => 'text',
+				'instructions' => 'Enter a custom ID on your page to append this element into instead of putting it on the map.',
+				'required' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_625323af2535d',
+							'operator' => '==',
+							'value' => '1',
+						),
+					),
+				),
+				'wrapper' => array(
+					'width' => '55',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'placeholder' => '',
+				'prepend' => '',
+				'append' => '',
+				'maxlength' => '',
+			),
 		),
 	),
 ),
@@ -8471,6 +8498,77 @@ array(
 'ui_on_text' => '',
 'ui_off_text' => '',
 ),
+array(
+'key' => 'field_6294d0d824e77',
+'label' => 'Page Style',
+'name' => 'page_style',
+'type' => 'group',
+'instructions' => '',
+'required' => 0,
+'conditional_logic' => 0,
+'wrapper' => array(
+	'width' => '',
+	'class' => '',
+	'id' => '',
+),
+'layout' => 'block',
+'sub_fields' => array(
+	array(
+		'key' => 'field_6294d0e824e78',
+		'label' => 'Wrapping Elements',
+		'name' => 'wrapping_elements',
+		'type' => 'acf_code_field',
+		'instructions' => 'Place elements that should be wrapped around the <article> element that contains the User Submission form. Ensure there are no spaces between the "><" wrapping tags.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '<div class="container"></div>',
+		'mode' => 'text/html',
+		'theme' => 'monokai',
+	),
+	array(
+		'key' => 'field_6294d13024e79',
+		'label' => 'Custom CSS',
+		'name' => 'custom_css',
+		'type' => 'acf_code_field',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'mode' => 'css',
+		'theme' => 'monokai',
+	),
+	array(
+		'key' => 'field_6294d13b24e7a',
+		'label' => 'Custom JS',
+		'name' => 'custom_js',
+		'type' => 'acf_code_field',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'placeholder' => '',
+		'mode' => 'javascript',
+		'theme' => 'monokai',
+	),
+),
+),
 ),
 'location' => array(
 array(
@@ -9046,5 +9144,5 @@ array(
 'description' => '',
 ));
 
-endif;		
+endif;				
 ?>

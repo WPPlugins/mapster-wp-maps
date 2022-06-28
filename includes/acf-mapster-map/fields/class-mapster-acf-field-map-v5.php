@@ -418,15 +418,23 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                 
                 if ( esc_attr( $field['mapster-draw-type-point'] ) == 1 ) {
                     ?>
-					<div class="acf-label">
-						<label><?php 
+					<div class="mapster-tab-buttons">
+						<div class="acf-label mapster-search-label active">
+							<label><?php 
                     echo  __( 'Search for address', 'mapster-wordpress-maps' ) ;
                     ?></label>
+						</div>
+						<div class="acf-label mapster-manual-label">
+							<label><?php 
+                    echo  __( 'Add a point manually', 'mapster-wordpress-maps' ) ;
+                    ?></label>
+						</div>
+					</div>
+					<div class="mapster-search-container">
 						<p class="description"><?php 
                     echo  __( 'Enter address to place a location on the map.', 'mapster-wordpress-maps' ) ;
                     ?></p>
-					</div>
-					<?php 
+						<?php 
                     $freeOrMapbox = "free";
                     if ( get_field( 'geocoder' ) == 'mapbox-geocoder' && get_field( 'access_token' ) !== "" ) {
                         $freeOrMapbox = 'mapbox';
@@ -434,31 +442,49 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                     
                     if ( $freeOrMapbox == "free" ) {
                         ?>
-							<div>
-								<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
-								<ul id="mapster-geocoder-results"></ul>
-							</div>
-							<div class="button-container">
-								<div id="mapster-get-results" class="button button-primary"><?php 
+								<div>
+									<input id="mapster-map-geosearch" type="text" placeholder="Enter address or location" />
+									<ul id="mapster-geocoder-results"></ul>
+								</div>
+								<div class="button-container">
+									<div id="mapster-get-results" class="button button-primary"><?php 
                         echo  __( 'Search', 'mapster-wordpress-maps' ) ;
                         ?></div>
-							</div>
-							<?php 
+								</div>
+								<?php 
                     } else {
                         
                         if ( $freeOrMapbox == 'mapbox' ) {
                             ?>
-							<div>
-								<div id="mapster-geocoder-mapbox" data-access_token="<?php 
+								<div>
+									<div id="mapster-geocoder-mapbox" data-access_token="<?php 
                             echo  get_field( 'access_token' ) ;
                             ?>"></div>
-							</div>
-							<?php 
+								</div>
+								<?php 
                         }
                     
                     }
                     
                     ?>
+					</div>
+					<div class="mapster-manual-container">
+						<p class="description"><?php 
+                    echo  __( 'Click below and then press on the map to create a location.', 'mapster-wordpress-maps' ) ;
+                    ?></p>
+						<div>
+							<div id="draw-point" class="button button-primary"><?php 
+                    echo  ( $field['value'] !== '{ "type" : "FeatureCollection", "features" : [] }' ? __( 'Replace', 'mapster-wordpress-maps' ) : __( 'Add', 'mapster-wordpress-maps' ) ) ;
+                    ?> <?php 
+                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
+                    ?></div>
+							<div id="draw-delete" class="button button-secondary"><?php 
+                    echo  __( 'Delete', 'mapster-wordpress-maps' ) ;
+                    ?> <?php 
+                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
+                    ?></div>
+						</div>
+					</div>
 				<?php 
                 }
                 
@@ -506,32 +532,6 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
 				</div>
 				<div>
 					<div class="mapster-map-input-container">
-						<?php 
-                
-                if ( esc_attr( $field['mapster-draw-type-point'] ) == 1 ) {
-                    ?>
-							<div class="acf-label">
-								<label><?php 
-                    echo  __( 'Add a point manually', 'mapster-wordpress-maps' ) ;
-                    ?></label>
-								<p class="description"><?php 
-                    echo  __( 'Click below and then press on the map to create a location.', 'mapster-wordpress-maps' ) ;
-                    ?></p>
-							</div>
-							<div id="draw-point" class="button button-primary"><?php 
-                    echo  ( $field['value'] !== '{ "type" : "FeatureCollection", "features" : [] }' ? __( 'Replace', 'mapster-wordpress-maps' ) : __( 'Add', 'mapster-wordpress-maps' ) ) ;
-                    ?> <?php 
-                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
-                    ?></div>
-							<div id="draw-delete" class="button button-secondary"><?php 
-                    echo  __( 'Delete', 'mapster-wordpress-maps' ) ;
-                    ?> <?php 
-                    echo  __( 'Point', 'mapster-wordpress-maps' ) ;
-                    ?></div>
-						<?php 
-                }
-                
-                ?>
 						<?php 
                 
                 if ( esc_attr( $field['mapster-draw-type-linestring'] ) == 1 ) {
