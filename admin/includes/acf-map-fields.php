@@ -1231,6 +1231,66 @@ array(
 		'ui_off_text' => '',
 	),
 	array(
+		'key' => 'field_62bc7ec257df5',
+		'label' => 'Globe',
+		'name' => 'globe',
+		'type' => 'true_false',
+		'instructions' => 'Turn your Mapbox map into a 3D globe. Available in <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster WP Maps Pro</a>.',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_61636c71d48e1',
+					'operator' => '==',
+					'value' => 'mapbox',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+	),
+	array(
+		'key' => 'field_62bc8179b2085',
+		'label' => 'Globe Background',
+		'name' => 'globe_background',
+		'type' => 'select',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_62bc7ec257df5',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'choices' => array(
+			'transparent' => 'Transparent',
+			'star-fog' => 'Stars & Fog',
+		),
+		'default_value' => 'transparent',
+		'allow_null' => 0,
+		'multiple' => 0,
+		'ui' => 0,
+		'return_format' => 'value',
+		'ajax' => 0,
+		'placeholder' => '',
+	),
+	array(
 		'key' => 'field_6270aedc7a9dc',
 		'label' => 'Projection',
 		'name' => 'projection',
@@ -3258,6 +3318,25 @@ array(
 		'return_format' => 'value',
 		'ajax' => 0,
 		'placeholder' => '',
+	),
+	array(
+		'key' => 'field_62bc82713cfb8',
+		'label' => 'Set on Load',
+		'name' => 'set_on_load',
+		'type' => 'true_false',
+		'instructions' => 'Request permission and set map to user location when the map loads. Available in <a href="https://wpmaps.mapster.me/pro" target="_blank">Pro</a>.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '55',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui' => 1,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
 	),
 ),
 ),
@@ -9144,5 +9223,5 @@ array(
 'description' => '',
 ));
 
-endif;				
+endif;		
 ?>

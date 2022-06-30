@@ -60,7 +60,7 @@ class Mapster_Wordpress_Maps_Public
         wp_enqueue_style( 'dashicons' );
         wp_register_style(
             'mapster_map_mapbox_css',
-            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-2.8.2.css",
+            plugin_dir_url( __FILE__ ) . "../admin/css/vendor/mapbox-gl-2.9.1.css",
             array(),
             $this->version
         );
@@ -216,7 +216,7 @@ class Mapster_Wordpress_Maps_Public
         if ( $map_provider === 'mapbox' ) {
             wp_enqueue_script(
                 'mapster_map_' . $map_provider,
-                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.8.2.js",
+                plugin_dir_url( __FILE__ ) . "../admin/js/vendor/mapbox-gl-2.9.1.js",
                 array( $last_dependency ),
                 $this->version
             );

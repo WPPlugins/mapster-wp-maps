@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 5.0.0
 Tested up to: 6.0
-Stable tag: 1.2.13
+Stable tag: 1.2.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,12 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.14 =
+* Ensure code fields show up in Free version
+* Adding globe view
+* Add geolocation on by default to control
+* Properly render HTML entities in Custom Search Filter
+* Remove marker from Custom Search Filter, add automatic popup open on markers
 = 1.2.13 =
 * Open popup on feature layer on map load
 * Bug related to lines automatically showing dashes

@@ -646,7 +646,12 @@ function dynamic_popup_replace( $data )
     return $data;
 }
 
-function replace_text_with_property_or_acf( $post_id, $properties, $text )
+function replace_text_with_property_or_acf(
+    $post_id,
+    $properties,
+    $acf_properties,
+    $text
+)
 {
     $new_text = $text;
     preg_match_all( '#\\{(.*?)\\}#', $new_text, $matches );
@@ -658,7 +663,7 @@ function replace_text_with_property_or_acf( $post_id, $properties, $text )
             
             if ( strpos( $match, "acf" ) !== false ) {
                 $acf_field_id = str_replace( "acf.", "", $matches[1][$index] );
-                $field_data = get_field( $acf_field_id, $post_id );
+                $field_data = get_this_field( $post_id, $acf_properties, $acf_field_id );
                 if ( $field_data ) {
                     $new_text = str_replace( $match, $field_data, $new_text );
                 }
@@ -668,6 +673,30 @@ function replace_text_with_property_or_acf( $post_id, $properties, $text )
     
     }
     return $new_text;
+}
+
+function get_this_field( $post_id, $acf_properties, $field_id )
+{
+    $field_data = get_field_object( $field_id, $post_id );
+    $field_name = $field_data['name'];
+    return get_property_recursive( $acf_properties, $field_name );
+}
+
+function get_property_recursive( $acf_properties, $field_name )
+{
+    $field_content = "";
+    foreach ( $acf_properties as $property ) {
+        
+        if ( is_object( $property ) ) {
+            $field_content = get_property_recursive( $property, $field_name );
+        } else {
+            if ( $property === $field_name ) {
+                $field_content = $acf_properties[$property];
+            }
+        }
+    
+    }
+    return $field_content;
 }
 
 function mapster_setGroup( $field, $sub_fields, $post_id )

@@ -108,7 +108,7 @@ class Mapster_Wordpress_Maps_Admin
             if ( $map_type && $map_type['map_provider'] == 'mapbox' ) {
                 wp_enqueue_style(
                     'mapster_map_mapbox_css',
-                    plugin_dir_url( __FILE__ ) . "css/vendor/mapbox-gl-2.8.2.css",
+                    plugin_dir_url( __FILE__ ) . "css/vendor/mapbox-gl-2.9.1.css",
                     array(),
                     $this->version
                 );
@@ -214,7 +214,7 @@ class Mapster_Wordpress_Maps_Admin
             if ( $map_type && $map_type['map_provider'] == 'mapbox' ) {
                 wp_enqueue_script(
                     'mapster_map_map_library',
-                    plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-2.8.2.js",
+                    plugin_dir_url( __FILE__ ) . "js/vendor/mapbox-gl-2.9.1.js",
                     array( 'jquery' ),
                     $this->version
                 );
