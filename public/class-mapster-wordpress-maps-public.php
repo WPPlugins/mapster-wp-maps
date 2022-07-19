@@ -48,6 +48,7 @@ class Mapster_Wordpress_Maps_Public
     {
         $this->plugin_name = $plugin_name;
         $this->version = $version;
+        $this->modal_created = false;
     }
     
     /**
@@ -177,14 +178,26 @@ class Mapster_Wordpress_Maps_Public
         // Handle script loading
         $settings_page_id = get_option( 'mapster_settings_page' );
         $access_token = get_field( 'default_access_token', $settings_page_id );
+        $user_submission_template = false;
+        $settings_page_id = get_option( 'mapster_settings_page' );
+        
+        if ( $settings_page_id ) {
+            $user_submission = get_field( 'pro_mwm_user_submission', $settings_page_id );
+            $user_submission_template_id = get_option( 'mapster_user_submission_page_template' );
+            if ( $user_submission ) {
+                $user_submission_template = get_permalink( $user_submission_template_id );
+            }
+        }
+        
         $i8ln = new Mapster_Wordpress_Maps_i18n();
         $injectedParams = array(
-            'strings'             => $i8ln->get_mapster_strings()['admin_js'],
-            'public'              => true,
-            'activated'           => ( mwm_fs()->can_use_premium_code() ? '1' : '0' ),
-            'rest_url'            => get_rest_url(),
-            'directory'           => plugin_dir_url( __FILE__ ),
-            'mapbox_access_token' => $access_token,
+            'strings'                   => $i8ln->get_mapster_strings()['admin_js'],
+            'public'                    => true,
+            'activated'                 => ( mwm_fs()->can_use_premium_code() ? '1' : '0' ),
+            'rest_url'                  => get_rest_url(),
+            'directory'                 => plugin_dir_url( __FILE__ ),
+            'mapbox_access_token'       => $access_token,
+            'user_submission_permalink' => $user_submission_template,
         );
         $map_provider = get_field( 'map_type', $atts['id'] )['map_provider'];
         $model_3d_library = get_field( 'load_3d_model_libraries', $atts['id'] );

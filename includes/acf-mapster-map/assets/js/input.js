@@ -630,7 +630,9 @@
 		} else {
 			var classList = $('body').attr("class").split(/\s+/);
 			var mapsterClass = classList.find(thisClass => thisClass.indexOf('post-type-mapster-wp-') > -1);
-			return mapsterClass.replace('post-type-mapster-wp-', '');
+			var postTypeToReturn = mapsterClass.replace('post-type-mapster-wp-', '');
+			postTypeToReturn = postTypeToReturn === 'user-sub' ? 'location' : postTypeToReturn;
+			return postTypeToReturn;
 		}
 	}
 

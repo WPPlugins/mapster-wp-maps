@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 5.0.0
 Tested up to: 6.0
-Stable tag: 1.2.15
+Stable tag: 1.2.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,10 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.17 =
+* Bug fix layer trigger popup on load
+= 1.2.16 =
+* Revision of user submission
 = 1.2.15 =
 * Geocoder control fix
 = 1.2.14 =

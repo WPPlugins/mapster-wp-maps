@@ -724,6 +724,40 @@ class Mapster_Wordpress_Maps_Admin
             'has_archive'         => false,
             'show_in_menu'        => false,
         ) );
+        $settings_page_id = get_option( 'mapster_settings_page' );
+        
+        if ( $settings_page_id ) {
+            $user_submission = get_field( 'pro_mwm_user_submission', $settings_page_id );
+            if ( $user_submission ) {
+                register_post_type( 'mapster-wp-user-sub', array(
+                    'labels'              => array(
+                    'name'               => $i18n->get_mapster_strings()['admin']['User Submissions'],
+                    'menu_name'          => $i18n->get_mapster_strings()['admin']['User Submissions'],
+                    'singular_name'      => $i18n->get_mapster_strings()['admin']['User Submission'],
+                    'add_new'            => $i18n->get_mapster_strings()['admin']['Add New'],
+                    'add_new_item'       => $i18n->get_mapster_strings()['admin']['Add New User Submission'],
+                    'edit'               => $i18n->get_mapster_strings()['admin']['Edit'],
+                    'edit_item'          => $i18n->get_mapster_strings()['admin']['Edit User Submission'],
+                    'new_item'           => $i18n->get_mapster_strings()['admin']['New User Submission'],
+                    'view'               => $i18n->get_mapster_strings()['admin']['View'],
+                    'view_item'          => $i18n->get_mapster_strings()['admin']['View User Submission'],
+                    'search_items'       => $i18n->get_mapster_strings()['admin']['Search User Submission'],
+                    'not_found'          => $i18n->get_mapster_strings()['admin']['No User Submission found'],
+                    'not_found_in_trash' => $i18n->get_mapster_strings()['admin']['No User Submission found in Trash'],
+                    'parent'             => $i18n->get_mapster_strings()['admin']['Parent User Submission'],
+                ),
+                    'public'              => true,
+                    "publicly_queryable"  => false,
+                    'exclude_from_search' => true,
+                    'show_in_rest'        => false,
+                    'supports'            => array( 'custom-fields' ),
+                    'taxonomies'          => array( 'wp-map-category' ),
+                    'has_archive'         => false,
+                    'show_in_menu'        => 'edit.php?post_type=mapster-wp-map',
+                ) );
+            }
+        }
+        
         $set = get_option( 'post_type_rules_flushed_mapster_wp_maps' );
         
         if ( $set !== true ) {
@@ -1021,6 +1055,25 @@ class Mapster_Wordpress_Maps_Admin
             ?>" href="edit.php?post_type=mapster-wp-popup"><?php 
             echo  $i18n->get_mapster_strings()['admin']['Popup Templates'] ;
             ?></a>
+					<?php 
+            $settings_page_id = get_option( 'mapster_settings_page' );
+            
+            if ( $settings_page_id ) {
+                $user_submission = get_field( 'pro_mwm_user_submission', $settings_page_id );
+                
+                if ( $user_submission ) {
+                    ?>
+								<a class="acf-tab <?php 
+                    echo  ( $current_screen->post_type == 'mapster-wp-user-sub' ? "is-active" : "" ) ;
+                    ?>" href="edit.php?post_type=mapster-wp-user-sub"><?php 
+                    echo  $i18n->get_mapster_strings()['admin']['User Submission'] ;
+                    ?></a>
+							<?php 
+                }
+            
+            }
+            
+            ?>
 					<?php 
             
             if ( mwm_fs()->can_use_premium_code() ) {

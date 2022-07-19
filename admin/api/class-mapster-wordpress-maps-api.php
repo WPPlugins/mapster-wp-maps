@@ -341,6 +341,12 @@ class Mapster_Wordpress_Maps_Admin_API
                 
                 if ( count( $catsArray ) > 0 ) {
                     $args = array(
+                        'post_type'      => array(
+                        'mapster-wp-user-sub',
+                        'mapster-wp-location',
+                        'mapster-wp-polygon',
+                        'mapster-wp-line'
+                    ),
                         'tax_query'      => array( array(
                         "taxonomy"         => "wp-map-category",
                         "field"            => "term_id",
@@ -432,7 +438,7 @@ class Mapster_Wordpress_Maps_Admin_API
                 }
                 
                 
-                if ( $single_feature_post_type === 'mapster-wp-location' ) {
+                if ( $single_feature_post_type === 'mapster-wp-location' || $post['post_type'] == 'mapster-wp-user-sub' ) {
                     array_push( $minimized_location_data, $dataToAdd );
                 } else {
                     
@@ -513,6 +519,12 @@ class Mapster_Wordpress_Maps_Admin_API
                             foreach ( $languages as $language ) {
                                 do_action( 'wpml_switch_language', $language["language_code"] );
                                 $args = array(
+                                    'post_type'      => array(
+                                    'mapster-wp-user-sub',
+                                    'mapster-wp-location',
+                                    'mapster-wp-polygon',
+                                    'mapster-wp-line'
+                                ),
                                     'tax_query'      => array( array(
                                     "taxonomy"         => "wp-map-category",
                                     "field"            => "term_id",
@@ -541,6 +553,12 @@ class Mapster_Wordpress_Maps_Admin_API
                             do_action( 'wpml_switch_language', $current_lang["language_code"] );
                         } else {
                             $args = array(
+                                'post_type'      => array(
+                                'mapster-wp-user-sub',
+                                'mapster-wp-location',
+                                'mapster-wp-polygon',
+                                'mapster-wp-line'
+                            ),
                                 'tax_query'      => array( array(
                                 "taxonomy"         => "wp-map-category",
                                 "field"            => "term_id",
@@ -564,7 +582,7 @@ class Mapster_Wordpress_Maps_Admin_API
                         
                         foreach ( $all_posts as $post ) {
                             
-                            if ( $post['post_type'] == 'mapster-wp-location' ) {
+                            if ( $post['post_type'] == 'mapster-wp-location' || $post['post_type'] == 'mapster-wp-user-sub' ) {
                                 $dataToAdd = mapster_getOnlyValues( $post['post_id'] );
                                 
                                 if ( isset( $dataToAdd['data']['popup_style'] ) ) {
