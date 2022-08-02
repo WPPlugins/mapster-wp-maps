@@ -855,8 +855,11 @@ function mapster_replaceValueOrNot( $template, $data )
     
     if ( mapster_can_be_looped( $data ) ) {
         foreach ( $data as $key => $dataPiece ) {
-            if ( !isset( $toReturn[$key] ) ) {
+            if ( !isset( $toReturn[$key] ) && $dataPiece !== null ) {
                 $toReturn['additional_details'][$key] = $dataPiece;
+            }
+            if ( $key == 'allowed_area' ) {
+                $toReturn[$key] = get_field( 'polygon', $dataPiece );
             }
         }
         $extra_properties = mapster_getPropertyList( $data );

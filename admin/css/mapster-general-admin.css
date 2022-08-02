@@ -59,8 +59,10 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 .acf-field-group[data-name="hover_effects"] .acf-input .acf-fields,
 .acf-field-group[data-name="embed"] .acf-input .acf-fields,
 .acf-field-group[data-name="download_control"] .acf-input .acf-fields,
+.acf-field-group[data-name="custom_html_control"] .acf-input .acf-fields,
 .acf-field-group[data-name="submission"] .acf-input .acf-fields,
 .acf-field-group[data-name="3d_polygon"] .acf-input .acf-fields,
+.acf-field-group[data-name="restricted_movement"] .acf-input .acf-fields,
 .acf-field-group[data-name="3d_model"] .acf-input .acf-fields {
   display : none;
 }

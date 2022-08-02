@@ -294,6 +294,13 @@ class Mapster_Wordpress_Maps_Public
         
         if ( MAPSTER_LOCAL_TESTING ) {
             wp_enqueue_script(
+                $this->plugin_name . "-CustomHTMLControl",
+                plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/CustomHTMLControl.js',
+                array( $last_dependency ),
+                $this->version
+            );
+            $last_dependency = $this->plugin_name . "-CustomHTMLControl";
+            wp_enqueue_script(
                 $this->plugin_name . "-DownloadControl",
                 plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/DownloadControl.js',
                 array( $last_dependency ),

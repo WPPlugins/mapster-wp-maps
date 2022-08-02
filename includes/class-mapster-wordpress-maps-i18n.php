@@ -62,6 +62,17 @@ class Mapster_Wordpress_Maps_i18n {
 				"Back" => __("Back to results", "mapster-wordpress-maps"),
 				"Directions" => __("Get Directions", "mapster-wordpress-maps"),
 				"Hours" => __("Hours of Operation", "mapster-wordpress-maps"),
+				"Submission Add Point" => __("Add Point to Map", "mapster-wordpress-maps"),
+				"Submission Choose How" => __("Choose how to add your point.", "mapster-wordpress-maps"),
+				"Submission Address Search" => __("Address Search", "mapster-wordpress-maps"),
+				"Submission Map Click" => __("Map Click", "mapster-wordpress-maps"),
+				"Submission Search Location" => __("Search for a location", "mapster-wordpress-maps"),
+				"Submission Selection Saved" => __("Your selection is saved.", "mapster-wordpress-maps"),
+				"Submission Selection Error" => __("You selected a point outside the allowed area. Please try again.", "mapster-wordpress-maps"),
+				"Submission Try again" => __("Try again", "mapster-wordpress-maps"),
+				"Submission Confirm" => __("Confirm", "mapster-wordpress-maps"),
+				"Submission Capture" => __("Capture point", "mapster-wordpress-maps"),
+				"Submission Drag Zoom" => __("Drag and zoom map as needed", "mapster-wordpress-maps"),
 			),
 			"settings_js" => array(
 				"Upgrade Message 1" => __(' You may have too large a geoJSON for this importer. Check out <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster Pro</a>.', "mapster-wordpress-maps"),
@@ -95,7 +106,12 @@ class Mapster_Wordpress_Maps_i18n {
 			),
 
 			"submission" => array(
-				"No Permissions" => __("Sorry, you don't have permissions to submit information to the site.", "mapster-wordpress-maps")
+				"Submission No Permissions" => __("Sorry, you don't have permissions to add or edit points.", "mapster-wordpress-maps"),
+				"Submission Change Map Location" => __("Change Map Location", "mapster-wordpress-maps"),
+				"Submission Back" => __("Back to map", "mapster-wordpress-maps"),
+				"Submission Save" => __("Save", "mapster-wordpress-maps"),
+				"Submission Submit" => __("Submit", "mapster-wordpress-maps"),
+				"Submission Thanks" => __("Thanks for your submission.", "mapster-wordpress-maps")
 			),
 
 			"settings" => array(

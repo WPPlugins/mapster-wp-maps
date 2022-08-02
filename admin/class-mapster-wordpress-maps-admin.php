@@ -267,9 +267,15 @@ class Mapster_Wordpress_Maps_Admin
             
             if ( MAPSTER_LOCAL_TESTING ) {
                 wp_enqueue_script(
+                    $this->plugin_name . "-CustomHTMLControl",
+                    plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/CustomHTMLControl.js',
+                    array( $last_dependency ),
+                    $this->version
+                );
+                wp_enqueue_script(
                     $this->plugin_name . "-DownloadControl",
                     plugin_dir_url( __FILE__ ) . '../admin/js/dev/controls/DownloadControl.js',
-                    array( $last_dependency ),
+                    array( $this->plugin_name . '-CustomHTMLControl' ),
                     $this->version
                 );
                 wp_enqueue_script(
@@ -492,7 +498,7 @@ class Mapster_Wordpress_Maps_Admin
         }
         
         
-        if ( $current_screen->id == "edit-mapster-wp-popup" || $current_screen->id == "edit-mapster-wp-map" || $current_screen->id == "edit-mapster-wp-location" || $current_screen->id == "edit-mapster-wp-line" || $current_screen->id == "edit-mapster-wp-polygon" ) {
+        if ( $current_screen->id == "edit-mapster-wp-user-sub" || $current_screen->id == "edit-mapster-wp-popup" || $current_screen->id == "edit-mapster-wp-map" || $current_screen->id == "edit-mapster-wp-location" || $current_screen->id == "edit-mapster-wp-line" || $current_screen->id == "edit-mapster-wp-polygon" ) {
             wp_register_script(
                 $this->plugin_name . '-general',
                 plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-general.js',
@@ -747,12 +753,15 @@ class Mapster_Wordpress_Maps_Admin
                     'parent'             => $i18n->get_mapster_strings()['admin']['Parent User Submission'],
                 ),
                     'public'              => true,
-                    "publicly_queryable"  => false,
+                    "publicly_queryable"  => ( $public_pages['user_submissions'] ? true : false ),
                     'exclude_from_search' => true,
-                    'show_in_rest'        => false,
-                    'supports'            => array( 'custom-fields' ),
+                    'show_in_rest'        => true,
+                    'supports'            => array( 'title', 'custom-fields' ),
                     'taxonomies'          => array( 'wp-map-category' ),
-                    'has_archive'         => false,
+                    'rewrite'             => ( isset( $permalinks['user_submissions'] ) ? array(
+                    'slug' => $permalinks['user_submissions'],
+                ) : array() ),
+                    'has_archive'         => true,
                     'show_in_menu'        => 'edit.php?post_type=mapster-wp-map',
                 ) );
             }
