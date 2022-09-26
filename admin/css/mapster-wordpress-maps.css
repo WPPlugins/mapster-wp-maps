@@ -71,8 +71,12 @@
   margin: 0;
   padding: 0;
 }
+.mapster-category-control input {
+  vertical-align: middle;
+}
 .mapster-category-control label {
   margin-bottom: 0px;
+  vertical-align: middle;
   vertical-align: middle;
 }
 .mapster-category-control > div > ul {
@@ -90,6 +94,7 @@
 .mapster-category-control .mapster-switch {
   position: relative;
   display: inline-block;
+  vertical-align: middle;
   width: 30px;
   height: 15px;
   margin-top: -4px;
@@ -155,6 +160,16 @@
   display: inline-block;
   border-radius: 50%;
   margin-right: 5px;
+  vertical-align: middle;
+}
+
+.mapster-category-control .mapster-icon-swatch {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  margin-right: 5px;
+  margin-left: 5px;
+  vertical-align: middle;
 }
 
 /* list control */

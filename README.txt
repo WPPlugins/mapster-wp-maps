@@ -4,7 +4,7 @@ Donate link: https://wpmaps.mapster.me/
 Tags:  mapbox gl js, maplibre, mapbox, maps, interactive map, real estate, map shortcode, gl js
 Requires at least: 5.0.0
 Tested up to: 6.0
-Stable tag: 1.2.19
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,19 @@ Email us at https://mapster.me, write a [feature request](https://mapster.frill.
 
 == Changelog ==
 
+= 1.2.21 =
+* Improvements to User Submission
+* Expandable map edit screen
+* Download geoJSON edit screen
+* Showing proper labels for complex ACF fields
+* Adding Gutenberg selection block for map
+* Custom Images as base maps
+* Fix to map rotation (bearing)
+= 1.2.20 =
+* Labels on checkboxes for filter
+* Strings for User Submission
+* WPML integration User Submission
+* Editing permissions User Submission
 = 1.2.19 =
 * User Submission popups
 * Adding link to store locator fields

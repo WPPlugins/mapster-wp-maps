@@ -513,7 +513,7 @@ class Mapster_Wordpress_Maps_Admin_API
                         $all_posts = array();
                         $post_ids_added = array();
                         
-                        if ( get_field( 'show_all_languages', $post_id, true ) && is_plugin_active( 'sitepress-multilingual-cms/sitepress.php' ) ) {
+                        if ( get_field( 'submission_administration_show_all_languages_on_one_map', $post_id, true ) && is_plugin_active( 'sitepress-multilingual-cms/sitepress.php' ) ) {
                             $current_lang = apply_filters( 'wpml_current_language', NULL );
                             $languages = apply_filters( 'wpml_active_languages', NULL, 'orderby=id&order=desc' );
                             foreach ( $languages as $language ) {
@@ -676,10 +676,31 @@ function replace_text_with_property_or_acf( $post_id, $properties, $text )
             
             if ( strpos( $match, "acf" ) !== false ) {
                 $acf_field_id = str_replace( "acf.", "", $matches[1][$index] );
-                $field_data = get_field( $acf_field_id, $post_id );
+                $field_data = get_field_object( $acf_field_id, $post_id );
+                
                 if ( $field_data ) {
+                    
+                    if ( isset( $field_data['choices'] ) ) {
+                        
+                        if ( is_array( $field_data['value'] ) ) {
+                            $arranged_values = array();
+                            foreach ( $field_data['value'] as $value ) {
+                                array_push( $arranged_values, $field_data['choices'][$value] );
+                            }
+                            $field_data = implode( ', ', $arranged_values );
+                        } else {
+                            $field_data = $field_data['choices'][$field_data['value']];
+                        }
+                    
+                    } else {
+                        $field_data = $field_data['value'];
+                    }
+                    
                     $new_text = str_replace( $match, $field_data, $new_text );
+                } else {
+                    $new_text = str_replace( $match, "", $new_text );
                 }
+            
             }
         
         }

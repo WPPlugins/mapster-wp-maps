@@ -151,6 +151,7 @@ class Mapster_Wordpress_Maps
         $this->loader->add_action( 'init', $plugin_admin, 'add_mapster_wp_maps_default_options' );
         $this->loader->add_action( 'init', $plugin_admin, 'create_mapster_wp_maps_post_types' );
         $this->loader->add_action( 'init', $plugin_admin, 'mapster_add_default_popups' );
+        $this->loader->add_action( 'init', $plugin_admin, 'load_mapster_map_block' );
         $this->loader->add_action( 'add_meta_boxes', $plugin_admin, 'add_mapster_wp_map_metabox' );
         $this->loader->add_filter( 'manage_mapster-wp-map_posts_columns', $plugin_admin, 'set_custom_mapster_map_column' );
         $this->loader->add_action(

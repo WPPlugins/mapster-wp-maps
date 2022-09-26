@@ -192,8 +192,9 @@ class Mapster_Wordpress_Maps_Admin
         wp_register_script(
             'mapster_map_tutorial',
             plugin_dir_url( __FILE__ ) . "js/mapster-wordpress-maps-tutorial.js",
-            array( 'jquery', 'wp-pointer' ),
-            $this->version
+            array( 'quicktags', 'wp-pointer' ),
+            $this->version,
+            true
         );
         wp_localize_script( 'mapster_map_tutorial', 'mapster_tutorial', array(
             'tutorial' => get_option( 'mapster_tutorial' ),
@@ -389,7 +390,7 @@ class Mapster_Wordpress_Maps_Admin
                 );
                 $last_dependency = $this->plugin_name . "-main-js";
                 
-                if ( $map_type['map_provider'] == 'google-maps' ) {
+                if ( $map_type && $map_type['map_provider'] == 'google-maps' ) {
                     wp_enqueue_script(
                         $this->plugin_name . "-google-clustering",
                         plugin_dir_url( __FILE__ ) . '../admin/js/vendor/google-maps-clustering.js',
@@ -446,9 +447,15 @@ class Mapster_Wordpress_Maps_Admin
                 $this->version
             );
             wp_enqueue_script(
+                "mapster_csvtojson",
+                plugin_dir_url( __FILE__ ) . '../admin/js/vendor/csvtojson.min.js',
+                array( 'mapster_turf' ),
+                $this->version
+            );
+            wp_enqueue_script(
                 "mapster_togeojson",
                 plugin_dir_url( __FILE__ ) . '../admin/js/vendor/togeojson.js',
-                array( 'mapster_turf' ),
+                array( 'mapster_csvtojson' ),
                 $this->version
             );
             wp_enqueue_script(
@@ -502,7 +509,7 @@ class Mapster_Wordpress_Maps_Admin
             wp_register_script(
                 $this->plugin_name . '-general',
                 plugin_dir_url( __FILE__ ) . '/js/mapster-wordpress-maps-general.js',
-                array( 'jquery' ),
+                array( 'quicktags' ),
                 $this->version,
                 true
             );
@@ -984,6 +991,55 @@ class Mapster_Wordpress_Maps_Admin
             include 'partials/mapster-wordpress-maps-settings-page.php';
         }
         );
+    }
+    
+    /**
+     * Create custom select block for Gutenberg
+     *
+     * @since    1.0.0
+     */
+    public function load_mapster_map_block()
+    {
+        wp_register_script(
+            'mapster-select-map-block',
+            plugin_dir_url( __FILE__ ) . 'js/blocks/mapster-select-map-block.js',
+            array( 'wp-blocks', 'wp-editor' ),
+            true
+        );
+        register_block_type( 'mapster/mapster-select-map-block', [
+            'editor_script'   => 'mapster-select-map-block',
+            'render_callback' => 'render_mapster_select_map_block',
+        ] );
+        function render_mapster_select_map_block( $attr, $content )
+        {
+            
+            if ( !isset( $attr["map_id"] ) ) {
+                return "<p>Please select a map in the Wordpress editor.</p>";
+            } else {
+                $output_shortcode = do_shortcode( '[mapster_wp_map id="' . $attr["map_id"] . '"]' );
+                return $output_shortcode;
+            }
+        
+        }
+        
+        // wp_register_script(
+        // 	'mapster-create-map-block',
+        // 	plugin_dir_url(__FILE__) . 'js/blocks/mapster-create-map-block.js',
+        // 	array('wp-blocks','wp-editor'),
+        // 	true
+        // );
+        // register_block_type('mapster/mapster-create-map-block', [
+        // 	'editor_script' => 'mapster-create-map-block',
+        // 	'render_callback' => 'render_mapster_create_map_block'
+        // ]);
+        // function render_mapster_select_map_block($attr, $content) {
+        // 	if(!isset($attr["map_id"])) {
+        // 		return "<p>Please select a map in the Wordpress editor.</p>";
+        // 	} else {
+        // 		$output_shortcode = do_shortcode( '[mapster_wp_map id="' . $attr["map_id"] . '"]' );
+        // 		return $output_shortcode;
+        // 	}
+        // }
     }
     
     /**

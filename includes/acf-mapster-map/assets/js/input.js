@@ -45,6 +45,8 @@
 		newMap.on('load', () => {
 			newMap.resize();
 
+			generateStyle(); // For loading a base image
+
 			if(getGeoJSON().features.length > 0) {
 				var bbox = turf.bbox(getGeoJSON());
 				newMap.fitBounds(bbox, { padding : 20, maxZoom : 13, duration: 0 });
@@ -348,6 +350,7 @@
 		fieldSelector = $field;
 
 		map = initializeMap(getFieldElement().attr('id'));
+		miniButtonFunctions();
 		initializeDraw();
 		initializeGeoJSON();
 		setValueChangeListeners();
@@ -698,6 +701,42 @@
 	      }
 	    }
 	  }
+	}
+
+	function miniButtonFunctions() {
+		jQuery(document).on('click', '.mapster-edit-full-width', () => {
+			if(jQuery('.mapster-map-container').css('display') === 'flex') {
+				jQuery('.mapster-map-container').css('display', 'block');
+				jQuery('.mapster-map-container > div').css('width', '100%')
+				jQuery('.mapster-map-container > div').css('marginBottom', '15px');
+				jQuery('.mapster-edit-full-width').text('Collapse Map');
+				map.resize();
+			} else {
+				jQuery('.mapster-map-container').css('display', 'flex');
+				jQuery('.mapster-map-container > div').css('width', '50%')
+				jQuery('.mapster-map-container > div').css('marginBottom', '0px');
+				jQuery('.mapster-edit-full-width').text('Expand Map');
+				map.resize();
+			}
+		});
+
+		jQuery(document).on('click', '.mapster-download-geojson', () => {
+	    var downloadLink = document.createElement("a");
+	    var blob = new Blob(["\ufeff", JSON.stringify(getGeoJSON())]);
+	    var url = URL.createObjectURL(blob);
+	    downloadLink.href = url;
+	    downloadLink.download = "geojson-download.json";  //Name the file here
+	    document.getElementById('acf-group_616379566202f').appendChild(downloadLink);
+	    downloadLink.click();
+	    document.getElementById('acf-group_616379566202f').removeChild(downloadLink);
+		});
+
+		jQuery(document).on('click', '.mapster-image-base', () => {
+			
+	}
+
+	function generateStyle() {
+		
 	}
 
 	function setGeocoder() {

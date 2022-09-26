@@ -183,10 +183,23 @@ class Mapster_Wordpress_Maps_Public
         
         if ( $settings_page_id ) {
             $user_submission = get_field( 'pro_mwm_user_submission', $settings_page_id );
-            $user_submission_template_id = get_option( 'mapster_user_submission_page_template' );
+            
             if ( $user_submission ) {
-                $user_submission_template = get_permalink( $user_submission_template_id );
+                $query = new WP_Query( array(
+                    'posts_per_page' => 1,
+                    'post_type'      => 'page',
+                    'meta_key'       => '_wp_page_template',
+                    'meta_value'     => 'mapster-submission-template.php',
+                ) );
+                
+                if ( $query->have_posts() ) {
+                    $query->the_post();
+                    $user_submission_template = get_permalink( get_the_ID() );
+                }
+                
+                wp_reset_postdata();
             }
+        
         }
         
         $i8ln = new Mapster_Wordpress_Maps_i18n();
@@ -215,13 +228,14 @@ class Mapster_Wordpress_Maps_Public
         }
         $last_dependency = 'jquery';
         
-        if ( $map_provider === 'maplibre' ) {
+        if ( $map_provider === 'maplibre' || $map_provider === 'custom-image' ) {
             wp_enqueue_script(
                 'mapster_map_' . $map_provider,
                 plugin_dir_url( __FILE__ ) . "../admin/js/vendor/maplibre-1.15.2.js",
                 array( $last_dependency ),
                 $this->version
             );
+            wp_enqueue_style( "mapster_map_maplibre_css" );
             $last_dependency = 'mapster_map_' . $map_provider;
         }
         
@@ -233,6 +247,7 @@ class Mapster_Wordpress_Maps_Public
                 array( $last_dependency ),
                 $this->version
             );
+            wp_enqueue_style( "mapster_map_" . $map_provider . "_css" );
             $last_dependency = 'mapster_map_' . $map_provider;
         }
         
@@ -245,6 +260,7 @@ class Mapster_Wordpress_Maps_Public
                 array( $last_dependency ),
                 $this->version
             );
+            wp_enqueue_style( "mapster_map_" . $map_provider . "_css" );
             $last_dependency = 'mapster_map_' . $map_provider;
         }
         
@@ -473,7 +489,6 @@ class Mapster_Wordpress_Maps_Public
             wp_enqueue_script( $this->plugin_name . "-google" );
         }
         wp_enqueue_script( $this->plugin_name );
-        wp_enqueue_style( "mapster_map_" . $map_provider . "_css" );
         wp_enqueue_style( $this->plugin_name );
         wp_enqueue_style( "mapster_map_public_css" );
         $single_feature_id = "";

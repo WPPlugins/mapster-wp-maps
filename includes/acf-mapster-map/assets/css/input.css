@@ -32,6 +32,14 @@
   margin-bottom: 10px;
   width: 90%;
 }
+.mapster-map-container .mapster-mini-buttons {
+  float: right;
+  font-size: 10px;
+  margin-left: 5px;
+  border: thin solid #ccc;
+  padding: 2px 3px;
+  cursor: pointer;
+}
 
 #draw-single-polygon, #draw-single-line {
   display : none;

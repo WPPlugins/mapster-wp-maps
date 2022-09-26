@@ -61,18 +61,7 @@ class Mapster_Wordpress_Maps_i18n {
 				"Kilometers" => __("km", "mapster-wordpress-maps"),
 				"Back" => __("Back to results", "mapster-wordpress-maps"),
 				"Directions" => __("Get Directions", "mapster-wordpress-maps"),
-				"Hours" => __("Hours of Operation", "mapster-wordpress-maps"),
-				"Submission Add Point" => __("Add Point to Map", "mapster-wordpress-maps"),
-				"Submission Choose How" => __("Choose how to add your point.", "mapster-wordpress-maps"),
-				"Submission Address Search" => __("Address Search", "mapster-wordpress-maps"),
-				"Submission Map Click" => __("Map Click", "mapster-wordpress-maps"),
-				"Submission Search Location" => __("Search for a location", "mapster-wordpress-maps"),
-				"Submission Selection Saved" => __("Your selection is saved.", "mapster-wordpress-maps"),
-				"Submission Selection Error" => __("You selected a point outside the allowed area. Please try again.", "mapster-wordpress-maps"),
-				"Submission Try again" => __("Try again", "mapster-wordpress-maps"),
-				"Submission Confirm" => __("Confirm", "mapster-wordpress-maps"),
-				"Submission Capture" => __("Capture point", "mapster-wordpress-maps"),
-				"Submission Drag Zoom" => __("Drag and zoom map as needed", "mapster-wordpress-maps"),
+				"Hours" => __("Hours of Operation", "mapster-wordpress-maps")
 			),
 			"settings_js" => array(
 				"Upgrade Message 1" => __(' You may have too large a geoJSON for this importer. Check out <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster Pro</a>.', "mapster-wordpress-maps"),
@@ -103,15 +92,6 @@ class Mapster_Wordpress_Maps_i18n {
 				"Button Template" => __('Template', "mapster-wordpress-maps"),
 				"Button Properties" => __('Properties', "mapster-wordpress-maps"),
 				"Button Popup" => __('Popup', "mapster-wordpress-maps")
-			),
-
-			"submission" => array(
-				"Submission No Permissions" => __("Sorry, you don't have permissions to add or edit points.", "mapster-wordpress-maps"),
-				"Submission Change Map Location" => __("Change Map Location", "mapster-wordpress-maps"),
-				"Submission Back" => __("Back to map", "mapster-wordpress-maps"),
-				"Submission Save" => __("Save", "mapster-wordpress-maps"),
-				"Submission Submit" => __("Submit", "mapster-wordpress-maps"),
-				"Submission Thanks" => __("Thanks for your submission.", "mapster-wordpress-maps")
 			),
 
 			"settings" => array(
@@ -164,6 +144,13 @@ class Mapster_Wordpress_Maps_i18n {
 				"Migration Description" => __('Your best bet for migrating your Mapster WP Maps to another Wordpress installation is to follow <a href="https://wpmaps-docs.mapster.me/fundamentals/global-settings/migration" target="_blank">our guide here</a>. If you want to export and import this settings page and your preset options, you can use the exporter below as well. This settings exporter is only available in <a href="https://wpmaps.mapster.me/pro" target="_blank">Mapster WP Maps Pro</a>.', "mapster-wordpress-maps"),
 				"Migration Button Export" => __('Export Mapster WP Maps Settings', "mapster-wordpress-maps"),
 				"Migration Button Import" => __('Import Mapster WP Maps Settings', "mapster-wordpress-maps"),
+
+				"Spreadsheet Button" => __('From Spreadsheet', "mapster-wordpress-maps"),
+				"Spreadsheet Description" => __('Here you can import points from a Google Sheet or other online CSV format. You can also choose to regularly update points from this spreadsheet by checking the box and entering how often you would like the update to run. Points will be replaced based on a unique ID.<br /><br />See EXAMPLE for an example of how the spreadsheet or CSV should be formatted. <strong>This feature is only available in Mapster Pro.</strong>', "mapster-wordpress-maps"),
+				"Spreadsheet Google Sheet Instructions" => __('To get the URL from your Google Sheet, you must go to File > Share > Publish to Web. Select "Comma-separate values (CSV)" from the dropdown under "Link" (by default, this says "Web Page"). Press Publish and you will recieve a URL.
+', "mapster-wordpress-maps"),
+				"Spreadsheet CSV" => __('Enter CSV URL', "mapster-wordpress-maps"),
+				"Spreadsheet Verify" => __('Verify Spreadsheet', "mapster-wordpress-maps"),
 
 				"Import Data Modal GL JS Button" => __('WP GL JS Maps Import', "mapster-wordpress-maps"),
 				"Import Data Modal GL JS Description" => __('This makes it easy (hopefully) to switch from our old Mapbox plugin to this new one. Export from your old map and import here. All your features will be added with their old styling included, then you will just need to go and create a new Map, and add your old features to it again. <a href="https://wpmaps.mapster.me/documentation" target="_blank">See our documentation for step-by-step instructions</a>.', "mapster-wordpress-maps"),

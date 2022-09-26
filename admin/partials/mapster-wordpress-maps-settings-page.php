@@ -49,6 +49,9 @@ $MWM_Admin_Settings->mapster_output_geo_file_importer_parent();
 $MWM_Admin_Settings->mapster_output_gl_js_importer_parent();
 ?>
 					<?php 
+$MWM_Admin_Settings->mapster_output_spreadsheet_parent();
+?>
+					<?php 
 $MWM_Admin_Settings->mapster_output_migration_parent();
 ?>
 				</div>

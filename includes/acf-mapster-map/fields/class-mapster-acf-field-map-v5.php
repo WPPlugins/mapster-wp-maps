@@ -189,6 +189,15 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                 echo  esc_attr( $field['mapster-draw-type-multiple'] ) ;
                 ?>"
 					></div>
+					<div class="mapster-mini-buttons mapster-edit-full-width"><?php 
+                echo  __( 'Expand Map', 'mapster-wordpress-maps' ) ;
+                ?></div>
+					<div class="mapster-mini-buttons mapster-download-geojson"><?php 
+                echo  __( 'Download GeoJSON', 'mapster-wordpress-maps' ) ;
+                ?></div>
+					<div class="mapster-mini-buttons mapster-image-base"><?php 
+                echo  __( 'Use image as map base', 'mapster-wordpress-maps' ) ;
+                ?></div>
 				</div>
 				<div>
 					<div class="mapster-map-input-container">
@@ -631,6 +640,7 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                 
                 if ( !$current_screen || $current_screen->id !== "mapster-wp-map" ) {
                     // register & include JS
+                    wp_enqueue_media();
                     wp_enqueue_script(
                         'mapster_map_field_turf_js',
                         "{$url}assets/js/turf.js",

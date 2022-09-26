@@ -261,6 +261,8 @@ class MWM_Settings_Importer {
   uploadMapster(e) {}
   importMapster() {}
 
+  verifyCSV() {}
+
   init() {
     let that = this;
     that.setUpgradeMessage();
@@ -295,6 +297,10 @@ class MWM_Settings_Importer {
     })
     jQuery(document).on('click', '#update-tileset-source-button', function() {
       that.updateTileset();
+    })
+
+    jQuery(document).on('click', '#mapster-csv-verify', function() {
+      that.verifyCSV();
     })
 
     jQuery(document).on('click', '.nav-tab', function() {
