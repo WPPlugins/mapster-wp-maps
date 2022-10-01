@@ -733,6 +733,7 @@
 
 		jQuery(document).on('click', '.mapster-image-base', () => {
 			
+		});
 	}
 
 	function generateStyle() {
