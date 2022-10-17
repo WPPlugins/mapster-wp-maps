@@ -91,24 +91,95 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 }
 
 /* Menu bar */
-.acf-admin-toolbar {
+.mapster-admin-toolbar {
+  background: #fff;
+  border-bottom: 1px solid #ccd0d4;
+  padding-top: 10px;
+}
+.mapster-admin-toolbar h2 {
+  font-size: 14px;
+  line-height: 2.5714285714;
+  display: inline-block;
+  padding: 5px 0;
+  margin: 0 10px 0 0;
+}
+.mapster-admin-toolbar h2 i {
+  vertical-align: middle;
+  color: #babbbc;
+}
+.mapster-admin-toolbar .acf-tab {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 2.5714285714;
+  padding: 5px;
+  margin: 0 5px;
+  text-decoration: none;
+  color: inherit;
+}
+.mapster-admin-toolbar .acf-tab.is-active {
+  border-bottom: #0071a4 solid 3px;
+  padding-bottom: 10px;
+}
+.mapster-admin-toolbar .acf-tab:hover {
+  color: #00a0d2;
+}
+.mapster-admin-toolbar .acf-tab:focus {
+  box-shadow: none;
+}
+.mapster-admin-toolbar a.btn-upgrade {
+  display: inline-flex;
+  background: #dee3ff;
+  border: 1px solid #c6d3f8;
+  box-sizing: border-box;
+  border-radius: 0.25rem;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-top: -6px;
+  margin-left: 20px;
+  text-decoration: none;
+}
+.mapster-admin-toolbar a.btn-upgrade:hover {
+  background: #d1ddff;
+  border-color: #b9caf9;
+}
+.mapster-admin-toolbar a.btn-upgrade p {
+  font-family: system-ui;
+  font-weight: 600;
+  letter-spacing: 0.2;
+  line-height: 1;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  color: #425fdd;
+  margin-left: 0.65rem;
+}
+#wpcontent .mapster-admin-toolbar {
+  margin-left: -20px;
+  padding-left: 20px;
+}
+@media screen and (max-width: 600px) {
+  .mapster-admin-toolbar {
+    display: none;
+  }
+}
+.mapster-admin-toolbar {
 	background: #fff;
 	border-bottom: 1px solid #ccd0d4;
 	padding-top: 10px;
 }
 
-.acf-admin-toolbar h2 {
+.mapster-admin-toolbar h2 {
 	font-size: 14px;
 	line-height: 1.9;
 	display: inline-block;
 	padding: 5px 0;
 	margin: 0 10px 0 0;
 }
-.acf-admin-toolbar h2 i {
+.mapster-admin-toolbar h2 i {
 	vertical-align: middle;
 	color: #babbbc;
 }
-.acf-admin-toolbar .acf-tab {
+.mapster-admin-toolbar .acf-tab {
 	display: inline-block;
 	font-size: 14px;
 	line-height: 1.9;
@@ -117,20 +188,20 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 	text-decoration: none;
 	color: inherit;
 }
-.acf-admin-toolbar .acf-tab.is-active {
+.mapster-admin-toolbar .acf-tab.is-active {
   border-bottom: #0071a4 solid 3px;
   padding-bottom: 10px;
 }
-.acf-admin-toolbar .acf-tab:hover {
+.mapster-admin-toolbar .acf-tab:hover {
   border-bottom: #0071a4 solid 3px;
   padding-bottom: 10px;
 }
-.acf-admin-toolbar .acf-tab:focus {
+.mapster-admin-toolbar .acf-tab:focus {
   border-bottom: #0071a4 solid 3px;
   padding-bottom: 10px;
 }
 
-.acf-admin-toolbar a.btn-upgrade {
+.mapster-admin-toolbar a.btn-upgrade {
 	display: inline-flex;
 	background: #dee3ff;
 	border: 1px solid #c6d3f8;
@@ -144,12 +215,12 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 	text-decoration: none;
 }
 
-.acf-admin-toolbar a.btn-upgrade:hover {
+.mapster-admin-toolbar a.btn-upgrade:hover {
 	background: #d1ddff;
 	border-color: #b9caf9;
 }
 
-.acf-admin-toolbar p {
+.mapster-admin-toolbar p {
 	font-family: system-ui;
 	font-weight: 600;
 	letter-spacing: 0.2;
@@ -160,10 +231,9 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 	margin-left: 0.65rem;
 }
 
-#wpcontent .acf-admin-toolbar {
+#wpcontent .mapster-admin-toolbar {
 	margin-left: -20px;
 	padding-left: 20px;
 }
-
 
 

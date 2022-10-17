@@ -20,7 +20,7 @@
         $value = $field['value'];
         $key = $field['key'];
         $edit_model = (!empty($field['edit_modal']))? esc_attr($field['edit_modal']):'Default';
-    } else if( ACF_VERSION >= 5 and ACF_VERSION < 6 ){
+    } else if( ACF_VERSION >= 5){
         $fieldname = $field['_name'];
         $value = $field['value'];
         $key = $field['key'];
@@ -30,9 +30,17 @@
         $images_limit = (!empty($field['fields[' . $fieldname]['images_limit']))? esc_attr($field['fields[' . $fieldname]['images_limit']):null;
         $replace_textarea_editor = (!empty($field['fields[' . $fieldname]['replace_caption_tinymce']))? esc_attr($field['fields[' . $fieldname]['replace_caption_tinymce']):null;
     }
+    if(empty($value)) {
+      $value = get_field($field['_name'], $post->ID);
+    }
 
-    if( empty($value) ){
-       $value = get_field($field['_name'], $post->ID);
+    if($pagenow == 'profile.php'){
+        $value = get_user_meta(get_current_user_id(), $fieldname);
+        if(is_array($value) && !empty($value[0])){
+            $value = $value[0];
+        } else {
+            $value = null;
+        }
     }
 ?>
 <div class="acf-photo-gallery-group-<?php echo esc_attr($key); ?>">

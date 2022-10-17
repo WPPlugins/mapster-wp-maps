@@ -1091,7 +1091,7 @@ class Mapster_Wordpress_Maps_Admin
         
         if ( strpos( $current_screen->id, "mapster" ) !== false || strpos( $current_screen->post_type, "mapster" ) !== false ) {
             ?>
-				<div class="acf-admin-toolbar">
+				<div class="mapster-admin-toolbar">
 					<h2><i class="acf-tab-icon dashicons dashicons-location-alt"></i> <?php 
             echo  $i18n->get_mapster_strings()['admin']['Top Menu Header'] ;
             ?></h2>
