@@ -81,6 +81,8 @@ body .acf-field.acf-field-62832f86ed5ce .acf-label {
 .acf-field[data-name="base_image"],
 .acf-field[data-name="show_all_languages"],
 .acf-field[data-name="use_custom_html"] .acf-input,
+.acf-field[data-name="add_mobile_breakpoints"] .acf-input,
+.acf-field[data-name="breakpoints"],
 .acf-field[data-name="html_editor"],
 .acf-field[data-name="3d_polygon"] .acf-field[data-name="base"],
 .acf-field[data-name="3d_polygon"] .acf-field[data-name="height"],

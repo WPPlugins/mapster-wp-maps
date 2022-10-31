@@ -927,6 +927,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -1711,6 +1712,272 @@ array(
 		'return_format' => 'value',
 		'ajax' => 0,
 		'placeholder' => '',
+	),
+	array(
+		'key' => 'field_6351ba83249f7',
+		'label' => 'Add Mobile Breakpoints',
+		'name' => 'add_mobile_breakpoints',
+		'type' => 'true_false',
+		'instructions' => 'Add different height or width values at two additional breakpoints. Available in Pro.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'message' => '',
+		'default_value' => 0,
+		'ui_on_text' => '',
+		'ui_off_text' => '',
+		'ui' => 1,
+	),
+	array(
+		'key' => 'field_6351bad694e35',
+		'label' => 'Breakpoints',
+		'name' => 'breakpoints',
+		'type' => 'group',
+		'instructions' => '',
+		'required' => 0,
+		'conditional_logic' => array(
+			array(
+				array(
+					'field' => 'field_6351ba83249f7',
+					'operator' => '==',
+					'value' => '1',
+				),
+			),
+		),
+		'wrapper' => array(
+			'width' => '70',
+			'class' => '',
+			'id' => '',
+		),
+		'layout' => 'block',
+		'sub_fields' => array(
+			array(
+				'key' => 'field_6351baf294e36',
+				'label' => 'Breakpoint 1',
+				'name' => 'breakpoint_1',
+				'type' => 'number',
+				'instructions' => 'Enter the breakpoint value (1024px for tablet is default)',
+				'required' => 1,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => 1024,
+				'min' => '',
+				'max' => '',
+				'placeholder' => '',
+				'step' => 1,
+				'prepend' => '',
+				'append' => 'px',
+			),
+			array(
+				'key' => 'field_6351bb3b94e37',
+				'label' => 'Breakpoint 1 Map Width',
+				'name' => 'breakpoint_1_map_width',
+				'type' => 'text',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '70',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'maxlength' => '',
+				'placeholder' => '',
+				'prepend' => '',
+				'append' => '',
+			),
+			array(
+				'key' => 'field_6351bb7094e39',
+				'label' => 'Width Units',
+				'name' => 'breakpoint_1_map_width_units',
+				'type' => 'select',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '30',
+					'class' => '',
+					'id' => '',
+				),
+				'choices' => array(
+					'px' => 'px',
+					'%' => '%',
+				),
+				'default_value' => '%',
+				'return_format' => 'value',
+				'multiple' => 0,
+				'allow_null' => 0,
+				'ui' => 0,
+				'ajax' => 0,
+				'placeholder' => '',
+			),
+			array(
+				'key' => 'field_6351bb4694e38',
+				'label' => 'Breakpoint 1 Map Height',
+				'name' => 'breakpoint_1_map_height',
+				'type' => 'number',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '70',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'min' => '',
+				'max' => '',
+				'placeholder' => '',
+				'step' => '',
+				'prepend' => '',
+				'append' => '',
+			),
+			array(
+				'key' => 'field_6351bb9f94e3a',
+				'label' => 'Height Units',
+				'name' => 'breakpoint_1_map_height_units',
+				'type' => 'select',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '30',
+					'class' => '',
+					'id' => '',
+				),
+				'choices' => array(
+					'px' => 'px',
+					'%' => '%',
+				),
+				'default_value' => 'px',
+				'return_format' => 'value',
+				'multiple' => 0,
+				'allow_null' => 0,
+				'ui' => 0,
+				'ajax' => 0,
+				'placeholder' => '',
+			),
+			array(
+				'key' => 'field_6351be7a7e433',
+				'label' => 'Breakpoint 2',
+				'name' => 'breakpoint_2',
+				'type' => 'number',
+				'instructions' => 'Enter the breakpoint value (428px for mobile is default)',
+				'required' => 1,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => 428,
+				'min' => '',
+				'max' => '',
+				'placeholder' => '',
+				'step' => 1,
+				'prepend' => '',
+				'append' => 'px',
+			),
+			array(
+				'key' => 'field_6351be887e434',
+				'label' => 'Breakpoint 2 Map Width',
+				'name' => 'breakpoint_2_map_width',
+				'type' => 'text',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '70',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'maxlength' => '',
+				'placeholder' => '',
+				'prepend' => '',
+				'append' => '',
+			),
+			array(
+				'key' => 'field_6351bea67e435',
+				'label' => 'Width Units',
+				'name' => 'breakpoint_2_map_width_units',
+				'type' => 'select',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '30',
+					'class' => '',
+					'id' => '',
+				),
+				'choices' => array(
+					'px' => 'px',
+					'%' => '%',
+				),
+				'default_value' => '%',
+				'return_format' => 'value',
+				'multiple' => 0,
+				'allow_null' => 0,
+				'ui' => 0,
+				'ajax' => 0,
+				'placeholder' => '',
+			),
+			array(
+				'key' => 'field_6351bead7e436',
+				'label' => 'Breakpoint 2 Map Height',
+				'name' => 'breakpoint_2_map_height',
+				'type' => 'number',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '70',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'min' => '',
+				'max' => '',
+				'placeholder' => '',
+				'step' => '',
+				'prepend' => '',
+				'append' => '',
+			),
+			array(
+				'key' => 'field_6351beb47e437',
+				'label' => 'Height Units',
+				'name' => 'breakpoint_2_map_height_units',
+				'type' => 'select',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '30',
+					'class' => '',
+					'id' => '',
+				),
+				'choices' => array(
+					'px' => 'px',
+					'%' => '%',
+				),
+				'default_value' => 'px',
+				'return_format' => 'value',
+				'multiple' => 0,
+				'allow_null' => 0,
+				'ui' => 0,
+				'ajax' => 0,
+				'placeholder' => '',
+			),
+		),
 	),
 	array(
 		'key' => 'field_61a4300dd751a',
@@ -5998,6 +6265,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => 0,
 ));
 
 acf_add_local_field_group(array(
@@ -6063,6 +6331,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -6389,6 +6658,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -7758,6 +8028,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -8176,6 +8447,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -8219,6 +8491,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -8764,6 +9037,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -9469,6 +9743,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
 acf_add_local_field_group(array(
@@ -10119,7 +10394,8 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
+'show_in_rest' => false,
 ));
 
-endif;			
+endif;
 ?>
