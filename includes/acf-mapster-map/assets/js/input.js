@@ -14,7 +14,7 @@
 			center = $('.mapster-front-submission-options').data('center');
 			zoom = $('.mapster-front-submission-options').data('zoom');
 		}
-		let newMap = new maplibregl.Map({
+		let mapInit = {
 			container: id,
 			style: {
 				'version': 8,
@@ -41,7 +41,9 @@
 			},
 			center: center,
 			zoom: zoom
-		});
+		}
+		
+		let newMap = new maplibregl.Map(mapInit);
 		newMap.on('load', () => {
 			newMap.resize();
 
@@ -697,7 +699,19 @@
 						window.alert("Please double-check that your geoJSON has the right geometry type for this post.")
 					}
 	      } else {
-	        window.alert('GeoJSON error: ' + JSON.stringify(errors));
+					console.log(file.features)
+					var feature = file.features.find(feature => $('#mapster-map-upload').data('type').indexOf(feature.geometry.type) > -1);
+					if(feature) {
+	        	if(window.confirm("There was an error with your upload: " + JSON.stringify(errors) + ". Are you sure you want to upload this geoJSON? It will overwrite all existing features.")) {
+							if(!feature.id) {
+								feature.id = parseInt(Math.random() * Math.random() * 10000000);
+							}
+							var newGeoJSON = { type : "FeatureCollection", features : [feature]}
+							setGeoJSON(newGeoJSON)
+						}
+					} else {
+	        	window.alert('GeoJSON error: ' + JSON.stringify(errors));
+					}
 	      }
 	    }
 	  }

@@ -672,12 +672,20 @@ if ( !class_exists( 'mapster_acf_field_map' ) ) {
                         $version
                     );
                     $last_enqueue = 'mapster_map_field_mapbox_draw_js';
-                    wp_enqueue_script(
+                    $settings_page_id = get_option( 'mapster_settings_page' );
+                    $access_token = get_field( 'default_access_token', $settings_page_id );
+                    $editing_map_style = get_field( 'pro_editing_map_style', $settings_page_id );
+                    wp_register_script(
                         'mapster_mapbox_field_js',
                         "{$url}assets/js/input.js",
                         array( $last_enqueue ),
                         $version
                     );
+                    wp_localize_script( 'mapster_mapbox_field_js', 'mapster_editor', array(
+                        'access_token'      => $access_token,
+                        'editing_map_style' => $editing_map_style,
+                    ) );
+                    wp_enqueue_script( 'mapster_mapbox_field_js' );
                     // register & include CSS
                     wp_enqueue_style(
                         'mapster_map_field_maplibre_css',

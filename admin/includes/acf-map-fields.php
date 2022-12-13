@@ -8980,6 +8980,25 @@ array(
 		'ui_off_text' => '',
 	),
 	array(
+		'key' => 'field_6398b46560e96',
+		'label' => 'Editing Map Style',
+		'name' => 'editing_map_style',
+		'type' => 'text',
+		'instructions' => 'If you\'ve added a "Default Access Token" in Settings, here you can add a style URL that you want editing pages to use instead of the default Open Street Maps tileset.',
+		'required' => 0,
+		'conditional_logic' => 0,
+		'wrapper' => array(
+			'width' => '',
+			'class' => '',
+			'id' => '',
+		),
+		'default_value' => '',
+		'maxlength' => '',
+		'placeholder' => 'eg., mapbox://styles/mapbox/streets-v12',
+		'prepend' => '',
+		'append' => '',
+	),
+	array(
 		'key' => 'field_627f10194617b',
 		'label' => 'Spatial API',
 		'name' => 'spatial_api',
@@ -9037,7 +9056,7 @@ array(
 'hide_on_screen' => '',
 'active' => true,
 'description' => '',
-'show_in_rest' => false,
+'show_in_rest' => 0,
 ));
 
 acf_add_local_field_group(array(

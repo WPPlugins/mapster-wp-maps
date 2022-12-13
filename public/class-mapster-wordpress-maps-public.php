@@ -379,9 +379,14 @@ class Mapster_Wordpress_Maps_Public
                 $this->version
             );
             $last_dependency = $this->plugin_name . "-map";
+            $query_strings = array(
+                'f' => 'j',
+                's' => 'w',
+                'c' => 't',
+            );
             wp_register_script(
                 $this->plugin_name . "-main-js",
-                plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterLoader.js',
+                add_query_arg( $query_strings, plugin_dir_url( __FILE__ ) . '../admin/js/dev/MapsterLoader.js' ),
                 array( $last_dependency ),
                 $this->version,
                 true
