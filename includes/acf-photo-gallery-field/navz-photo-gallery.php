@@ -19,7 +19,7 @@ if( ! defined( 'ABSPATH' ) ) exit;
 if( !class_exists('acf_plugin_photo_gallery') ) :
 
 	class acf_plugin_photo_gallery{
-			
+
 		// vars
 		var $settings;
 
@@ -35,15 +35,15 @@ if( !class_exists('acf_plugin_photo_gallery') ) :
 		*  @param	n/a
 		*  @return	n/a
 		*/
-		
+
 		function __construct() {
 			$this->settings = array(
 				'version'	=> '1.8.0',
 				'url'		=> plugin_dir_url( __FILE__ ),
 				'path'		=> plugin_dir_path( __FILE__ )
 			);
-			load_plugin_textdomain( 'acf-photo_gallery', false, plugin_basename( dirname( __FILE__ ) ) . '/lang' ); 
-			add_action( 'admin_enqueue_scripts', array($this, 'acf_photo_gallery_sortable') );			
+			load_plugin_textdomain( 'acf-photo_gallery', false, plugin_basename( dirname( __FILE__ ) ) . '/lang' );
+			add_action( 'admin_enqueue_scripts', array($this, 'acf_photo_gallery_sortable') );
 			add_action('acf/include_field_types', array($this, 'include_field_types')); // v5
 			add_action('acf/register_fields', array($this, 'include_field_types')); // v4
 			add_filter( 'acf_photo_gallery_caption_from_attachment', '__return_false' );
@@ -54,13 +54,13 @@ if( !class_exists('acf_plugin_photo_gallery') ) :
 		function register_tags( $dynamic_tags ){
 			if (class_exists('ElementorPro\Modules\DynamicTags\Tags\Base\Data_Tag')) {
 				\Elementor\Plugin::$instance->dynamic_tags->register_group( 'acf-photo-gallery', [
-					'title' => 'ACF' 
+					'title' => 'ACF'
 				]);
 				include(__DIR__ . '/includes/elementor_register_tag.php');
 				$dynamic_tags->register_tag( 'register_tag' );
 			}
 		}
-		
+
 		//Add in jquery-ui-sortable script
 		function acf_photo_gallery_sortable($hook) {
 			if ( 'post.php' == $hook ) { wp_enqueue_script( 'jquery-ui-sortable', 'jquery-ui-sortable', 'jquery', '9999', true); }
@@ -78,14 +78,14 @@ if( !class_exists('acf_plugin_photo_gallery') ) :
 		*  @param	$version (int) major ACF version. Defaults to false
 		*  @return	n/a
 		*/
-		
+
 		function include_field_types( $version = false ) {
 			// support empty $version
 			if( !$version ) $version = 4;
-			
+
 			// include
 			include_once('fields/acf-photo_gallery-v' . $version . '.php');
-			
+
 		}
 
 		function rest_prepare_post( $data, $post, $request ){
@@ -122,13 +122,13 @@ if( !class_exists('acf_plugin_photo_gallery') ) :
 endif;
 
 //Helper function for pulling the images
-require_once( dirname(__FILE__) . '/includes/acf_photo_gallery.php' );
+include_once( dirname(__FILE__) . '/includes/acf_photo_gallery.php' );
 
 //Resizes the image
-require_once( dirname(__FILE__) . '/includes/acf_photo_gallery_resize_image.php' );
+include_once( dirname(__FILE__) . '/includes/acf_photo_gallery_resize_image.php' );
 
 //Set the default fields for the edit gallery
-require_once( dirname(__FILE__) . '/includes/acf_photo_gallery_image_fields.php' );
+include_once( dirname(__FILE__) . '/includes/acf_photo_gallery_image_fields.php' );
 
 //Metabox for the photo edit
-require_once( dirname(__FILE__) . '/includes/acf_photo_gallery_edit.php' );
+include_once( dirname(__FILE__) . '/includes/acf_photo_gallery_edit.php' );

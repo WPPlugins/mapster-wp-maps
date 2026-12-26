@@ -7,18 +7,19 @@ add_thickbox();
 $i18n = new Mapster_Wordpress_Maps_i18n();
 $translation_strings = $i18n->get_mapster_strings()['settings'];
 $local_time = current_datetime();
+flush_rewrite_rules();
 ?>
 	<div class="wrap">
 		<h1>
 			<?php 
-echo  $translation_strings['Settings Header'] ;
+echo $translation_strings['Settings Header'];
 ?>
 			<?php 
 $MWM_Admin_Settings->mapster_account_buttons();
 ?>
 		</h1>
 		<p><?php 
-echo  $translation_strings['Settings Description'] ;
+echo $translation_strings['Settings Description'];
 ?></p>
 		<hr />
 		<div style="display: flex;">
@@ -49,7 +50,10 @@ $MWM_Admin_Settings->mapster_output_geo_file_importer_parent();
 $MWM_Admin_Settings->mapster_output_gl_js_importer_parent();
 ?>
 					<?php 
-$MWM_Admin_Settings->mapster_output_spreadsheet_parent();
+$MWM_Admin_Settings->mapster_output_static_csv_parent();
+?>
+					<?php 
+$MWM_Admin_Settings->mapster_output_dynamic_csv_parent();
 ?>
 					<?php 
 $MWM_Admin_Settings->mapster_output_migration_parent();

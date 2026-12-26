@@ -12,6 +12,8 @@ class MWM_Settings_Importer {
     this.postsImported = 0;
     this.fetchedFields = {};
     this.currentFile = false;
+    this.currentCSVImport = []
+    this.currentImportCategory = false
   }
 
   setUpgradeMessage(message) {
@@ -21,7 +23,7 @@ class MWM_Settings_Importer {
   async doGeoJSONImport() {
     if(this.geojsondocumentToImport) {
       try {
-        const response = await this.doGeoJSONImportPost(this.geojsondocumentToImport, this.jsonImport);
+        const response = await this.doGeoJSONImportPost(this.geojsondocumentToImport, this.jsonImport, this.currentImportCategory, this.featuresImported);
         this.displayAfterImport(response.count);
       } catch (err) {
         jQuery('.mapster-import-error').html(window.mapster_settings.strings["Error"] + this.upgradeMessage);
@@ -42,7 +44,8 @@ class MWM_Settings_Importer {
       reader.readAsText(event.target.files[0]);
       reader.onload = async () => {
         const geojson = toGeoJSON.kml(new DOMParser().parseFromString(reader.result, "text/xml"));
-        that.importGeoJSON(geojson)
+        const newGeoJSON = this.changeMultiGeometries(geojson);
+        that.importGeoJSON(newGeoJSON)
       }
     } else if(e.target.files[0].name.indexOf('.gpx') > -1) {
       const reader = new FileReader();
@@ -59,6 +62,33 @@ class MWM_Settings_Importer {
         that.importGeoJSON(geojson)
       }
     }
+  }
+
+  changeMultiGeometries(geojson) {
+    let newGeoJSON = { type : "FeatureCollection", features : [] };
+    geojson.features.forEach(feature => {
+      if(feature.geometry.type === "GeometryCollection") {
+        let newGeometryType = feature.geometry.geometries[0].type === "Polygon" ? "MultiPolygon" : feature.geometry.geometries[0].type === "LineString" ? "MultiLineString" : feature.geometry.geometries[0].type === "Point" ? "MultiPoint" : false;
+        if(newGeometryType) {
+          let newGeometry = {
+            type : newGeometryType,
+            coordinates : []
+          }
+          feature.geometry.geometries.forEach(geometry => {
+            newGeometry.coordinates.push(geometry.coordinates);
+          })
+          let newFeature = {
+            type : "Feature",
+            properties : feature.properties,
+            geometry : newGeometry
+          }
+          newGeoJSON.features.push(newFeature);
+        }
+      } else {
+        newGeoJSON.features.push(feature);
+      }
+    })
+    return newGeoJSON;
   }
 
   importGeoJSON(file) {
@@ -192,8 +222,7 @@ class MWM_Settings_Importer {
     return hasPropertiesOfType;
   }
 
-  doGeoJSONImportPost(geojson, import_json) {
-    let that = this;
+  doGeoJSONImportPost(geojson, import_json, import_category, features_imported) {
     jQuery('.mapster-map-loader').show();
     return fetch(window.mapster_settings.rest_url + 'mapster-wp-maps/import-geojson', {
       headers : {
@@ -204,7 +233,8 @@ class MWM_Settings_Importer {
       body : JSON.stringify({
         file : geojson,
         import_json : import_json,
-        category : jQuery('#geojson-import-category').val()
+        category : import_category,
+        features_imported : features_imported
       })
     }).then(resp => resp.json());
   }
@@ -212,9 +242,9 @@ class MWM_Settings_Importer {
   displayAfterImport(count) {
     jQuery('.mapster-map-loader').hide();
     this.featuresImported = this.featuresImported + count;
-    jQuery('#geojson-import-result span').html(this.featuresImported);
-    jQuery('#geojson-import-result').fadeIn();
-    jQuery('#geojson-import-progress').val((this.featuresImported/this.geojsondocumentToImport.features.length) * 100)
+    jQuery('.geojson-import-result span').html(this.featuresImported);
+    jQuery('.geojson-import-result').fadeIn();
+    jQuery('.geojson-import-progress').val((this.featuresImported/this.geojsondocumentToImport.features.length) * 100)
     jQuery('.mapster-import-error').html(window.mapster_settings.strings["Seem Wrong"] + this.upgradeMessage);
   }
 
@@ -261,7 +291,13 @@ class MWM_Settings_Importer {
   uploadMapster(e) {}
   importMapster() {}
 
+  verifyStaticCSV() {}
   verifyCSV() {}
+  seeAvailableCSVFields() {}
+  doStaticCSVImport() {}
+  doCSVImport() {}
+  createRecurringImport() {}
+  removeCron() {}
 
   init() {
     let that = this;
@@ -271,6 +307,15 @@ class MWM_Settings_Importer {
     })
     jQuery(document).on('change', '#gl-js-import-file', function(e) {
       that.glJSgeoJSONUploaded(e);
+    })
+    jQuery(document).on('change', '#csv-import-file', function(e) {
+      that.verifyStaticCSV(e);
+    })
+    jQuery(document).on('change', '#geojson-import-category', function(e) {
+      that.currentImportCategory = jQuery('#geojson-import-category').val()
+    })
+    jQuery(document).on('change', '#csv-import-category', function(e) {
+      that.currentImportCategory = jQuery('#csv-import-category').val()
     })
     jQuery(document).on('click', '#geojson-import-button', function() {
       that.doGeoJSONImport();
@@ -299,8 +344,24 @@ class MWM_Settings_Importer {
       that.updateTileset();
     })
 
+    jQuery(document).on('click', '#mapster-see-csv-fields', function() {
+      that.seeAvailableCSVFields();
+    })
+
     jQuery(document).on('click', '#mapster-csv-verify', function() {
       that.verifyCSV();
+    })
+
+    jQuery(document).on('click', '.mapster-csv-import', function() {
+      that.doCSVImport();
+    })
+
+    jQuery(document).on('click', '#mapster-csv-create-recurring-import', function() {
+      that.createRecurringImport();
+    })
+
+    jQuery(document).on('click', '.mapster-remove-cron', function() {
+      that.removeCron(jQuery(this).data('index'));
     })
 
     jQuery(document).on('click', '.nav-tab', function() {

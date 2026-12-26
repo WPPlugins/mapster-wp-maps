@@ -15,6 +15,24 @@
   text-align: center;
   padding-top: 50px;
 }
+.mapster-wp-maps-loader-container {
+  position: relative;
+}
+.mapster-map-loader-initial {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding-top: 50px;
+}
+.mapster-map-loader svg, .mapster-map-loader-initial svg {
+  max-width: 70px;
+}
+.mapster-map-loader img, .mapster-map-loader-initial img {
+  max-width: 100px;
+}
 
 /* marker hover hack */
 .mapster-hide-original {
@@ -28,6 +46,10 @@
 .mapboxgl-ctrl .mapboxgl-ctrl-geocoder--input {
   padding: 6px 35px;
 }
+.mapboxgl-ctrl .suggestions {
+  max-height: 300px;
+  overflow: auto;
+}
 .mapboxgl-ctrl .suggestions li {
   margin-bottom: 0;
 }
@@ -35,6 +57,9 @@
 /* ensuring tips get pointer events */
 .maplibregl-popup-tip, .mapboxgl-popup-tip {
   pointer-events: all;
+}
+.mapster-hover-popup .maplibregl-popup-tip, .mapster-hover-popup .mapboxgl-popup-tip {
+  pointer-events: none;
 }
 
 /* dropdown list modifications */
@@ -56,13 +81,59 @@
   background: #eee;
 }
 
-/* category control */
+/* control menu */
+.mapster-control-menu-toggle {
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(0 0 0/10%);
+  font-size: 20px;
+  padding: 10px;
+}
+.mapster-control-menu-toggle:hover {
+  cursor: pointer;
+  background: #eee;
+}
+#mapster-control-menu-holder {
+  display: none;
+}
+/* elevation control */
+.mapster-elevation-control-content {
+  border-radius: 4px;
+  background: #fff;
+  padding: 2px 5px;
+  box-shadow: 0 0 0 2px rgb(0 0 0/10%);
+}
+.mapster-elevation-control-active {
+  background: #eee;
+}
+.mapster-elevation-control-content:hover {
+  cursor: pointer;
+  background: #eee;
+}
+.mapster-elevation-control-content .mapster-svg-mountain {
+  user-select: none;
+  margin-top: 2px;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  fill: #333;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+/* category and layer control */
 .mapster-category-control {
   border-radius: 4px;
   background: #fff;
   padding: 10px;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
   min-width: 200px;
+}
+@media screen and (max-width: 600px) {
+  .mapster-category-control {
+    max-height : 100px;
+    overflow-y : auto;
+  }
 }
 .mapster-category-control.mapster-google-category-control {
   margin: 10px;
@@ -71,18 +142,18 @@
   margin: 0;
   padding: 0;
 }
-.mapster-category-control input {
+.mapster-category-control input, .mapster-layer-control input, .mapster-style-control input {
   vertical-align: middle;
 }
-.mapster-category-control label {
+.mapster-category-control label, .mapster-layer-control label, .mapster-style-control label {
   margin-bottom: 0px;
   vertical-align: middle;
   vertical-align: middle;
 }
-.mapster-category-control > div > ul {
+.mapster-category-control > div > ul, .mapster-layer-control > div > ul, .mapster-style-control > div > ul {
   padding-left: 0px;
 }
-.mapster-category-control ul {
+.mapster-category-control ul, .mapster-layer-control ul, .mapster-style-control ul {
   margin : 0px;
   padding-left: 10px;
   list-style-type : none;
@@ -91,7 +162,7 @@
   margin-top: 5px;
 }
 
-.mapster-category-control .mapster-switch {
+.mapster-category-control .mapster-switch, .mapster-layer-control .mapster-switch {
   position: relative;
   display: inline-block;
   vertical-align: middle;
@@ -101,14 +172,14 @@
   margin-right: 5px;
 }
 
-.mapster-category-control .mapster-switch input {
+.mapster-category-control .mapster-switch input, .mapster-layer-control .mapster-switch input {
   all : revert;
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.mapster-category-control .mapster-slider {
+.mapster-category-control .mapster-slider, .mapster-layer-control .mapster-slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -120,7 +191,7 @@
   transition: .4s;
 }
 
-.mapster-category-control .mapster-slider:before {
+.mapster-category-control .mapster-slider:before, .mapster-layer-control .mapster-slider:before {
   position: absolute;
   content: "";
   height: 11px;
@@ -132,25 +203,25 @@
   transition: .4s;
 }
 
-.mapster-category-control input:checked + .mapster-slider {
+.mapster-category-control input:checked + .mapster-slider, .mapster-layer-control input:checked + .mapster-slider {
   background-color: #2196F3;
 }
 
-.mapster-category-control input:focus + .mapster-slider {
+.mapster-category-control input:focus + .mapster-slider, .mapster-layer-control input:focus + .mapster-slider {
   box-shadow: 0 0 1px #2196F3;
 }
 
-.mapster-category-control input:checked + .mapster-slider:before {
+.mapster-category-control input:checked + .mapster-slider:before, .mapster-layer-control input:checked + .mapster-slider:before {
   -webkit-transform: translateX(15px);
   -ms-transform: translateX(15px);
   transform: translateX(15px);
 }
 
-.mapster-category-control .mapster-slider.mapster-round {
+.mapster-category-control .mapster-slider.mapster-round, .mapster-layer-control .mapster-slider.mapster-round {
   border-radius: 34px;
 }
 
-.mapster-category-control .mapster-slider.mapster-round:before {
+.mapster-category-control .mapster-slider.mapster-round:before, .mapster-layer-control .mapster-slider.mapster-round:before {
   border-radius: 50%;
 }
 
@@ -180,6 +251,9 @@
   font-size: 12px;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
   min-width: 200px;
+}
+.mapster-list-control-content {
+  overflow-y: auto;
 }
 .mapster-list-control.outside-map-left {
   margin-left: -355px;
@@ -214,6 +288,28 @@
   cursor: pointer;
   background : #eee;
 }
+.mapster-list-control .mapster-category-listing ul, .mapster-list-control .mapster-category-listing ul > li {
+  padding-left: 10px;
+}
+.mapster-list-control .mapster-category-listing ul > li {
+  padding-left: 10px;
+}
+.mapster-list-control .mapster-list-hide-show {
+  position: absolute;
+  margin-top: -18px;
+  margin-left: -18px;
+  background: white;
+  box-shadow: 2px 2px 10px #ccc;
+  border-radius: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
+  font-size: 10px;
+}
+.mapster-list-control .mapster-list-hide-show span {
+  font-size: 18px;
+  margin-top: 1px;
+  width: 16px;
+}
 
 /* download control */
 .mapster-download-control {
@@ -222,6 +318,53 @@
   padding: 10px;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
   min-width: 200px;
+}
+
+/* layer control */
+.mapster-layer-control {
+  border-radius: 4px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
+  min-width: 200px;
+}
+
+/* style control */
+.mapster-style-control {
+  border-radius: 4px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
+  min-width: 200px;
+}
+
+/* Accordion behaviour category control */
+.mapster-accordion-indicator {
+  float: right;
+  transform: rotate(90deg);
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.5s;
+}
+.mapster-list-control .mapster-accordion-indicator {
+  float: left;
+  margin-right: 5px;
+  transform: rotate(-90deg);
+  /* transform: rotate(0deg); */
+}
+.mapster-accordion-indicator-closed .mapster-accordion-indicator {
+  color: white;
+  -webkit-text-stroke: 1px black;
+}
+.mapster-accordion-indicator-open .mapster-accordion-indicator {
+  color: black;
+  transform: rotate(0deg);
+}
+.mapster-accordion-indicator-open .mapster-accordion-indicator:hover, .mapster-accordion-indicator-closed .mapster-accordion-indicator:hover {
+  opacity: 0.7;
+}
+li.mapster-accordion-indicator-closed + ul {
+  display:none;
 }
 
 /* // From: Pitch toggle control for Mapbox GL JS — http://fuzzytolerance.info/blog/2017/01/30/Pitch-toggle-control-for-Mapbox-GL-JS/ */
@@ -307,7 +450,10 @@
 }
 
 /* Modal popup */
-.mapster-modal-content-in-popup {
+.mapster-modal-content iframe {
+  border: none;
+}
+.mapster-modal-content-in-popup, .mapster-modal-title-in-popup {
   display : none;
 }
 
@@ -317,6 +463,9 @@ body .mapster-wp-maps .gm-style-iw {
 }
 body .mapster-wp-maps .gm-style-iw-d {
    overflow: auto !important;
+}
+body .mapster-wp-maps .gm-style-iw .gm-style-iw-chr {
+   display: none;
 }
 body .mapster-wp-maps .gm-style-iw button.gm-ui-hover-effect {
    visibility: hidden;
@@ -391,6 +540,9 @@ body #mapster-wp-maps-preview .gm-style .mapster-list-control.mapster-list-contr
 }
 body .mapster-wp-maps.google-maps-store-locator-overflow {
   overflow: visible !important;
+}
+body .mapster-wp-maps-container .maplibregl-marker:hover, body .mapster-wp-maps-container .mapboxgl-marker:hover {
+  cursor: pointer;
 }
 body .mapster-wp-maps-container .mapster-list-control.google-maps-list-locator-mobile {
   margin: 0px;

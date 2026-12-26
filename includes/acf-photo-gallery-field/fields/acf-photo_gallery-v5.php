@@ -18,8 +18,9 @@ include( dirname(dirname(__FILE__)) . '/includes/acf_photo_gallery_edit_save.php
 if( !class_exists('acf_field_photo_gallery') ) :
 
 	class acf_field_photo_gallery extends acf_field {
-		
-		
+	  public $settings;
+
+
 		/*
 		*  __construct
 		*
@@ -32,16 +33,16 @@ if( !class_exists('acf_field_photo_gallery') ) :
 		*  @param	n/a
 		*  @return	n/a
 		*/
-		
+
 		function __construct( $settings )
 		{
 			//add_filter('acf/load_value', array($this, 'load_value'), 10, 3);
-			include( dirname(dirname(__FILE__)) . '/includes/__construct.php' );			
+			include( dirname(dirname(__FILE__)) . '/includes/__construct.php' );
 		}
 
 		function load_value( $value, $post_id, $field ) {
 			if( !is_admin() ){
-				return acf_photo_gallery_make_images($value, $field, $post_id);	
+				return acf_photo_gallery_make_images($value, $field, $post_id);
 			}
 			return $value;
 		}
@@ -64,7 +65,7 @@ if( !class_exists('acf_field_photo_gallery') ) :
 			include( dirname(dirname(__FILE__)) . '/includes/v5/render_field_settings.php' );
 		}
 
-		
+
 		/*
 		*  render_field()
 		*
@@ -79,13 +80,13 @@ if( !class_exists('acf_field_photo_gallery') ) :
 		*  @param	$field (array) the $field being edited
 		*  @return	n/a
 		*/
-		
+
 		function render_field( $field )
 		{
 			include( dirname(dirname(__FILE__)) . '/includes/render_field.php' );
 		}
-		
-			
+
+
 		/*
 		*  input_admin_enqueue_scripts()
 		*
@@ -102,7 +103,7 @@ if( !class_exists('acf_field_photo_gallery') ) :
 		{
 			include( dirname(dirname(__FILE__)) . '/includes/input_admin_enqueue_scripts.php' );
 		}
-				
+
 	}
 
 	// initialize

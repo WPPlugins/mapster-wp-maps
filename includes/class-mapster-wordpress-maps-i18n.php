@@ -127,7 +127,7 @@ class Mapster_Wordpress_Maps_i18n {
 				"Import Data Modal Button" => __('Import', "mapster-wordpress-maps"),
 
 				"Import Data Modal Geo File Button" => __('Geo File Import', "mapster-wordpress-maps"),
-				"Import Data Modal Geo File Description" => __('Import a geoJSON, KML, GPX, or shapefile here. The importer will walk you through. <strong>Please note you must install the Pro plugin to reliably import more than 100 features at a time</strong>.', "mapster-wordpress-maps"),
+				"Import Data Modal Geo File Description" => __('Import a geoJSON, KML, GPX, or shapefile (.zip format) here. The importer will walk you through. <strong>Please note you must install the Pro plugin to reliably import more than 100 features at a time</strong>.', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Type" => __('File Type: ', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Reprojection Description" => __('<strong>It looks like your features are not using the Mercator EPSG:4326 projection.</strong> Please read the documentation at <a href="https://wpmaps.mapster.me/documentation/settings#import-geo-file">Mapster docs</a> to see how to use this reprojection tool.', "mapster-wordpress-maps"),
 				"Import Data Modal Geo File Reprojection Placeholder" => __('Proj.4 string', "mapster-wordpress-maps"),
@@ -145,12 +145,36 @@ class Mapster_Wordpress_Maps_i18n {
 				"Migration Button Export" => __('Export Mapster WP Maps Settings', "mapster-wordpress-maps"),
 				"Migration Button Import" => __('Import Mapster WP Maps Settings', "mapster-wordpress-maps"),
 
-				"Spreadsheet Button" => __('From Spreadsheet', "mapster-wordpress-maps"),
-				"Spreadsheet Description" => __('Here you can import points from a Google Sheet or other online CSV format. You can also choose to regularly update points from this spreadsheet by checking the box and entering how often you would like the update to run. Points will be replaced based on a unique ID.<br /><br />See EXAMPLE for an example of how the spreadsheet or CSV should be formatted. <strong>This feature is only available in Mapster Pro.</strong>', "mapster-wordpress-maps"),
-				"Spreadsheet Google Sheet Instructions" => __('To get the URL from your Google Sheet, you must go to File > Share > Publish to Web. Select "Comma-separate values (CSV)" from the dropdown under "Link" (by default, this says "Web Page"). Press Publish and you will recieve a URL.
-', "mapster-wordpress-maps"),
+				"Static CSV Button" => __('Static CSV', "mapster-wordpress-maps"),
+				"Static CSV Description" => __('
+					<p>This section is for uploading a CSV file that you have on your computer. <strong>This feature is only available in Mapster Pro.</strong></p>
+					<p>For a detailed tutorial on how to use the CSV import, please see the documentation.</p>
+					<p>
+						<button id="mapster-see-csv-fields" style="margin-right: 10px;">See all Mapster property fields</button>
+						<a href="https://docs.google.com/spreadsheets/d/1RQ4PzT4g5bjmY0dwiOfJ3YUgThnM4ZJuVSU-6rWQM1Y/edit?usp=sharing" target="_blank">See example CSV</a>
+					</p>
+				', "mapster-wordpress-maps"),
+
+				"Live CSV Button" => __('Live CSV', "mapster-wordpress-maps"),
+				"Live CSV Description" => __('
+					<p>This section is for importing a CSV that you have created with Google Sheets. With this, you can make changes and see those reflected in the Wordpress data at regular intervals, linking your CSV and Mapster. <strong>This feature is only available in Mapster Pro.</strong></p>
+					<p>For a detailed tutorial on how to use the CSV import, please see the documentation.</p>
+					<p>
+						<button id="mapster-see-csv-fields" style="margin-right: 10px;">See all Mapster property fields</button>
+						<a href="https://docs.google.com/spreadsheets/d/1RQ4PzT4g5bjmY0dwiOfJ3YUgThnM4ZJuVSU-6rWQM1Y/edit?usp=sharing" target="_blank">See example CSV</a>
+					</p>
+				', "mapster-wordpress-maps"),
+				"Live CSV Importer Instructions" => __('<p>To get the URL from your Google Sheet, you must go to File > Share > Publish to Web. Select "Comma-separate values (CSV)" from the dropdown under "Link" (by default, this says "Web Page"). Press Publish and you will recieve a URL.</p>', 'mapster-wordpress-maps'),
+				"Static CSV Importer Instructions" => __('<p>Ensure your CSV is in the proper format, and upload it here.</p>', 'mapster-wordpress-maps'),
 				"Spreadsheet CSV" => __('Enter CSV URL', "mapster-wordpress-maps"),
 				"Spreadsheet Verify" => __('Verify Spreadsheet', "mapster-wordpress-maps"),
+				"Spreadsheet Import" => __('Import Spreadsheet', "mapster-wordpress-maps"),
+				"Spreadsheet Import Options" => __('Spreadsheet Import Options', "mapster-wordpress-maps"),
+				"Spreadsheet Set Recurring Import" => __('Create Recurring Import', "mapster-wordpress-maps"),
+				"Spreadsheet Recurring Update" => __("
+					To have this spreadsheet import run on a regular basis, you can enter the number of minutes you'd like to pass between each time the spreadsheet URL is fetched.
+					<br><br>Check the documentation for more information. <strong>You need to have a spreadsheet_id column in your data</strong>, and you should be aware of the limitations of WP Cron systems as well.
+				", "mapster-wordpress-maps"),
 
 				"Import Data Modal GL JS Button" => __('WP GL JS Maps Import', "mapster-wordpress-maps"),
 				"Import Data Modal GL JS Description" => __('This makes it easy (hopefully) to switch from our old Mapbox plugin to this new one. Export from your old map and import here. All your features will be added with their old styling included, then you will just need to go and create a new Map, and add your old features to it again. <a href="https://wpmaps.mapster.me/documentation" target="_blank">See our documentation for step-by-step instructions</a>.', "mapster-wordpress-maps"),
@@ -169,7 +193,10 @@ class Mapster_Wordpress_Maps_i18n {
 			),
 			"admin" => array(
 				"Shortcode" => __("Shortcode", 'mapster-wordpress-maps'),
+				"Listing Shortcode" => __("Listing Shortcode", 'mapster-wordpress-maps'),
+				"Map Shortcode" => __("Map Shortcode", 'mapster-wordpress-maps'),
 				"Date" => __("Date", 'mapster-wordpress-maps'),
+				"Edit in Classic" => __("Edit in Classic Editor", 'mapster-wordpress-maps'),
 				"Duplicate" => __("Duplicate", 'mapster-wordpress-maps'),
 
 				"Map Preview" => __("Map Preview", 'mapster-wordpress-maps'),
@@ -178,6 +205,7 @@ class Mapster_Wordpress_Maps_i18n {
 				"Add New" => __("Add New", 'mapster-wordpress-maps'),
 				"View" => __("View", 'mapster-wordpress-maps'),
 
+				"Mapmaker" => __("Mapmaker", 'mapster-wordpress-maps'),
 				"Mass Edit" => __("Mass Edit", 'mapster-wordpress-maps'),
 				"Categories" => __("Categories", 'mapster-wordpress-maps'),
 				"Settings" => __("Settings", 'mapster-wordpress-maps'),
@@ -260,6 +288,17 @@ class Mapster_Wordpress_Maps_i18n {
 				"No User Submission found in Trash" => __("No User Submission found in Trash", 'mapster-wordpress-maps'),
 				"Parent User Submission" => __("Parent User Submission", 'mapster-wordpress-maps'),
 
+				"Listing Pages" => __("Listing Pages", 'mapster-wordpress-maps'),
+				"Listing Page" => __("Listing Page", 'mapster-wordpress-maps'),
+				"Add New Listing Page" => __("Add New Listing Page", 'mapster-wordpress-maps'),
+				"Edit Listing Page" => __("Edit Listing Page", 'mapster-wordpress-maps'),
+				"New Listing Page" => __("New Listing Page", 'mapster-wordpress-maps'),
+				"View Listing Page" => __("View Listing Page", 'mapster-wordpress-maps'),
+				"Search Listing Page" => __("Search Listing Page", 'mapster-wordpress-maps'),
+				"No Listing Page found" => __("No Listing Page found", 'mapster-wordpress-maps'),
+				"No Listing Page found in Trash" => __("No Listing Page found in Trash", 'mapster-wordpress-maps'),
+				"Parent Listing Page" => __("Parent Listing Page", 'mapster-wordpress-maps'),
+
 				"Top Menu Header" => __("Mapster Wordpress Maps", 'mapster-wordpress-maps'),
 			),
 			"mass_edit_js" => array(
@@ -276,8 +315,17 @@ class Mapster_Wordpress_Maps_i18n {
 				"Mass Edit Lines" => __("Lines", "mapster-wordpress-maps"),
 				"Mass Edit Polygons" => __("Polygons", "mapster-wordpress-maps"),
 				"Mass Edit Popups" => __("Popups", "mapster-wordpress-maps"),
+				"Mass Edit Post Display" => __("Post Display Options", "mapster-wordpress-maps"),
 				"Mass Edit Button" => __("Mass Edit", "mapster-wordpress-maps"),
 				"Mass Edit Edited" => __("features edited!", "mapster-wordpress-maps"),
+			),
+			"user_submission" => array(
+				"CSV Export Button" => __("CSV Export", "mapster-wordpress-maps"),
+				"CSV Export Description" => __("Select the fields you would like to be included in your CSV export. If you press 'Save Export Options' below, your preferences will be saved for future use as well.", "mapster-wordpress-maps"),
+				"CSV Export Select All" => __("Select All", "mapster-wordpress-maps"),
+				"CSV Export Select None" => __("Select None", "mapster-wordpress-maps"),
+				"CSV Export Save Options" => __("Save Export Options", "mapster-wordpress-maps"),
+				"CSV Export Download" => __("Download CSV", "mapster-wordpress-maps"),
 			)
 		);
 	}

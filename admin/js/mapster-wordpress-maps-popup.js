@@ -78,7 +78,7 @@
         padding: 0;
       }
       #mapster-popup .map-popup-image {
-        background-image : url(https://via.placeholder.com/150x50);
+        background-image : url(https://placehold.co/150x50);
         background-position : center center;
         background-size: cover;
         height : ${css.image_height}px;
@@ -152,24 +152,24 @@
         ${layout.use_custom_css ? `<style>${css.css_editor}</style>` : ''}
         ${layout.use_custom_html ?
 					replaceHTMLValues(html.html_editor, content) :
-	        `<div id="mapster-popup" class="map-popup-background ${layout.popup_class}">
+	        `<div id="mapster-popup" class="map-popup-background ${sanitize(layout.popup_class)}">
 	          ${layout.enable_header ?
-	            `<div class="map-popup-header">
+	            DOMPurify.sanitize(`<div class="map-popup-header">
 	              <h2>${content.header_text_preview}</h2>
-	            </div>`
+	            </div>`)
 	          : ''}
 	          ${layout.enable_image ?
-	            `<div class="map-popup-image"></div>`
+	            DOMPurify.sanitize(`<div class="map-popup-image"></div>`)
 	          : ''}
 	          ${layout.enable_body ?
-	            `<div class="map-popup-body">
+	            DOMPurify.sanitize(`<div class="map-popup-body">
 	              <p>${content.content_preview}
-	            </div>`
+	            </div>`)
 	          : ''}
 	          ${layout.enable_footer ?
-	            `<div class="map-popup-footer">
+	            DOMPurify.sanitize(`<div class="map-popup-footer">
 	              <button class="map-popup-footer-button">${content.button_text_preview}</button>
-	            </div>`
+	            </div>`)
 	          : ''}
 	        </div>`
 				}
@@ -248,6 +248,19 @@
       $('.acf-field[data-name="css_editor"] :input').val(style);
     }
   }
+
+	function sanitize(string) {
+	  const characterReplace = {
+	      '&': '&amp;',
+	      '<': '&lt;',
+	      '>': '&gt;',
+	      '"': '&quot;',
+	      "'": '&#x27;',
+	      "/": '&#x2F;',
+	  };
+	  const reg = /[&<>"'/]/ig;
+	  return string.replace(reg, (match)=>(characterReplace[match]));
+	}
 
   function setEventListeners() {
     var inputs = { ...getDefaultValues(), ...getCSS(), ...getLayout(), ...getContent(), ...getHTML() };

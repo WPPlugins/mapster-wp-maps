@@ -56,7 +56,7 @@ if( !class_exists('acf_field_photo_gallery') ) :
 		{
 			include( dirname(dirname(__FILE__)) . '/includes/v4/create_options.php' );
 		}
-		
+
 		/*
 		*  create_field()
 		*
